@@ -1,0 +1,31 @@
+.cx-terminal-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .cx-terminal-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cx-terminal-main-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cx-terminal-grid {
+    grid-template-columns: minmax(0, 1fr) 290px 340px;
+  }
+  .cx-terminal-main-col {
+    grid-column: auto;
+  }
+}
+
+.cx-depth-bar-bid {
+  background-color: rgba(22, 199, 132, 0.14);
+}
+
+.cx-depth-bar-ask {
+  background-color: rgba(234, 57, 67, 0.14);
+}

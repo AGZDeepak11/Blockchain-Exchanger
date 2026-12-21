@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  color-scheme: dark;
+  /* Midnight Slate palette: #050814 · #101522 · #1F2937 · #6B7280 · #F9FAFB */
+  --ex-bg: #050814;
+  --ex-secondary: #101522;
+  --ex-card: #1F2937;
+  --ex-border: rgba(107, 114, 128, 0.30);
+  --ex-border-subtle: #1F2937;
+  --ex-text: #F9FAFB;
+  --ex-muted: #9CA3AF;
+  --ex-subtle: #6B7280;
+  --ex-accent: #F9FAFB;
+  --ex-accent-hover: #E5E7EB;
+  --ex-accent-ink: #050814;
+  /* Semantic trading indicators */
+  --ex-buy: #10B981;
+  --ex-sell: #EF4444;
+
+  /* Compatibility aliases */
+  --vx-bg: var(--ex-bg);
+  --vx-surface: var(--ex-card);
+  --vx-surface-elevated: var(--ex-card);
+  --vx-header: var(--ex-secondary);
+  --vx-inset: var(--ex-secondary);
+  --vx-input: var(--ex-bg);
+  --vx-input-focus: var(--ex-secondary);
+  --vx-border: var(--ex-border);
+  --vx-border-elevated: var(--ex-border);
+  --vx-text: var(--ex-text);
+  --vx-muted: var(--ex-muted);
+  --vx-gold: var(--ex-accent);
+  --vx-gold-hover: var(--ex-accent-hover);
+  --vx-gold-ink: var(--ex-accent-ink);
+  --vx-buy: var(--ex-buy);
+  --vx-sell: var(--ex-sell);
+  --vx-scroll-thumb: #6B7280;
+}
+
+html {
+  background-color: var(--ex-bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ex-bg);
+  color: var(--ex-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-container {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .ex-container {
+    padding: 1.5rem;
+  }
+}
+
+.vx-ambient-canvas {
+  display: none;
+}
+
+.glass-header {
+  background-color: #101522;
+  border-bottom: 1px solid var(--ex-border-subtle);
+}
+
+.glass-panel,
+.glass-panel-elevated {
+  background-color: var(--ex-card);
+  border: 1px solid var(--ex-border);
+}
+
+.glass-inset {
+  background-color: var(--ex-secondary);
+  border: 1px solid var(--ex-border);
+}
+
+.glass-input {
+  background-color: var(--ex-bg);
+  border: 1px solid var(--ex-border);
+  color: var(--ex-text);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.glass-input::placeholder {
+  color: var(--ex-subtle);
+}
+
+.glass-input:focus {
+  outline: none;
+  background-color: var(--ex-secondary);
+  border-color: var(--ex-accent);
+}
+
+.glass-card-hover {
+  transition: border-color 120ms ease;
+}
+
+.glass-card-hover:hover {
+  border-color: var(--ex-subtle);
+}
+
+.vx-btn-gold {
+  background-color: var(--ex-accent);
+  color: var(--ex-accent-ink);
+  font-weight: 600;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+
+.vx-btn-gold:hover:not(:disabled) {
+  background-color: var(--ex-accent-hover);
+}
+
+.vx-btn-buy {
+  background-color: var(--ex-buy);
+  color: #050814;
+  font-weight: 600;
+  transition: opacity 120ms ease;
+}
+
+.vx-btn-buy:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.vx-btn-sell {
+  background-color: var(--ex-sell);
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: opacity 120ms ease;
+}
+
+.vx-btn-sell:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.vx-blur-in {
+  animation: none;
+}
+
+.vx-flash-up {
+  background-color: rgba(16, 185, 129, 0.14);
+  transition: background-color 220ms ease;
+}
+
+.vx-flash-down {
+  background-color: rgba(239, 68, 68, 0.14);
+  transition: background-color 220ms ease;
+}
+
+.vx-contain {
+  contain: layout style;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ex-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F2937;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6B7280;
+}
+
+/* Dark-mode adapters mapping legacy page utilities consistently to Midnight Slate */
+:root .text-slate-900,
+:root .text-slate-800 {
+  color: #F9FAFB;
+}
+
+:root .text-slate-700 {
+  color: #D1D5DB;
+}
+
+:root .text-slate-600,
+:root .text-slate-500,
+:root .text-slate-400 {
+  color: #9CA3AF;
+}
+
+:root [class*="border-slate-900"] {
+  border-color: rgba(107, 114, 128, 0.3);
+}
+
+:root [class*="bg-[#EDF2F8]"],
+:root [class*="bg-[#E8EEF6]"],
+:root [class*="bg-[#EEF2F8]"],
+:root [class*="bg-[#F4F7FB]"],
+:root [class*="bg-[#E2E8F2]"] {
+  background-color: #101522;
+}
+
+:root .text-emerald-600,
+:root .text-emerald-700,
+:root .text-emerald-800 {
+  color: #10B981;
+}
+
+:root .text-rose-600,
+:root .text-rose-700,
+:root .text-rose-800 {
+  color: #EF4444;
+}
+
+:root .hover\:bg-slate-900\/\[0\.03\]:hover,
+:root .hover\:bg-slate-900\/\[0\.04\]:hover,
+:root .hover\:bg-\[\#F3F6FB\]:hover {
+  background-color: rgba(249, 250, 251, 0.05);
+}
+
+:root .divide-slate-900\/\[0\.06\] > :not(:last-child),
+:root .divide-slate-900\/\[0\.07\] > :not(:last-child) {
+  border-color: rgba(107, 114, 128, 0.25);
+}

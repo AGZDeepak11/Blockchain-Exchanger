@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ex-bg: #050814;
+  --color-ex-secondary: #101522;
+  --color-ex-card: #1F2937;
+  --color-ex-border: rgba(107, 114, 128, 0.30);
+  --color-ex-text: #F9FAFB;
+  --color-ex-muted: #9CA3AF;
+  --color-ex-subtle: #6B7280;
+  --color-ex-accent: #F9FAFB;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #050814;
+  color: #F9FAFB;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.vx-ambient-canvas {
+  display: none;
+}
+
+.glass-header {
+  background-color: #101522;
+  border-bottom: 1px solid #1F2937;
+}
+
+.glass-panel {
+  background-color: #1F2937;
+  border: 1px solid rgba(107, 114, 128, 0.30);
+}
+
+.glass-inset {
+  background-color: #101522;
+  border: 1px solid #1F2937;
+}
+
+.glass-input {
+  background-color: #050814;
+  border: 1px solid rgba(107, 114, 128, 0.35);
+  color: #F9FAFB;
+  transition: border-color 120ms ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: #F9FAFB;
+}

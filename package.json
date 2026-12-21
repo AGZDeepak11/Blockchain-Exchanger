@@ -1,0 +1,31 @@
+{
+  "name": "visionx-exchange",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VISIONX EXCHANGE — Centralized Cryptocurrency Spot Exchange (Paper Trading / Simulation MVP)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:db": "node scripts/dev-pg.mjs",
+    "dev:api": "npm run dev --workspace=@visionx/api",
+    "dev:web": "npm run dev --workspace=@visionx/web",
+    "dev:admin": "npm run dev --workspace=@visionx/admin",
+    "build": "npm run build --workspace=@visionx/shared && npm run build --workspace=@visionx/api && npm run build --workspace=@visionx/web && npm run build --workspace=@visionx/admin",
+    "typecheck": "npm run typecheck --workspace=@visionx/shared && npm run typecheck --workspace=@visionx/api && npm run typecheck --workspace=@visionx/web && npm run typecheck --workspace=@visionx/admin",
+    "test": "npm run test --workspace=@visionx/shared && npm run test --workspace=@visionx/api && npm run test --workspace=@visionx/web && npm run test --workspace=@visionx/admin",
+    "prisma:generate": "npm run prisma:generate --workspace=@visionx/api",
+    "prisma:migrate": "npm run prisma:migrate --workspace=@visionx/api",
+    "prisma:push": "npm run prisma:push --workspace=@visionx/api",
+    "prisma:seed": "npm run prisma:seed --workspace=@visionx/api"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-socket": "0.3.3"
+  },
+  "engines": {
+    "node": ">=20.18.0",
+    "npm": ">=10.0.0"
+  }
+}

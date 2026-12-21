@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "./dashboard.css";
+@import "./trading.css";
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0b0e11;
+  --bg-secondary: #131722;
+  --bg-card: #181d27;
+  --border-color: #262d3a;
+  --accent-blue: #3b82f6;
+  --accent-blue-hover: #2563eb;
+  --positive: #16c784;
+  --negative: #ea3943;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.cx-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .cx-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.cx-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0.625rem;
+}
+
+.cx-panel-elevated {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+}
+
+.cx-inset {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.cx-input {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  transition: border-color 140ms ease;
+}
+
+.cx-input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.cx-btn-blue {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 140ms ease;
+}
+
+.cx-btn-blue:hover:not(:disabled) {
+  background-color: var(--accent-blue-hover);
+}
+
+.cx-btn-buy {
+  background-color: var(--positive);
+  color: #06281e;
+  font-weight: 700;
+  transition: opacity 140ms ease;
+}
+
+.cx-btn-buy:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.cx-btn-sell {
+  background-color: var(--negative);
+  color: #ffffff;
+  font-weight: 700;
+  transition: opacity 140ms ease;
+}
+
+.cx-btn-sell:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.text-positive {
+  color: var(--positive);
+}
+
+.text-negative {
+  color: var(--negative);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}

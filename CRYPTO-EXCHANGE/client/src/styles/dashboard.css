@@ -1,0 +1,19 @@
+.cx-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0.625rem;
+  padding: 1rem 1.25rem;
+}
+
+.cx-table-row {
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 120ms ease;
+}
+
+.cx-table-row:last-child {
+  border-bottom: none;
+}
+
+.cx-table-row:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+}

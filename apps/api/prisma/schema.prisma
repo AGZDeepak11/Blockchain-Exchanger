@@ -1,0 +1,575 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum UserStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  SUSPENDED
+  LOCKED
+  CLOSED
+}
+
+enum RoleType {
+  TRADER
+  ADMIN
+  SUPER_ADMIN
+  RISK_OFFICER
+  COMPLIANCE_OFFICER
+  SUPPORT
+  LIQUIDITY_BOT
+}
+
+enum KycStatus {
+  NOT_STARTED
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AssetType {
+  CRYPTO
+  STABLECOIN
+  FIAT_SIMULATED
+}
+
+enum PairStatus {
+  ACTIVE
+  HALTED
+  DELISTED
+}
+
+enum OrderSide {
+  BUY
+  SELL
+}
+
+enum OrderType {
+  MARKET
+  LIMIT
+  STOP_LIMIT
+}
+
+enum OrderStatus {
+  PENDING
+  OPEN
+  PARTIALLY_FILLED
+  FILLED
+  CANCELLED
+  REJECTED
+}
+
+enum TimeInForce {
+  GTC
+  IOC
+  FOK
+}
+
+enum OrderEventType {
+  CREATED
+  VALIDATED
+  OPENED
+  PARTIALLY_FILLED
+  FILLED
+  CANCELLED
+  REJECTED
+  FUNDS_RESERVED
+  FUNDS_RELEASED
+  TRIGGERED
+}
+
+enum LedgerAccountType {
+  USER_AVAILABLE
+  USER_LOCKED
+  SYSTEM_CLEARING
+  SYSTEM_FEE_REVENUE
+  SIMULATED_DEPOSIT_POOL
+  SIMULATED_WITHDRAWAL_POOL
+  SANDBOX_LIQUIDITY
+}
+
+enum LedgerTransactionType {
+  SIMULATED_DEPOSIT
+  SIMULATED_WITHDRAWAL
+  ORDER_RESERVATION
+  ORDER_RELEASE
+  TRADE_SETTLEMENT
+  FEE_COLLECTION
+  INTERNAL_TRANSFER
+  RECONCILIATION_ADJUSTMENT
+}
+
+enum LedgerEntryDirection {
+  DEBIT
+  CREDIT
+}
+
+enum TransferStatus {
+  PENDING
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum NotificationType {
+  ORDER_FILLED
+  ORDER_PARTIAL
+  ORDER_CANCELLED
+  DEPOSIT_SIMULATED
+  WITHDRAWAL_SIMULATED
+  SECURITY_ALERT
+  SYSTEM_ANNOUNCEMENT
+}
+
+enum AuditSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+// ============================================================================
+// 1. IDENTITY, SESSIONS, ROLES & KYC
+// ============================================================================
+
+model User {
+  id                  String     @id @default(uuid()) @db.Uuid
+  email               String     @unique @db.VarChar(255)
+  username            String     @unique @db.VarChar(64)
+  passwordHash        String     @map("password_hash") @db.Text
+  status              UserStatus @default(PENDING_VERIFICATION)
+  emailVerifiedAt     DateTime?  @map("email_verified_at") @db.Timestamptz
+  googleSub           String?    @unique @map("google_sub") @db.VarChar(128)
+  twoFactorEnabled    Boolean    @default(false) @map("two_factor_enabled")
+  twoFactorSecretEnc  String?    @map("two_factor_secret_enc") @db.Text
+  failedLoginAttempts Int        @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime?  @map("locked_until") @db.Timestamptz
+  feeTierId           String?    @map("fee_tier_id") @db.Uuid
+  isSimulatedAccount  Boolean    @default(true) @map("is_simulated_account")
+  createdAt           DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt           DateTime   @updatedAt @map("updated_at") @db.Timestamptz
+
+  feeTier       FeeTier?       @relation(fields: [feeTierId], references: [id])
+  sessions      Session[]
+  roles         UserRole[]
+  kycRecords    KycRecord[]
+  wallets       Wallet[]
+  ledgerAccounts LedgerAccount[]
+  orders        Order[]
+  makerTrades   Trade[]        @relation("MakerTrades")
+  takerTrades   Trade[]        @relation("TakerTrades")
+  deposits      Deposit[]
+  withdrawals   Withdrawal[]
+  notifications Notification[]
+  watchlists    Watchlist[]
+  passkeys      PasskeyCredential[]
+  auditLogs     AuditLog[]     @relation("AuditActor")
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("users")
+}
+
+model PasskeyCredential {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  credentialId String    @unique @map("credential_id") @db.VarChar(512)
+  publicKeyPem String    @map("public_key_pem") @db.Text
+  algorithm    Int
+  signCount    Int       @default(0) @map("sign_count")
+  transports   String[]  @default([])
+  label        String    @default("Device Passkey") @db.VarChar(128)
+  lastUsedAt   DateTime? @map("last_used_at") @db.Timestamptz
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("passkey_credentials")
+}
+
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @map("user_id") @db.Uuid
+  refreshTokenHash String    @unique @map("refresh_token_hash") @db.Text
+  ipAddress        String?   @map("ip_address") @db.VarChar(64)
+  userAgent        String?   @map("user_agent") @db.VarChar(512)
+  expiresAt        DateTime  @map("expires_at") @db.Timestamptz
+  revokedAt        DateTime? @map("revoked_at") @db.Timestamptz
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model UserRole {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  role       RoleType
+  grantedBy  String?  @map("granted_by") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, role])
+  @@index([role])
+  @@map("user_roles")
+}
+
+model KycRecord {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @map("user_id") @db.Uuid
+  status          KycStatus @default(NOT_STARTED)
+  level           Int       @default(1)
+  fullName        String?   @map("full_name") @db.VarChar(255)
+  countryCode     String?   @map("country_code") @db.VarChar(8)
+  documentType    String?   @map("document_type") @db.VarChar(64)
+  documentRef     String?   @map("document_ref") @db.VarChar(128)
+  reviewerId      String?   @map("reviewer_id") @db.Uuid
+  rejectionReason String?   @map("rejection_reason") @db.Text
+  reviewedAt      DateTime? @map("reviewed_at") @db.Timestamptz
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@map("kyc_records")
+}
+
+// ============================================================================
+// 2. MARKET CONFIGURATION, ASSETS, PAIRS & FEE TIERS
+// ============================================================================
+
+model Asset {
+  id                  String    @id @default(uuid()) @db.Uuid
+  symbol              String    @unique @db.VarChar(16)
+  name                String    @db.VarChar(64)
+  assetType           AssetType @default(CRYPTO) @map("asset_type")
+  decimals            Int       @default(8)
+  isActive            Boolean   @default(true) @map("is_active")
+  depositEnabled      Boolean   @default(true) @map("deposit_enabled")
+  withdrawalEnabled   Boolean   @default(true) @map("withdrawal_enabled")
+  minSimulatedDeposit Decimal   @default(0) @map("min_simulated_deposit") @db.Decimal(36, 18)
+  minSimulatedWithdraw Decimal  @default(0) @map("min_simulated_withdraw") @db.Decimal(36, 18)
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  basePairs      TradingPair[]   @relation("BaseAsset")
+  quotePairs     TradingPair[]   @relation("QuoteAsset")
+  wallets        Wallet[]
+  ledgerAccounts LedgerAccount[]
+  ledgerEntries  LedgerEntry[]
+  deposits       Deposit[]
+  withdrawals    Withdrawal[]
+
+  @@map("assets")
+}
+
+model TradingPair {
+  id               String     @id @default(uuid()) @db.Uuid
+  symbol           String     @unique @db.VarChar(32)
+  baseAssetId      String     @map("base_asset_id") @db.Uuid
+  quoteAssetId     String     @map("quote_asset_id") @db.Uuid
+  status           PairStatus @default(ACTIVE)
+  basePrecision    Int        @default(8) @map("base_precision")
+  quotePrecision   Int        @default(2) @map("quote_precision")
+  tickSize         Decimal    @map("tick_size") @db.Decimal(36, 18)
+  stepSize         Decimal    @map("step_size") @db.Decimal(36, 18)
+  minOrderQty      Decimal    @map("min_order_qty") @db.Decimal(36, 18)
+  maxOrderQty      Decimal    @map("max_order_qty") @db.Decimal(36, 18)
+  minNotional      Decimal    @map("min_notional") @db.Decimal(36, 18)
+  makerFeeRate     Decimal    @map("maker_fee_rate") @db.Decimal(18, 8)
+  takerFeeRate     Decimal    @map("taker_fee_rate") @db.Decimal(18, 8)
+  createdAt        DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime   @updatedAt @map("updated_at") @db.Timestamptz
+
+  baseAsset  Asset       @relation("BaseAsset", fields: [baseAssetId], references: [id])
+  quoteAsset Asset       @relation("QuoteAsset", fields: [quoteAssetId], references: [id])
+  orders     Order[]
+  trades     Trade[]
+  watchlists Watchlist[]
+
+  @@unique([baseAssetId, quoteAssetId])
+  @@index([status])
+  @@map("trading_pairs")
+}
+
+model FeeTier {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String   @unique @db.VarChar(64)
+  minVolume30d Decimal  @default(0) @map("min_volume_30d") @db.Decimal(36, 18)
+  makerFeeRate Decimal  @map("maker_fee_rate") @db.Decimal(18, 8)
+  takerFeeRate Decimal  @map("taker_fee_rate") @db.Decimal(18, 8)
+  isDefault    Boolean  @default(false) @map("is_default")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  users User[]
+
+  @@map("fee_tiers")
+}
+
+// ============================================================================
+// 3. TRADING ENGINE: ORDERS, ORDER EVENTS & TRADES
+// ============================================================================
+
+model Order {
+  id                String      @id @default(uuid()) @db.Uuid
+  userId            String      @map("user_id") @db.Uuid
+  tradingPairId     String      @map("trading_pair_id") @db.Uuid
+  clientOrderId     String?     @map("client_order_id") @db.VarChar(64)
+  idempotencyKey    String      @unique @map("idempotency_key") @db.VarChar(128)
+  side              OrderSide
+  type              OrderType
+  timeInForce       TimeInForce @default(GTC) @map("time_in_force")
+  status            OrderStatus @default(PENDING)
+  price             Decimal?    @db.Decimal(36, 18)
+  stopPrice         Decimal?    @map("stop_price") @db.Decimal(36, 18)
+  triggeredAt       DateTime?   @map("triggered_at") @db.Timestamptz
+  quantity          Decimal     @db.Decimal(36, 18)
+  filledQuantity    Decimal     @default(0) @map("filled_quantity") @db.Decimal(36, 18)
+  remainingQuantity Decimal     @map("remaining_quantity") @db.Decimal(36, 18)
+  reservedQuoteAmount Decimal   @default(0) @map("reserved_quote_amount") @db.Decimal(36, 18)
+  sequenceNumber    BigInt?     @map("sequence_number")
+  rejectReason      String?     @map("reject_reason") @db.VarChar(255)
+  placedAt          DateTime    @default(now()) @map("placed_at") @db.Timestamptz
+  updatedAt         DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+  closedAt          DateTime?   @map("closed_at") @db.Timestamptz
+
+  user        User         @relation(fields: [userId], references: [id])
+  tradingPair TradingPair  @relation(fields: [tradingPairId], references: [id])
+  events      OrderEvent[]
+  makerTrades Trade[]      @relation("MakerOrder")
+  takerTrades Trade[]      @relation("TakerOrder")
+
+  @@unique([userId, clientOrderId])
+  @@index([tradingPairId, status, side, price, placedAt])
+  @@index([tradingPairId, type, status, stopPrice])
+  @@index([userId, status, placedAt(sort: Desc)])
+  @@map("orders")
+}
+
+model OrderEvent {
+  id          String         @id @default(uuid()) @db.Uuid
+  orderId     String         @map("order_id") @db.Uuid
+  eventType   OrderEventType @map("event_type")
+  payload     Json?
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+  @@map("order_events")
+}
+
+model Trade {
+  id                String    @id @default(uuid()) @db.Uuid
+  tradingPairId     String    @map("trading_pair_id") @db.Uuid
+  makerOrderId      String    @map("maker_order_id") @db.Uuid
+  takerOrderId      String    @map("taker_order_id") @db.Uuid
+  makerUserId       String    @map("maker_user_id") @db.Uuid
+  takerUserId       String    @map("taker_user_id") @db.Uuid
+  takerSide         OrderSide @map("taker_side")
+  price             Decimal   @db.Decimal(36, 18)
+  quantity          Decimal   @db.Decimal(36, 18)
+  quoteAmount       Decimal   @map("quote_amount") @db.Decimal(36, 18)
+  makerFeeAmount    Decimal   @map("maker_fee_amount") @db.Decimal(36, 18)
+  takerFeeAmount    Decimal   @map("taker_fee_amount") @db.Decimal(36, 18)
+  isSimulated       Boolean   @default(true) @map("is_simulated")
+  executedAt        DateTime  @default(now()) @map("executed_at") @db.Timestamptz
+
+  tradingPair TradingPair @relation(fields: [tradingPairId], references: [id])
+  makerOrder  Order       @relation("MakerOrder", fields: [makerOrderId], references: [id])
+  takerOrder  Order       @relation("TakerOrder", fields: [takerOrderId], references: [id])
+  makerUser   User        @relation("MakerTrades", fields: [makerUserId], references: [id])
+  takerUser   User        @relation("TakerTrades", fields: [takerUserId], references: [id])
+
+  @@index([tradingPairId, executedAt(sort: Desc)])
+  @@index([makerUserId, executedAt(sort: Desc)])
+  @@index([takerUserId, executedAt(sort: Desc)])
+  @@map("trades")
+}
+
+// ============================================================================
+// 4. FINANCIAL LEDGER & SIMULATED WALLETS (DOUBLE-ENTRY ACCOUNTING)
+// ============================================================================
+
+model Wallet {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @map("user_id") @db.Uuid
+  assetId          String   @map("asset_id") @db.Uuid
+  availableBalance Decimal  @default(0) @map("available_balance") @db.Decimal(36, 18)
+  lockedBalance    Decimal  @default(0) @map("locked_balance") @db.Decimal(36, 18)
+  isSimulated      Boolean  @default(true) @map("is_simulated")
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  asset Asset @relation(fields: [assetId], references: [id])
+
+  @@unique([userId, assetId])
+  @@index([userId])
+  @@map("wallets")
+}
+
+model LedgerAccount {
+  id          String            @id @default(uuid()) @db.Uuid
+  userId      String?           @map("user_id") @db.Uuid
+  assetId     String            @map("asset_id") @db.Uuid
+  accountType LedgerAccountType @map("account_type")
+  code        String            @unique @db.VarChar(128)
+  balance     Decimal           @default(0) @db.Decimal(36, 18)
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+
+  user    User?         @relation(fields: [userId], references: [id])
+  asset   Asset         @relation(fields: [assetId], references: [id])
+  entries LedgerEntry[]
+
+  @@unique([userId, assetId, accountType])
+  @@index([accountType, assetId])
+  @@map("ledger_accounts")
+}
+
+model LedgerTransaction {
+  id             String                @id @default(uuid()) @db.Uuid
+  idempotencyKey String                @unique @map("idempotency_key") @db.VarChar(128)
+  txType         LedgerTransactionType @map("tx_type")
+  referenceType  String                @map("reference_type") @db.VarChar(64)
+  referenceId    String                @map("reference_id") @db.VarChar(128)
+  description    String?               @db.VarChar(255)
+  metadata       Json?
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz
+
+  entries LedgerEntry[]
+
+  @@index([referenceType, referenceId])
+  @@index([txType, createdAt(sort: Desc)])
+  @@map("ledger_transactions")
+}
+
+model LedgerEntry {
+  id            String               @id @default(uuid()) @db.Uuid
+  transactionId String               @map("transaction_id") @db.Uuid
+  accountId     String               @map("account_id") @db.Uuid
+  assetId       String               @map("asset_id") @db.Uuid
+  direction     LedgerEntryDirection
+  amount        Decimal              @db.Decimal(36, 18)
+  balanceAfter  Decimal              @map("balance_after") @db.Decimal(36, 18)
+  createdAt     DateTime             @default(now()) @map("created_at") @db.Timestamptz
+
+  transaction LedgerTransaction @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  account     LedgerAccount     @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  asset       Asset             @relation(fields: [assetId], references: [id])
+
+  @@index([accountId, createdAt(sort: Desc)])
+  @@index([transactionId])
+  @@map("ledger_entries")
+}
+
+model Deposit {
+  id             String         @id @default(uuid()) @db.Uuid
+  userId         String         @map("user_id") @db.Uuid
+  assetId        String         @map("asset_id") @db.Uuid
+  amount         Decimal        @db.Decimal(36, 18)
+  status         TransferStatus @default(PENDING)
+  idempotencyKey String         @unique @map("idempotency_key") @db.VarChar(128)
+  isSimulated    Boolean        @default(true) @map("is_simulated")
+  referenceNote  String?        @map("reference_note") @db.VarChar(255)
+  completedAt    DateTime?      @map("completed_at") @db.Timestamptz
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz
+
+  user  User  @relation(fields: [userId], references: [id])
+  asset Asset @relation(fields: [assetId], references: [id])
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([status])
+  @@map("deposits")
+}
+
+model Withdrawal {
+  id                 String         @id @default(uuid()) @db.Uuid
+  userId             String         @map("user_id") @db.Uuid
+  assetId            String         @map("asset_id") @db.Uuid
+  amount             Decimal        @db.Decimal(36, 18)
+  destinationLabel   String         @map("destination_label") @db.VarChar(255)
+  status             TransferStatus @default(PENDING)
+  idempotencyKey     String         @unique @map("idempotency_key") @db.VarChar(128)
+  isSimulated        Boolean        @default(true) @map("is_simulated")
+  reviewedBy         String?        @map("reviewed_by") @db.Uuid
+  rejectionReason    String?        @map("rejection_reason") @db.VarChar(255)
+  completedAt        DateTime?      @map("completed_at") @db.Timestamptz
+  createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz
+
+  user  User  @relation(fields: [userId], references: [id])
+  asset Asset @relation(fields: [assetId], references: [id])
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([status])
+  @@map("withdrawals")
+}
+
+// ============================================================================
+// 5. NOTIFICATIONS, WATCHLISTS & AUDIT LOGGING
+// ============================================================================
+
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  type      NotificationType
+  title     String           @db.VarChar(160)
+  message   String           @db.Text
+  metadata  Json?
+  readAt    DateTime?        @map("read_at") @db.Timestamptz
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt(sort: Desc)])
+  @@map("notifications")
+}
+
+model Watchlist {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  tradingPairId String   @map("trading_pair_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tradingPair TradingPair @relation(fields: [tradingPairId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tradingPairId])
+  @@map("watchlists")
+}
+
+model AuditLog {
+  id         String        @id @default(uuid()) @db.Uuid
+  actorId    String?       @map("actor_id") @db.Uuid
+  action     String        @db.VarChar(128)
+  targetType String        @map("target_type") @db.VarChar(64)
+  targetId   String?       @map("target_id") @db.VarChar(128)
+  severity   AuditSeverity @default(INFO)
+  ipAddress  String?       @map("ip_address") @db.VarChar(64)
+  userAgent  String?       @map("user_agent") @db.VarChar(512)
+  details    Json?
+  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt(sort: Desc)])
+  @@index([action, createdAt(sort: Desc)])
+  @@index([targetType, targetId])
+  @@map("audit_logs")
+}
