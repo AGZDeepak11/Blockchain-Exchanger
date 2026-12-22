@@ -237,6 +237,7 @@ function ContinueWithGoogleButton({
   const { data: googleConfig } = useQuery({
     queryKey: ['google-oauth-config'],
     queryFn: exchangeApi.getGoogleOAuthStatus,
+    enabled: Boolean(getApiBaseUrl()),
     staleTime: 60000,
     retry: false,
   });
@@ -399,7 +400,9 @@ export function LoginPage() {
   const { data: googleStatus } = useQuery({
     queryKey: ['google-oauth-config'],
     queryFn: exchangeApi.getGoogleOAuthStatus,
+    enabled: Boolean(getApiBaseUrl()),
     staleTime: 60000,
+    retry: false,
   });
 
   const googleExchangeMutation = useMutation({
@@ -423,12 +426,28 @@ export function LoginPage() {
   });
 
   const googleIdTokenMutation = useMutation({
-    mutationFn: (payload: { credential: string; totpCode?: string }) =>
-      exchangeApi.loginWithGoogleIdToken(payload),
-    onSuccess: (session) => {
+    mutationFn: async (payload: { credential: string; totpCode?: string }) => {
+      if (!getApiBaseUrl()) {
+        // Static hosting (GitHub Pages) with no backend API configured:
+        // avoid sending a POST request that returns 405 Method Not Allowed.
+        return null;
+      }
+      return exchangeApi.loginWithGoogleIdToken(payload);
+    },
+    onSuccess: (session, vars) => {
       setPendingGoogleCredential(null);
-      applySession(session);
-      navigate(postLoginTarget, { replace: true });
+      if (session) {
+        applySession(session);
+        navigate(postLoginTarget, { replace: true });
+        return;
+      }
+      const claims = decodeGoogleJwtClaims(vars.credential);
+      if (claims?.email) {
+        applyPreviewSession({ email: claims.email, displayName: claims.name });
+        navigate(postLoginTarget, { replace: true });
+        return;
+      }
+      setErrorMsg('Unable to read Google profile claims.');
     },
     onError: (err, vars) => {
       if (err instanceof ApiError && err.code === 'TWO_FACTOR_REQUIRED') {
