@@ -33,8 +33,9 @@ export const ForgotPasswordRequestSchema = z.object({
 });
 
 export const ResetPasswordRequestSchema = z.object({
-  token: z.string().min(6),
-  newPassword: z.string().min(10).max(128),
+  email: z.string().email().optional(),
+  token: z.string().min(6, 'Enter the 6-digit OTP code or reset token'),
+  newPassword: z.string().min(10, 'Password must be at least 10 characters').max(128),
 });
 
 export const ChangePasswordRequestSchema = z.object({

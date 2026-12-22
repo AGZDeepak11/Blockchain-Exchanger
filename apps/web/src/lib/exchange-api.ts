@@ -305,11 +305,19 @@ export const exchangeApi = {
       body: payload,
     }),
   forgotPassword: (email: string) =>
-    apiRequest<{ requested: boolean; devResetToken?: string }>('/auth/forgot-password', {
+    apiRequest<{
+      requested: boolean;
+      maskedEmail?: string;
+      deliveredVia?: 'smtp' | 'dev_preview';
+      expiresInSeconds?: number;
+      devResetToken?: string;
+      smtpWarning?: string;
+      devInboxPreview?: { to: string; subject: string; code: string; body: string };
+    }>('/auth/forgot-password', {
       method: 'POST',
       body: { email },
     }),
-  resetPassword: (payload: { token: string; newPassword: string }) =>
+  resetPassword: (payload: { email?: string; token: string; newPassword: string }) =>
     apiRequest<{ reset: boolean }>('/auth/reset-password', { method: 'POST', body: payload }),
   changePassword: (payload: { currentPassword: string; newPassword: string }) =>
     apiRequest<{ changed: boolean }>('/auth/change-password', {

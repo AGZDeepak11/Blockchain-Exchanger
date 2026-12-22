@@ -28,7 +28,7 @@ export interface DispatchOtpMailInput extends SmtpConfig {
   to: string;
   subject: string;
   code: string;
-  purpose: 'login' | 'verify_email';
+  purpose: 'login' | 'verify_email' | 'reset_password';
 }
 
 export function resolveEffectiveSmtpConfig(cfg: SmtpConfig): {
@@ -164,6 +164,14 @@ async function sendViaSmtp(
     await smtpCommand(socket, `RCPT TO:<${input.to}>`, [250, 251]);
     await smtpCommand(socket, 'DATA', [354]);
 
+    const purposeLabel =
+      input.purpose === 'login'
+        ? 'sign-in'
+        : input.purpose === 'reset_password'
+          ? 'password reset'
+          : 'email verification';
+    const ttlMinutes = input.purpose === 'reset_password' ? 10 : 5;
+
     const mimeMessage = [
       `From: Exchanger Security <${resolved.from}>`,
       `To: <${input.to}>`,
@@ -171,9 +179,9 @@ async function sendViaSmtp(
       'MIME-Version: 1.0',
       'Content-Type: text/plain; charset=utf-8',
       '',
-      `Your Exchanger ${input.purpose === 'login' ? 'sign-in' : 'email verification'} code is: ${input.code}`,
+      `Your Exchanger ${purposeLabel} code is: ${input.code}`,
       '',
-      'This code expires in 5 minutes. Do not share it with anyone.',
+      `This code expires in ${ttlMinutes} minutes. Do not share it with anyone.`,
       '.',
     ].join('\r\n');
 
@@ -186,6 +194,7 @@ async function sendViaSmtp(
 
 export async function dispatchOtpMail(input: DispatchOtpMailInput): Promise<{
   deliveredVia: 'smtp' | 'dev_preview';
+  smtpError?: string;
   preview: {
     to: string;
     subject: string;
@@ -193,18 +202,43 @@ export async function dispatchOtpMail(input: DispatchOtpMailInput): Promise<{
     body: string;
   };
 }> {
+  const purposeLabel =
+    input.purpose === 'login'
+      ? 'sign-in'
+      : input.purpose === 'reset_password'
+        ? 'password reset'
+        : 'email verification';
+  const ttlMinutes = input.purpose === 'reset_password' ? 10 : 5;
+
   const resolved = resolveEffectiveSmtpConfig(input);
   if (resolved.configured) {
-    await sendViaSmtp(input, resolved);
-    return {
-      deliveredVia: 'smtp',
-      preview: {
-        to: input.to,
-        subject: input.subject,
-        code: '',
-        body: `Verification code delivered via ${resolved.host}. Check your Gmail inbox.`,
-      },
-    };
+    try {
+      await sendViaSmtp(input, resolved);
+      return {
+        deliveredVia: 'smtp',
+        preview: {
+          to: input.to,
+          subject: input.subject,
+          code: '',
+          body: `Verification code delivered via ${resolved.host}. Check your Gmail inbox.`,
+        },
+      };
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : String(err);
+      if (process.env.NODE_ENV === 'production') {
+        throw err;
+      }
+      return {
+        deliveredVia: 'dev_preview',
+        smtpError: reason,
+        preview: {
+          to: input.to,
+          subject: input.subject,
+          code: input.code,
+          body: `SMTP failed (${reason}). Use dev code ${input.code} (expires in ${ttlMinutes} min).`,
+        },
+      };
+    }
   }
 
   return {
@@ -213,7 +247,7 @@ export async function dispatchOtpMail(input: DispatchOtpMailInput): Promise<{
       to: input.to,
       subject: input.subject,
       code: input.code,
-      body: `Your Exchanger ${input.purpose === 'login' ? 'sign-in' : 'email verification'} code is ${input.code} (expires in 5 minutes).`,
+      body: `Your Exchanger ${purposeLabel} code is ${input.code} (expires in ${ttlMinutes} minutes).`,
     },
   };
 }

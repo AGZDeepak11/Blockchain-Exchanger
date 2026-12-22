@@ -216,12 +216,12 @@ export class AuthController {
 
   @Post('reset-password')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Reset password with recovery token' })
+  @ApiOperation({ summary: 'Reset password with 6-digit Gmail OTP or recovery token' })
   resetPassword(
     @Body(new ZodValidationPipe(ResetPasswordRequestSchema))
-    body: { token: string; newPassword: string },
+    body: { email?: string; token: string; newPassword: string },
   ) {
-    return this.authService.resetPassword(body.token, body.newPassword);
+    return this.authService.resetPassword(body.token, body.newPassword, body.email);
   }
 
   @Post('change-password')

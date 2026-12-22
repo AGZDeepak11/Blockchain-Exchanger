@@ -872,7 +872,7 @@ export function LoginPage() {
 
 export function RegisterPage() {
   const navigate = useNavigate();
-  const { applySession } = useAuth();
+  const { applySession, applyPreviewSession } = useAuth();
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -881,16 +881,33 @@ export function RegisterPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const registerMutation = useMutation({
-    mutationFn: () => exchangeApi.register({ email, username, password }),
+    mutationFn: () => {
+      if (!getApiBaseUrl()) {
+        throw new ApiError(
+          0,
+          'STATIC_HOST',
+          'Email registration requires a running backend API. Use "Continue with Google" for preview access on GitHub Pages.',
+        );
+      }
+      return exchangeApi.register({
+        email: email.trim().toLowerCase(),
+        username: username.trim(),
+        password,
+      });
+    },
     onSuccess: (session) => {
       applySession(session);
       if (session.devEmailVerificationToken) {
         sessionStorage.setItem('vx_dev_verify_token', session.devEmailVerificationToken);
       }
-      navigate('/wallet');
+      navigate('/exchange/BTC-USDT', { replace: true });
     },
     onError: (err) => {
-      setErrorMsg(err instanceof ApiError ? err.message : 'Registration failed');
+      if (err instanceof ApiError) {
+        setErrorMsg(err.message);
+        return;
+      }
+      setErrorMsg('Registration failed. Please check your details and try again.');
     },
   });
 
@@ -915,6 +932,15 @@ export function RegisterPage() {
               setErrorMsg('Please agree to the Terms & Conditions to continue.');
               return;
             }
+            const cleanUser = username.trim();
+            if (!/^[a-zA-Z0-9_]{3,32}$/.test(cleanUser)) {
+              setErrorMsg('Username must be 3–32 characters using letters, numbers, or underscores.');
+              return;
+            }
+            if (password.length < 10) {
+              setErrorMsg('Password must be at least 10 characters long.');
+              return;
+            }
             setErrorMsg(null);
             registerMutation.mutate();
           }}
@@ -923,7 +949,7 @@ export function RegisterPage() {
             type="text"
             required
             minLength={3}
-            pattern="[a-zA-Z0-9_]+"
+            maxLength={32}
             aria-label="Username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -1000,16 +1026,39 @@ export function RegisterPage() {
           <ContinueWithGoogleButton
             onCredential={(credential) => {
               setErrorMsg(null);
+              if (!getApiBaseUrl()) {
+                const claims = decodeGoogleJwtClaims(credential);
+                if (claims?.email) {
+                  applyPreviewSession({ email: claims.email, displayName: claims.name });
+                  navigate('/exchange/BTC-USDT', { replace: true });
+                  return;
+                }
+                setErrorMsg('Unable to read Google profile claims.');
+                return;
+              }
               exchangeApi
                 .loginWithGoogleIdToken({ credential })
                 .then((session) => {
                   applySession(session);
-                  navigate('/wallet');
+                  navigate('/exchange/BTC-USDT', { replace: true });
                 })
                 .catch((err) => {
                   if (err instanceof ApiError && err.code === 'TWO_FACTOR_REQUIRED') {
                     navigate('/login');
                     return;
+                  }
+                  const isStaticOrOffline =
+                    !(err instanceof ApiError) ||
+                    err.status === 0 ||
+                    err.status === 404 ||
+                    err.status === 405;
+                  if (isStaticOrOffline) {
+                    const claims = decodeGoogleJwtClaims(credential);
+                    if (claims?.email) {
+                      applyPreviewSession({ email: claims.email, displayName: claims.name });
+                      navigate('/exchange/BTC-USDT', { replace: true });
+                      return;
+                    }
                   }
                   setErrorMsg(err instanceof ApiError ? err.message : 'Google sign-in failed');
                 });
@@ -1023,26 +1072,78 @@ export function RegisterPage() {
 
 export function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
-  const [devToken, setDevToken] = useState<string | null>(null);
-  const [tokenInput, setTokenInput] = useState('');
+  const [otpCode, setOtpCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const [otpInfo, setOtpInfo] = useState<{
+    maskedEmail: string;
+    deliveredVia: 'smtp' | 'dev_preview';
+    devCode?: string;
+    body?: string;
+  } | null>(null);
   const [status, setStatus] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [resetDone, setResetDone] = useState(false);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const id = window.setTimeout(() => setResendCooldown((v) => Math.max(0, v - 1)), 1000);
+    return () => window.clearTimeout(id);
+  }, [resendCooldown]);
 
   const requestMutation = useMutation({
-    mutationFn: () => exchangeApi.forgotPassword(email),
-    onSuccess: (res) => {
-      if (res.devResetToken) {
-        setDevToken(res.devResetToken);
-        setTokenInput(res.devResetToken);
+    mutationFn: () => {
+      if (!getApiBaseUrl()) {
+        throw new ApiError(
+          0,
+          'STATIC_HOST',
+          'Password reset OTP requires a running backend API.',
+        );
       }
-      setStatus('If an account matches that email, a reset token has been generated.');
+      return exchangeApi.forgotPassword(email.trim().toLowerCase());
+    },
+    onSuccess: (res) => {
+      setErrorMsg(null);
+      setResetDone(false);
+      setResendCooldown(30);
+      setOtpInfo({
+        maskedEmail: res.maskedEmail ?? email.trim().toLowerCase(),
+        deliveredVia: res.deliveredVia ?? 'dev_preview',
+        devCode: res.devResetToken,
+        body: res.devInboxPreview?.body,
+      });
+      if (res.deliveredVia === 'smtp') {
+        setStatus(`6-digit reset OTP sent to ${res.maskedEmail ?? email}. Check your Gmail inbox.`);
+      } else {
+        setStatus(
+          res.smtpWarning
+            ? `Gmail SMTP unavailable — dev preview code generated for ${res.maskedEmail ?? email}.`
+            : `Reset OTP ready for ${res.maskedEmail ?? email}.`,
+        );
+      }
+    },
+    onError: (err) => {
+      setStatus(null);
+      setErrorMsg(err instanceof ApiError ? err.message : 'Unable to send reset OTP.');
     },
   });
 
   const resetMutation = useMutation({
-    mutationFn: () => exchangeApi.resetPassword({ token: tokenInput, newPassword }),
+    mutationFn: () =>
+      exchangeApi.resetPassword({
+        email: email.trim().toLowerCase(),
+        token: otpCode.trim(),
+        newPassword,
+      }),
     onSuccess: () => {
+      setErrorMsg(null);
+      setResetDone(true);
       setStatus('Password updated and all prior sessions revoked. You can now sign in.');
+    },
+    onError: (err) => {
+      setStatus(null);
+      setErrorMsg(err instanceof ApiError ? err.message : 'Unable to reset password.');
     },
   });
 
@@ -1061,29 +1162,56 @@ export function ForgotPasswordPage() {
           className="mt-6 space-y-3"
           onSubmit={(e) => {
             e.preventDefault();
+            setErrorMsg(null);
             requestMutation.mutate();
           }}
         >
           <input
             type="email"
             required
+            aria-label="Account email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Account email"
+            placeholder="Gmail / account email"
             className="h-11 w-full rounded-lg border border-[#1F2937] bg-[#1F2937]/55 px-3.5 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:border-[#F9FAFB] focus:outline-none"
           />
           <button
             type="submit"
-            disabled={requestMutation.isPending}
+            disabled={requestMutation.isPending || resendCooldown > 0}
             className="h-11 w-full rounded-lg bg-[#F9FAFB] text-sm font-semibold text-[#050814] transition-colors hover:bg-[#E5E7EB] disabled:opacity-50"
           >
-            Request recovery token
+            {requestMutation.isPending
+              ? 'Sending Gmail OTP...'
+              : resendCooldown > 0
+                ? `Resend OTP in ${resendCooldown}s`
+                : otpInfo
+                  ? 'Resend 6-digit OTP'
+                  : 'Send 6-digit Gmail OTP'}
           </button>
         </form>
 
-        {devToken && (
-          <div className="mt-4 break-all rounded-lg border border-[#6B7280]/35 bg-[#050814] p-3 font-mono text-[11px] text-[#F9FAFB]">
-            Dev token: {devToken}
+        {otpInfo && (
+          <div className="mt-4 space-y-1.5 rounded-lg border border-[#1F2937] bg-[#050814] p-3 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-[#10B981]">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                {otpInfo.deliveredVia === 'smtp'
+                  ? `Sent to ${otpInfo.maskedEmail}`
+                  : `Code ready for ${otpInfo.maskedEmail}`}
+              </span>
+              {otpInfo.devCode && (
+                <button
+                  type="button"
+                  onClick={() => setOtpCode(otpInfo.devCode ?? '')}
+                  className="rounded border border-[#6B7280]/40 px-2 py-0.5 font-mono text-[10px] text-[#F9FAFB] hover:border-[#F9FAFB]"
+                >
+                  Fill {otpInfo.devCode}
+                </button>
+              )}
+            </div>
+            {otpInfo.body && (
+              <p className="font-mono text-[10px] leading-relaxed text-[#9CA3AF]">{otpInfo.body}</p>
+            )}
           </div>
         )}
 
@@ -1091,36 +1219,73 @@ export function ForgotPasswordPage() {
           className="mt-5 space-y-3 border-t border-[#1F2937] pt-5"
           onSubmit={(e) => {
             e.preventDefault();
+            setErrorMsg(null);
+            if (!/^\d{6}$/.test(otpCode.trim())) {
+              setErrorMsg('Enter the 6-digit OTP code from your email.');
+              return;
+            }
+            if (newPassword.length < 10) {
+              setErrorMsg('New password must be at least 10 characters.');
+              return;
+            }
             resetMutation.mutate();
           }}
         >
           <input
             type="text"
+            inputMode="numeric"
+            maxLength={6}
             required
-            value={tokenInput}
-            onChange={(e) => setTokenInput(e.target.value)}
-            placeholder="Reset token"
-            className="h-11 w-full rounded-lg border border-[#1F2937] bg-[#1F2937]/55 px-3.5 font-mono text-xs text-[#F9FAFB] placeholder:text-[#6B7280] focus:border-[#F9FAFB] focus:outline-none"
+            aria-label="6-digit OTP code"
+            value={otpCode}
+            onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+            placeholder="6-digit Gmail OTP"
+            className="h-11 w-full rounded-lg border border-[#1F2937] bg-[#1F2937]/55 px-3.5 font-mono text-sm tracking-[0.2em] text-[#F9FAFB] placeholder:tracking-normal placeholder:text-[#6B7280] focus:border-[#F9FAFB] focus:outline-none"
           />
-          <input
-            type="password"
-            required
-            minLength={10}
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            placeholder="New password (min 10 chars)"
-            className="h-11 w-full rounded-lg border border-[#1F2937] bg-[#1F2937]/55 px-3.5 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:border-[#F9FAFB] focus:outline-none"
-          />
+          <div className="relative">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              required
+              minLength={10}
+              aria-label="New password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="New password (min 10 chars)"
+              className="h-11 w-full rounded-lg border border-[#1F2937] bg-[#1F2937]/55 px-3.5 pr-10 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:border-[#F9FAFB] focus:outline-none"
+            />
+            <button
+              type="button"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#F9FAFB]"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
           <button
             type="submit"
             disabled={resetMutation.isPending}
-            className="h-10 w-full rounded-lg border border-[#6B7280]/40 bg-[#050814] text-xs font-semibold text-[#F9FAFB] transition-colors hover:border-[#F9FAFB]"
+            className="h-11 w-full rounded-lg border border-[#6B7280]/40 bg-[#050814] text-xs font-semibold text-[#F9FAFB] transition-colors hover:border-[#F9FAFB] disabled:opacity-50"
           >
-            Reset password
+            {resetMutation.isPending ? 'Updating password...' : 'Verify OTP & Reset Password'}
           </button>
         </form>
 
-        {status && <p className="mt-3 text-xs font-medium text-[#10B981]">{status}</p>}
+        {errorMsg && (
+          <div className="mt-3 rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-[#EF4444]">
+            {errorMsg}
+          </div>
+        )}
+        {status && (
+          <div className="mt-3 space-y-2 text-xs font-medium text-[#10B981]">
+            <p>{status}</p>
+            {resetDone && (
+              <Link to="/login" className="inline-block text-[#F9FAFB] underline">
+                Sign in with your new password →
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </AuthSplitShell>
   );

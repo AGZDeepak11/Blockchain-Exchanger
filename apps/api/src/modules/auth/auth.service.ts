@@ -1085,32 +1085,96 @@ export class AuthService {
     const normalized = email.trim().toLowerCase();
     const user = await this.prisma.user.findUnique({ where: { email: normalized } });
     if (!user) {
-      return { requested: true };
+      return {
+        requested: true,
+        maskedEmail: maskEmailAddress(normalized),
+        deliveredVia: 'dev_preview' as const,
+        expiresInSeconds: 600,
+      };
     }
 
-    const token = randomBytes(24).toString('hex');
-    await this.redis.setTransient(`pw-reset:${token}`, user.id, 3600);
+    const code = generateSixDigitOtp();
+    await this.redis.setTransient(
+      `pw-reset-otp:${normalized}`,
+      JSON.stringify({ userId: user.id, codeHash: this.hashToken(code), attempts: 0 }),
+      600,
+    );
+
+    const dispatch = await dispatchOtpMail({
+      to: user.email,
+      subject: 'Your Exchanger Password Reset Code',
+      code,
+      purpose: 'reset_password',
+      ...this.getSmtpConfig(),
+    });
 
     await this.auditService.record({
       actorId: user.id,
       action: 'PASSWORD_RESET_REQUESTED',
       targetType: 'USER',
       targetId: user.id,
+      details: { deliveredVia: dispatch.deliveredVia },
     });
 
+    const isProd = this.configService.get<string>('NODE_ENV') === 'production';
     return {
       requested: true,
-      devResetToken:
-        this.configService.get<string>('NODE_ENV') !== 'production' ? token : undefined,
+      maskedEmail: maskEmailAddress(user.email),
+      deliveredVia: dispatch.deliveredVia,
+      expiresInSeconds: 600,
+      devResetToken: !isProd ? code : undefined,
+      devInboxPreview: !isProd ? dispatch.preview : undefined,
+      smtpWarning: !isProd ? dispatch.smtpError : undefined,
     };
   }
 
-  async resetPassword(token: string, newPassword: string) {
-    const userId = await this.redis.getTransient(`pw-reset:${token}`);
+  async resetPassword(token: string, newPassword: string, email?: string) {
+    const cleanedToken = token.trim();
+    let userId: string | null = null;
+    let otpKeyToDelete: string | null = null;
+    let legacyKeyToDelete: string | null = null;
+
+    if (email && /^\d{6}$/.test(cleanedToken)) {
+      const normalized = email.trim().toLowerCase();
+      const otpKey = `pw-reset-otp:${normalized}`;
+      const raw = await this.redis.getTransient(otpKey);
+      if (!raw) {
+        throw new BadRequestException({
+          code: 'INVALID_RESET_OTP',
+          message: 'Password reset code is invalid or expired. Request a new code.',
+        });
+      }
+      const parsed = JSON.parse(raw) as { userId: string; codeHash: string; attempts: number };
+      if (parsed.attempts >= 5) {
+        await this.redis.deleteTransient(otpKey);
+        throw new BadRequestException({
+          code: 'RESET_OTP_LOCKED',
+          message: 'Too many invalid attempts. Please request a new 6-digit code.',
+        });
+      }
+      if (!this.hashesMatch(parsed.codeHash, this.hashToken(cleanedToken))) {
+        await this.redis.setTransient(
+          otpKey,
+          JSON.stringify({ ...parsed, attempts: parsed.attempts + 1 }),
+          600,
+        );
+        throw new BadRequestException({
+          code: 'INVALID_RESET_OTP',
+          message: 'Invalid 6-digit password reset code.',
+        });
+      }
+      userId = parsed.userId;
+      otpKeyToDelete = otpKey;
+    } else {
+      const legacyKey = `pw-reset:${cleanedToken}`;
+      userId = await this.redis.getTransient(legacyKey);
+      legacyKeyToDelete = legacyKey;
+    }
+
     if (!userId) {
       throw new BadRequestException({
         code: 'INVALID_RESET_TOKEN',
-        message: 'Password reset token is invalid or expired',
+        message: 'Password reset code/token is invalid or expired',
       });
     }
 
@@ -1126,7 +1190,8 @@ export class AuthService {
       }),
     ]);
 
-    await this.redis.deleteTransient(`pw-reset:${token}`);
+    if (otpKeyToDelete) await this.redis.deleteTransient(otpKeyToDelete);
+    if (legacyKeyToDelete) await this.redis.deleteTransient(legacyKeyToDelete);
 
     await this.auditService.record({
       actorId: userId,
