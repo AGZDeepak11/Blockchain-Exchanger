@@ -106,42 +106,42 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             const variantStyles =
               toast.variant === 'success'
                 ? {
-                    border: 'border-[#0ECB81]/35',
-                    icon: <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0ECB81]" />,
-                    accent: 'bg-[#0ECB81]/12 border-[#0ECB81]/30',
+                    border: 'border-[#10B981]/40',
+                    icon: <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />,
+                    accent: 'bg-[#10B981]/10 border-[#10B981]/30',
                   }
                 : toast.variant === 'error'
                   ? {
-                      border: 'border-[#F6465D]/35',
+                      border: 'border-[#F6465D]/40',
                       icon: <AlertCircle className="h-4 w-4 shrink-0 text-[#F6465D]" />,
-                      accent: 'bg-[#F6465D]/12 border-[#F6465D]/30',
+                      accent: 'bg-[#F6465D]/10 border-[#F6465D]/30',
                     }
                   : {
-                      border: 'border-[#F0B90B]/35',
-                      icon: <Info className="h-4 w-4 shrink-0 text-[#F0B90B]" />,
-                      accent: 'bg-[#F0B90B]/12 border-[#F0B90B]/30',
+                      border: 'border-[#6B7280]/40',
+                      icon: <Info className="h-4 w-4 shrink-0 text-[#F9FAFB]" />,
+                      accent: 'bg-[#1F2937] border-[#6B7280]/40',
                     };
 
             return (
               <motion.div
                 key={toast.id}
                 layout
-                initial={{ opacity: 0, y: 12, scale: 0.97, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: 8, scale: 0.97, filter: 'blur(6px)' }}
-                transition={{ duration: 0.22, ease: BLUR_EASE }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.16, ease: BLUR_EASE }}
                 role="status"
-                className={`glass-panel-elevated pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 ${variantStyles.border}`}
+                className={`pointer-events-auto flex items-start gap-3 rounded-lg border bg-[#101522] p-3.5 ${variantStyles.border}`}
               >
                 <div
-                  className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${variantStyles.accent}`}
+                  className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border ${variantStyles.accent}`}
                 >
                   {variantStyles.icon}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-[#1E2329] dark:text-[#EAECEF]">{toast.title}</div>
+                  <div className="text-xs font-semibold text-[#F9FAFB]">{toast.title}</div>
                   {toast.description && (
-                    <div className="mt-0.5 break-words font-mono text-[11px] leading-relaxed text-[#707A8A] dark:text-[#848E9C]">
+                    <div className="mt-0.5 break-words font-mono text-[11px] leading-relaxed text-[#9CA3AF]">
                       {toast.description}
                     </div>
                   )}
@@ -150,7 +150,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => dismissToast(toast.id)}
                   aria-label="Dismiss notification"
-                  className="rounded-lg p-1 text-[#707A8A] transition hover:bg-black/[0.06] hover:text-[#1E2329] dark:text-[#848E9C] dark:hover:bg-white/[0.06] dark:hover:text-[#EAECEF]"
+                  className="rounded-md p-1 text-[#6B7280] transition hover:bg-[#1F2937] hover:text-[#F9FAFB]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

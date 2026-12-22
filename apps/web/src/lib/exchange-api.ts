@@ -30,8 +30,9 @@ import {
 const rawApiBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
 const rawWsBase = (import.meta.env.VITE_WS_URL as string | undefined)?.trim();
 const isLocalOrigin =
-  typeof window !== 'undefined' &&
-  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  typeof window === 'undefined' ||
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1';
 
 const API_BASE_URL = rawApiBase
   ? rawApiBase.replace(/\/$/, '')

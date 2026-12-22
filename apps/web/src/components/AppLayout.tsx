@@ -22,7 +22,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { exchangeApi } from '../lib/exchange-api';
 import { useAuth } from '../lib/auth-context';
@@ -112,7 +112,7 @@ function SidebarContent({
                     key={to}
                     to={to}
                     onClick={onNavigate}
-                    className={`flex items-center justify-between rounded-md px-2.5 py-2 text-xs font-medium transition-colors ${
+                    className={`flex min-h-[44px] items-center justify-between rounded-md px-2.5 py-2 text-xs font-medium transition-colors lg:min-h-0 ${
                       active
                         ? 'bg-[#1F2937] text-[#F9FAFB]'
                         : 'text-[#9CA3AF] hover:bg-[#1F2937]/60 hover:text-[#F9FAFB]'
@@ -180,8 +180,23 @@ export function AppLayout() {
     user?.roles?.some((r) => r === RoleType.ADMIN || r === RoleType.SUPER_ADMIN),
   );
   const tradeMatch = location.pathname.match(/^\/(?:trade|exchange)\/([^/]+)/i);
+  const isWideWorkspace = Boolean(tradeMatch);
   const activeTradeSymbol = tradeMatch ? tradeMatch[1].replace('-', '/').toUpperCase() : null;
   const { connected: wsConnected } = useExchangeSocket(activeTradeSymbol, isAuthenticated);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   const { data: notifData } = useQuery({
     queryKey: ['notifications'],
@@ -205,8 +220,9 @@ export function AppLayout() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-[#1F2937] bg-[#050814] text-[#F9FAFB] transition-colors hover:border-[#6B7280] lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-[#1F2937] bg-[#050814] text-[#F9FAFB] transition-colors hover:border-[#6B7280] lg:hidden"
               aria-label="Toggle navigation"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -309,7 +325,7 @@ export function AppLayout() {
               onClick={() => setMobileMenuOpen(false)}
               aria-hidden="true"
             />
-            <aside className="absolute bottom-0 left-0 top-0 w-64 border-r border-[#1F2937] bg-[#101522]">
+            <aside className="absolute bottom-0 left-0 top-0 w-64 max-w-[85vw] border-r border-[#1F2937] bg-[#101522]">
               <SidebarContent isAdmin={isAdmin} onNavigate={() => setMobileMenuOpen(false)} />
             </aside>
           </div>
@@ -317,7 +333,7 @@ export function AppLayout() {
 
         {/* Centered Workspace */}
         <main className="min-w-0 flex-1 bg-[#050814]">
-          <div className="ex-container">
+          <div className={`ex-container ${isWideWorkspace ? 'ex-container-wide' : ''}`}>
             <Outlet context={{ wsConnected } satisfies ExchangeOutletContext} />
           </div>
         </main>

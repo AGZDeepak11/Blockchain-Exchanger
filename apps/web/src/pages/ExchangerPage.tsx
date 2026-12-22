@@ -97,21 +97,21 @@ function CoinNetworkPicker({
         aria-label={label}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="glass-input flex h-12 min-w-[172px] items-center justify-between gap-2 rounded-xl px-3 text-left transition hover:border-[#F0B90B]/55"
+        className="glass-input flex h-12 min-w-[128px] max-w-full items-center justify-between gap-2 rounded-xl px-3 text-left transition hover:border-[#6B7280] sm:min-w-[164px]"
       >
         <div>
           <div className="flex items-center gap-1.5">
-            <span className="font-mono text-sm font-bold text-[#1E2329] dark:text-[#EAECEF]">{selectedAsset}</span>
-            <span className="rounded bg-[#F0B90B]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#B78900] dark:text-[#F0B90B]">
+            <span className="font-mono text-sm font-bold text-[#F9FAFB]">{selectedAsset}</span>
+            <span className="rounded bg-[#F0B90B]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#F9FAFB]">
               {selectedNetwork.shortName}
             </span>
           </div>
-          <div className="truncate font-mono text-[10px] text-[#707A8A] dark:text-[#848E9C]">
+          <div className="truncate font-mono text-[10px] text-[#9CA3AF]">
             {assetMeta?.name ?? selectedAsset}
           </div>
         </div>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-[#707A8A] transition-transform dark:text-[#848E9C] ${
+          className={`h-4 w-4 shrink-0 text-[#9CA3AF] transition-transform ${
             open ? 'rotate-180' : ''
           }`}
         />
@@ -124,12 +124,12 @@ function CoinNetworkPicker({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.16 }}
-            className={`glass-panel-elevated absolute left-0 z-50 w-[330px] max-w-[calc(100vw-3rem)] rounded-2xl p-3 shadow-2xl sm:w-[370px] ${
+            className={`glass-panel-elevated absolute left-0 z-50 w-[min(23rem,calc(100vw-2rem))] rounded-xl p-3 shadow-2xl ${
               label.toLowerCase().includes('receive') ? 'bottom-14' : 'top-14'
             }`}
           >
             <div className="mb-2 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#1E2329] dark:text-[#EAECEF]">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#F9FAFB]">
                 <Globe2 className="h-3.5 w-3.5 text-[#F0B90B]" />
                 Choose Coin &amp; Network
               </span>
@@ -137,7 +137,7 @@ function CoinNetworkPicker({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close selector"
-                className="rounded-lg p-1 text-[#707A8A] hover:bg-black/[0.06] hover:text-[#1E2329] dark:text-[#848E9C] dark:hover:bg-white/[0.06] dark:hover:text-[#EAECEF]"
+                className="rounded-lg p-1 text-[#9CA3AF] hover:bg-[#1F2937] hover:text-[#F9FAFB]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -145,7 +145,7 @@ function CoinNetworkPicker({
 
             {/* Search Input */}
             <div className="relative mb-2">
-              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#707A8A] dark:text-[#848E9C]" />
+              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#9CA3AF]" />
               <input
                 type="text"
                 autoFocus
@@ -153,7 +153,7 @@ function CoinNetworkPicker({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search coin or network (e.g. BTC, TRC-20, Arbitrum)..."
                 aria-label="Search coin or network"
-                className="glass-input h-8.5 w-full rounded-xl pl-8 pr-3 text-xs placeholder:text-[#707A8A] dark:placeholder:text-[#848E9C]"
+                className="glass-input h-8.5 w-full rounded-xl pl-8 pr-3 text-xs placeholder:text-[#9CA3AF]"
               />
             </div>
 
@@ -166,8 +166,8 @@ function CoinNetworkPicker({
                   onClick={() => setChainFilter(cf)}
                   className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold transition ${
                     chainFilter === cf
-                      ? 'border-[#F0B90B]/50 bg-[#F0B90B]/15 text-[#B78900] dark:text-[#F0B90B]'
-                      : 'border-black/[0.08] bg-black/[0.03] text-[#707A8A] hover:text-[#1E2329] dark:border-white/[0.08] dark:bg-[#1E2329] dark:text-[#848E9C] dark:hover:text-[#EAECEF]'
+                      ? 'border-[#F0B90B]/50 bg-[#F0B90B]/15 text-[#F9FAFB]'
+                      : 'border-[#1F2937] bg-[#050814] text-[#9CA3AF] hover:text-[#F9FAFB]'
                   }`}
                 >
                   {cf}
@@ -178,7 +178,7 @@ function CoinNetworkPicker({
             {/* Filtered Coin + Network List */}
             <div className="max-h-64 space-y-2 overflow-y-auto pr-0.5">
               {filteredAssets.length === 0 ? (
-                <div className="glass-inset rounded-xl py-6 text-center font-mono text-xs text-[#707A8A] dark:text-[#848E9C]">
+                <div className="glass-inset rounded-xl py-6 text-center font-mono text-xs text-[#9CA3AF]">
                   No matching coins or networks found.
                 </div>
               ) : (
@@ -191,20 +191,20 @@ function CoinNetworkPicker({
                       className={`rounded-xl border p-2.5 transition ${
                         isCoinSelected
                           ? 'border-[#F0B90B]/50 bg-[#F0B90B]/10'
-                          : 'border-black/[0.08] bg-black/[0.02] dark:border-white/[0.08] dark:bg-[#1E2329]/75'
+                          : 'border-[#1F2937] bg-[#050814]/75'
                       }`}
                     >
                       <div className="mb-1.5 flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-[#1E2329] dark:text-[#EAECEF]">
+                          <span className="font-mono text-xs font-bold text-[#F9FAFB]">
                             {asset.symbol}
                           </span>
-                          <span className="text-[11px] text-[#707A8A] dark:text-[#848E9C]">{asset.name}</span>
+                          <span className="text-[11px] text-[#9CA3AF]">{asset.name}</span>
                         </div>
                         {isAuthenticated && (
-                          <span className="font-mono text-[10px] text-[#707A8A] dark:text-[#848E9C]">
+                          <span className="font-mono text-[10px] text-[#9CA3AF]">
                             Bal:{' '}
-                            <span className="font-semibold text-[#1E2329] dark:text-[#EAECEF]">
+                            <span className="font-semibold text-[#F9FAFB]">
                               {w?.availableBalance ?? '0'}
                             </span>
                           </span>
@@ -227,11 +227,11 @@ function CoinNetworkPicker({
                               className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-mono text-[10px] font-semibold transition ${
                                 active
                                   ? 'border-[#F0B90B] bg-[#F0B90B] text-[#181A20] shadow-xs'
-                                  : 'border-black/[0.09] bg-white/80 text-[#474D57] hover:border-[#F0B90B]/60 hover:text-[#1E2329] dark:border-white/[0.09] dark:bg-[#2B3139] dark:text-[#EAECEF] dark:hover:border-[#F0B90B]/60'
+                                  : 'border-black/[0.09] bg-[#101522]/90 text-[#D1D5DB] hover:border-[#6B7280]/60 hover:text-[#F9FAFB] dark:border-white/[0.09] dark:hover:border-[#6B7280]/60'
                               }`}
                             >
                               <span>{net.shortName}</span>
-                              <span className={active ? 'text-[#181A20]/75' : 'text-[#707A8A] dark:text-[#848E9C]'}>
+                              <span className={active ? 'text-[#181A20]/75' : 'text-[#9CA3AF]'}>
                                 · {net.confirmTime}
                               </span>
                             </button>
@@ -442,13 +442,13 @@ export function ExchangerPage() {
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl font-bold text-[#1E2329] dark:text-[#EAECEF]">Asset Exchanger</h1>
+            <h1 className="text-xl font-bold text-[#F9FAFB]">Asset Exchanger</h1>
             <span className="inline-flex items-center gap-1 rounded-full border border-[#0ECB81]/35 bg-[#0ECB81]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0ECB81]">
               <Radio className="h-3 w-3" />
               {feedMode === 'SYNTHETIC' ? 'SYNTHETIC BOOK' : 'LIVE BOOK ROUTING'}
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#707A8A] dark:text-[#848E9C]">
+          <p className="mt-1 text-xs text-[#9CA3AF]">
             Search coins &amp; networks to convert directly across USDT, BTC, ETH, and SOL with live
             order-book VWAP quotes, slippage guard, and atomic ledger settlement.
           </p>
@@ -456,7 +456,7 @@ export function ExchangerPage() {
 
         <Link
           to="/exchange/BTC-USDT"
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-black/[0.10] bg-black/[0.03] px-3.5 text-xs font-semibold text-[#1E2329] transition hover:border-[#F0B90B]/55 dark:border-white/[0.12] dark:bg-[#1E2329] dark:text-[#EAECEF] dark:hover:text-[#F0B90B]"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#1F2937] bg-[#050814] px-3.5 text-xs font-semibold text-[#F9FAFB] transition hover:border-[#6B7280]"
         >
           Open Pro Spot Terminal
           <ArrowRight className="h-3.5 w-3.5" />
@@ -467,12 +467,12 @@ export function ExchangerPage() {
         {/* Left: Primary Binance/Bybit Convert Card */}
         <BlurSection className="relative z-30 lg:col-span-6">
           <GlassPanel elevated className="space-y-4 overflow-visible p-5">
-            <div className="flex items-center justify-between border-b border-black/[0.08] pb-3 dark:border-white/[0.08]">
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E2329] dark:text-[#EAECEF]">
+            <div className="flex items-center justify-between border-b border-[#1F2937] pb-3">
+              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#F9FAFB]">
                 <Sparkles className="h-4 w-4 text-[#F0B90B]" />
                 Instant Convert &amp; Swap
               </span>
-              <span className="rounded-md border border-[#F0B90B]/35 bg-[#F0B90B]/12 px-2 py-0.5 font-mono text-[10px] font-bold text-[#B78900] dark:text-[#F0B90B]">
+              <span className="rounded-md border border-[#F0B90B]/35 bg-[#F0B90B]/12 px-2 py-0.5 font-mono text-[10px] font-bold text-[#F9FAFB]">
                 {quote.routePath.join(' → ')}
               </span>
             </div>
@@ -480,12 +480,12 @@ export function ExchangerPage() {
             {/* You Pay Box */}
             <div className="glass-inset space-y-2.5 rounded-2xl p-4">
               <div className="flex items-center justify-between font-mono text-[11px]">
-                <span className="text-[#707A8A] dark:text-[#848E9C]">
-                  FROM · <span className="font-semibold text-[#B78900] dark:text-[#F0B90B]">{fromNetwork.label}</span>
+                <span className="text-[#9CA3AF]">
+                  FROM · <span className="font-semibold text-[#F9FAFB]">{fromNetwork.label}</span>
                 </span>
-                <span className="text-[#707A8A] dark:text-[#848E9C]">
+                <span className="text-[#9CA3AF]">
                   Avbl:{' '}
-                  <span className="font-semibold text-[#1E2329] dark:text-[#EAECEF]">
+                  <span className="font-semibold text-[#F9FAFB]">
                     {isAuthenticated ? `${fromAvailable} ${fromAsset}` : 'Sign in'}
                   </span>
                 </span>
@@ -522,7 +522,7 @@ export function ExchangerPage() {
                       key={pct}
                       type="button"
                       onClick={() => handlePercentFill(pct)}
-                      className="rounded-lg border border-black/[0.08] bg-black/[0.03] py-1 font-mono text-[10px] font-semibold text-[#707A8A] transition hover:border-[#F0B90B]/50 hover:text-[#1E2329] dark:border-white/[0.08] dark:bg-[#2B3139] dark:text-[#848E9C] dark:hover:text-[#F0B90B]"
+                      className="rounded-lg border border-[#1F2937] bg-[#050814] py-1 font-mono text-[10px] font-semibold text-[#9CA3AF] transition hover:border-[#6B7280] hover:text-[#F9FAFB]"
                     >
                       {pct === 100 ? 'MAX' : `${pct}%`}
                     </button>
@@ -539,7 +539,7 @@ export function ExchangerPage() {
                 transition={{ duration: 0.2 }}
                 onClick={handleFlip}
                 aria-label="Flip conversion assets"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.12] bg-white text-[#B78900] shadow-sm transition hover:border-[#F0B90B] hover:bg-[#F0B90B] hover:text-[#181A20] dark:border-white/[0.14] dark:bg-[#2B3139] dark:text-[#F0B90B] dark:hover:bg-[#F0B90B] dark:hover:text-[#181A20]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.12] bg-white text-[#F9FAFB] shadow-sm transition hover:border-[#6B7280] hover:bg-[#F0B90B] hover:text-[#181A20] dark:border-white/[0.14] dark:hover:bg-[#F0B90B] dark:hover:text-[#181A20]"
               >
                 <ArrowDownUp className="h-4 w-4" />
               </motion.button>
@@ -548,12 +548,12 @@ export function ExchangerPage() {
             {/* You Receive Box */}
             <div className="glass-inset space-y-2.5 rounded-2xl p-4">
               <div className="flex items-center justify-between font-mono text-[11px]">
-                <span className="text-[#707A8A] dark:text-[#848E9C]">
-                  TO · <span className="font-semibold text-[#B78900] dark:text-[#F0B90B]">{toNetwork.label}</span>
+                <span className="text-[#9CA3AF]">
+                  TO · <span className="font-semibold text-[#F9FAFB]">{toNetwork.label}</span>
                 </span>
-                <span className="text-[#707A8A] dark:text-[#848E9C]">
+                <span className="text-[#9CA3AF]">
                   Balance:{' '}
-                  <span className="font-semibold text-[#1E2329] dark:text-[#EAECEF]">
+                  <span className="font-semibold text-[#F9FAFB]">
                     {isAuthenticated ? `${toAvailable} ${toAsset}` : '—'}
                   </span>
                 </span>
@@ -569,7 +569,7 @@ export function ExchangerPage() {
                   onSelect={handleSelectTo}
                 />
 
-                <div className="flex h-12 flex-1 items-center justify-end rounded-xl border border-black/[0.08] bg-black/[0.03] px-3.5 font-mono text-lg font-bold tabular-nums text-[#1E2329] dark:border-white/[0.08] dark:bg-[#0B0E11]/70 dark:text-[#EAECEF]">
+                <div className="flex h-12 flex-1 items-center justify-end rounded-xl border border-[#1F2937] bg-[#050814] px-3.5 font-mono text-lg font-bold tabular-nums text-[#F9FAFB] dark:bg-[#0B0E11]/70">
                   {quote.ok
                     ? toAsset === 'USDT'
                       ? quote.estimatedReceive.toFixed(2)
@@ -582,7 +582,7 @@ export function ExchangerPage() {
             {/* Slippage Guard & Quote Breakdown */}
             <div className="glass-inset space-y-2 rounded-2xl p-3.5 font-mono text-xs">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1 text-[#707A8A] dark:text-[#848E9C]">
+                <span className="inline-flex items-center gap-1 text-[#9CA3AF]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#0ECB81]" />
                   Max Slippage Guard
                 </span>
@@ -594,8 +594,8 @@ export function ExchangerPage() {
                       onClick={() => setSlippagePct(opt)}
                       className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold transition ${
                         slippagePct === opt
-                          ? 'border-[#F0B90B]/50 bg-[#F0B90B]/15 text-[#B78900] dark:text-[#F0B90B]'
-                          : 'border-black/[0.08] bg-black/[0.03] text-[#707A8A] hover:text-[#1E2329] dark:border-white/[0.08] dark:bg-[#2B3139] dark:text-[#848E9C] dark:hover:text-[#EAECEF]'
+                          ? 'border-[#F0B90B]/50 bg-[#F0B90B]/15 text-[#F9FAFB]'
+                          : 'border-[#1F2937] bg-[#050814] text-[#9CA3AF] hover:text-[#F9FAFB]'
                       }`}
                     >
                       {opt}%
@@ -605,15 +605,15 @@ export function ExchangerPage() {
               </div>
 
               <div className="flex justify-between">
-                <span className="text-[#707A8A] dark:text-[#848E9C]">Network Route</span>
-                <span className="font-medium text-[#1E2329] dark:text-[#EAECEF]">
+                <span className="text-[#9CA3AF]">Network Route</span>
+                <span className="font-medium text-[#F9FAFB]">
                   {fromAsset} ({fromNetwork.shortName}) → {toAsset} ({toNetwork.shortName})
                 </span>
               </div>
 
               <div className="flex justify-between">
-                <span className="text-[#707A8A] dark:text-[#848E9C]">Live Rate</span>
-                <span className="font-semibold text-[#1E2329] dark:text-[#EAECEF]">
+                <span className="text-[#9CA3AF]">Live Rate</span>
+                <span className="font-semibold text-[#F9FAFB]">
                   {quote.ok
                     ? `1 ${fromAsset} = ${
                         toAsset === 'USDT'
@@ -625,7 +625,7 @@ export function ExchangerPage() {
               </div>
 
               <div className="flex justify-between">
-                <span className="text-[#707A8A] dark:text-[#848E9C]">Book Impact</span>
+                <span className="text-[#9CA3AF]">Book Impact</span>
                 <span
                   className={`font-semibold ${
                     quote.priceImpactPct > 1 ? 'text-[#F0B90B]' : 'text-[#0ECB81]'
@@ -636,13 +636,13 @@ export function ExchangerPage() {
               </div>
 
               <div className="flex justify-between">
-                <span className="text-[#707A8A] dark:text-[#848E9C]">Est. Fees</span>
-                <span className="text-[#474D57] dark:text-[#B7BDC6]">{quote.feeDisplay}</span>
+                <span className="text-[#9CA3AF]">Est. Fees</span>
+                <span className="text-[#D1D5DB]">{quote.feeDisplay}</span>
               </div>
 
-              <div className="flex justify-between border-t border-black/[0.08] pt-2 dark:border-white/[0.08]">
-                <span className="text-[#707A8A] dark:text-[#848E9C]">Minimum Received</span>
-                <span className="font-bold text-[#B78900] dark:text-[#F0B90B]">
+              <div className="flex justify-between border-t border-[#1F2937] pt-2">
+                <span className="text-[#9CA3AF]">Minimum Received</span>
+                <span className="font-bold text-[#F9FAFB]">
                   {quote.ok
                     ? `${
                         toAsset === 'USDT'
@@ -655,7 +655,7 @@ export function ExchangerPage() {
             </div>
 
             {!quote.ok && quote.error && (
-              <div className="rounded-xl border border-[#F0B90B]/35 bg-[#F0B90B]/12 px-3.5 py-2.5 font-mono text-xs text-[#B78900] dark:text-[#F0B90B]">
+              <div className="rounded-xl border border-[#F0B90B]/35 bg-[#F0B90B]/12 px-3.5 py-2.5 font-mono text-xs text-[#F9FAFB]">
                 {quote.error}
               </div>
             )}
@@ -691,7 +691,7 @@ export function ExchangerPage() {
                 </Link>
                 <Link
                   to="/register"
-                  className="inline-flex h-11 items-center justify-center rounded-xl border border-black/[0.10] bg-black/[0.03] text-xs font-semibold text-[#1E2329] transition hover:border-[#F0B90B]/50 dark:border-white/[0.12] dark:bg-[#2B3139] dark:text-[#EAECEF]"
+                  className="inline-flex h-11 items-center justify-center rounded-xl border border-[#1F2937] bg-[#050814] text-xs font-semibold text-[#F9FAFB] transition hover:border-[#6B7280]"
                 >
                   Create Account
                 </Link>
@@ -704,31 +704,31 @@ export function ExchangerPage() {
         <div className="relative z-10 space-y-6 lg:col-span-6">
           <BlurSection delay={0.05}>
             <GlassPanel className="space-y-4 p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] pb-3 dark:border-white/[0.08]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1F2937] pb-3">
                 <div>
-                  <h2 className="text-sm font-semibold text-[#1E2329] dark:text-[#EAECEF]">
+                  <h2 className="text-sm font-semibold text-[#F9FAFB]">
                     Live Cross-Asset &amp; Network Routes
                   </h2>
-                  <p className="text-xs text-[#707A8A] dark:text-[#848E9C]">
+                  <p className="text-xs text-[#9CA3AF]">
                     Search coins or networks, or click any route to preload
                   </p>
                 </div>
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#707A8A] dark:text-[#848E9C]" />
+                  <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#9CA3AF]" />
                   <input
                     type="text"
                     value={routeSearch}
                     onChange={(e) => setRouteSearch(e.target.value)}
                     placeholder="Filter coin or network..."
                     aria-label="Filter conversion routes"
-                    className="glass-input h-8 w-44 rounded-lg pl-8 pr-2.5 text-xs placeholder:text-[#707A8A] dark:placeholder:text-[#848E9C]"
+                    className="glass-input h-8 w-44 rounded-lg pl-8 pr-2.5 text-xs placeholder:text-[#9CA3AF]"
                   />
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 {crossPairs.length === 0 ? (
-                  <div className="glass-inset col-span-2 rounded-xl py-6 text-center font-mono text-xs text-[#707A8A] dark:text-[#848E9C]">
+                  <div className="glass-inset col-span-2 rounded-xl py-6 text-center font-mono text-xs text-[#9CA3AF]">
                     No swap routes match &ldquo;{routeSearch}&rdquo;.
                   </div>
                 ) : (
@@ -744,19 +744,19 @@ export function ExchangerPage() {
                         setAmount('');
                         setErrorMsg(null);
                       }}
-                      className="glass-inset flex items-center justify-between rounded-xl px-3.5 py-3 text-left transition hover:border-[#F0B90B]/50"
+                      className="glass-inset flex items-center justify-between rounded-xl px-3.5 py-3 text-left transition hover:border-[#6B7280]"
                     >
                       <div>
-                        <div className="font-mono text-xs font-bold text-[#1E2329] dark:text-[#EAECEF]">
+                        <div className="font-mono text-xs font-bold text-[#F9FAFB]">
                           {item.from} → {item.to}
                         </div>
-                        <div className="font-mono text-[10px] text-[#707A8A] dark:text-[#848E9C]">
+                        <div className="font-mono text-[10px] text-[#9CA3AF]">
                           {item.networksHint}
                         </div>
                       </div>
                       <div className="text-right font-mono tabular-nums">
-                        <div className="text-xs font-bold text-[#B78900] dark:text-[#F0B90B]">{item.rate}</div>
-                        <div className="text-[10px] text-[#707A8A] dark:text-[#848E9C]">per {item.label}</div>
+                        <div className="text-xs font-bold text-[#F9FAFB]">{item.rate}</div>
+                        <div className="text-[10px] text-[#9CA3AF]">per {item.label}</div>
                       </div>
                     </button>
                   ))
@@ -773,39 +773,39 @@ export function ExchangerPage() {
                     <CheckCircle2 className="h-4 w-4 text-[#0ECB81]" />
                     Conversion Settled in Ledger
                   </div>
-                  <span className="font-mono text-[11px] text-[#707A8A] dark:text-[#848E9C]">
+                  <span className="font-mono text-[11px] text-[#9CA3AF]">
                     {new Date(receipt.executedAt).toLocaleTimeString()}
                   </span>
                 </div>
 
                 <div className="glass-inset space-y-1 rounded-xl p-3.5 font-mono text-xs">
                   <div className="flex justify-between">
-                    <span className="text-[#707A8A] dark:text-[#848E9C]">Swapped</span>
-                    <span className="font-bold text-[#1E2329] dark:text-[#EAECEF]">
+                    <span className="text-[#9CA3AF]">Swapped</span>
+                    <span className="font-bold text-[#F9FAFB]">
                       {receipt.fromAmountSpent} {receipt.fromAsset} → {receipt.toAmountReceived}{' '}
                       {receipt.toAsset}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#707A8A] dark:text-[#848E9C]">Networks</span>
-                    <span className="text-[#474D57] dark:text-[#B7BDC6]">
+                    <span className="text-[#9CA3AF]">Networks</span>
+                    <span className="text-[#D1D5DB]">
                       {receipt.fromNetworkLabel} → {receipt.toNetworkLabel}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#707A8A] dark:text-[#848E9C]">Effective Rate</span>
-                    <span className="font-semibold text-[#B78900] dark:text-[#F0B90B]">
+                    <span className="text-[#9CA3AF]">Effective Rate</span>
+                    <span className="font-semibold text-[#F9FAFB]">
                       1 {receipt.fromAsset} = {receipt.effectiveRate} {receipt.toAsset}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#707A8A] dark:text-[#848E9C]">Execution Path</span>
-                    <span className="text-[#474D57] dark:text-[#B7BDC6]">{receipt.routePath.join(' → ')}</span>
+                    <span className="text-[#9CA3AF]">Execution Path</span>
+                    <span className="text-[#D1D5DB]">{receipt.routePath.join(' → ')}</span>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <div className="font-mono text-[10px] font-semibold uppercase text-[#707A8A] dark:text-[#848E9C]">
+                  <div className="font-mono text-[10px] font-semibold uppercase text-[#9CA3AF]">
                     Matched Execution Legs ({receipt.legs.length})
                   </div>
                   {receipt.legs.map((leg) => (
@@ -813,10 +813,10 @@ export function ExchangerPage() {
                       key={leg.orderId}
                       className="glass-inset flex items-center justify-between rounded-lg px-3 py-2 font-mono text-[11px]"
                     >
-                      <span className="font-semibold text-[#1E2329] dark:text-[#EAECEF]">
+                      <span className="font-semibold text-[#F9FAFB]">
                         {leg.side} {leg.symbol}
                       </span>
-                      <span className="text-[#474D57] dark:text-[#B7BDC6]">
+                      <span className="text-[#D1D5DB]">
                         {leg.executedBaseQty} @ ${leg.avgPrice} (Fee {leg.feeAmount} {leg.feeAsset})
                       </span>
                     </div>
@@ -829,12 +829,12 @@ export function ExchangerPage() {
           {isAuthenticated && exchangeHistory.length > 0 && (
             <BlurSection delay={0.1}>
               <GlassPanel className="space-y-3 p-5">
-                <div className="flex items-center justify-between border-b border-black/[0.08] pb-2.5 dark:border-white/[0.08]">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E2329] dark:text-[#EAECEF]">
+                <div className="flex items-center justify-between border-b border-[#1F2937] pb-2.5">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F9FAFB]">
                     <History className="h-3.5 w-3.5 text-[#F0B90B]" />
                     Recent Exchanger Settlements
                   </span>
-                  <span className="font-mono text-[10px] text-[#707A8A] dark:text-[#848E9C]">
+                  <span className="font-mono text-[10px] text-[#9CA3AF]">
                     Last {exchangeHistory.length}
                   </span>
                 </div>
@@ -845,17 +845,17 @@ export function ExchangerPage() {
                       className="glass-inset flex items-center justify-between rounded-xl px-3 py-2 font-mono text-[11px]"
                     >
                       <div>
-                        <div className="font-semibold text-[#1E2329] dark:text-[#EAECEF]">
+                        <div className="font-semibold text-[#F9FAFB]">
                           {item.fromAmountSpent} {item.fromAsset} → {item.toAmountReceived}{' '}
                           {item.toAsset}
                         </div>
-                        <div className="text-[10px] text-[#707A8A] dark:text-[#848E9C]">
+                        <div className="text-[10px] text-[#9CA3AF]">
                           {item.fromNetwork && item.toNetwork
                             ? `${item.fromNetwork} → ${item.toNetwork}`
                             : item.routePath.join(' → ')}
                         </div>
                       </div>
-                      <span className="text-[10px] text-[#707A8A] dark:text-[#848E9C]">
+                      <span className="text-[10px] text-[#9CA3AF]">
                         {new Date(item.executedAt).toLocaleTimeString()}
                       </span>
                     </div>

@@ -137,18 +137,18 @@ export function WalletPage() {
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <Vault className="h-5 w-5 text-blue-600" />
-            <h1 className="text-xl font-bold text-slate-900">
+            <Vault className="h-5 w-5 text-[#F9FAFB]" />
+            <h1 className="text-xl font-bold text-[#F9FAFB]">
               Hot Wallet &amp; Double-Entry Custody Desk
             </h1>
-            <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">
+            <span className="rounded-md border border-[#10B981]/35 bg-[#10B981]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#10B981]">
               100% SQL LEDGER PARITY
             </span>
-            <span className="rounded-md border border-amber-300/60 bg-amber-50/90 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800">
+            <span className="rounded-md border border-amber-300/60 bg-[#F59E0B]/10/90 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800">
               SIMULATED CUSTODY
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-600">
+          <p className="mt-1 text-xs text-[#9CA3AF]">
             {hotWallet?.custodyModel ??
               'Omnibus SQL Double-Entry Hot Vault + Matching Engine Escrow'}{' '}
             · Real-time balance backing with instant atomic settlement.
@@ -158,7 +158,7 @@ export function WalletPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/exchanger"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-900/[0.12] bg-[#EDF2F8]/85 px-3.5 text-xs font-semibold text-slate-800 transition hover:border-[#F0B90B]/55 hover:bg-[#F3F6FB]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#1F2937] bg-[#101522]/85 px-3.5 text-xs font-semibold text-[#F9FAFB] transition hover:border-[#6B7280] hover:bg-[#1F2937]/50"
           >
             <ArrowLeftRight className="h-3.5 w-3.5 text-[#F0B90B]" />
             Instant Swap
@@ -199,11 +199,11 @@ export function WalletPage() {
           },
         ].map((kpi) => (
           <GlassPanel key={kpi.label} className="p-4">
-            <div className="text-xs font-medium text-slate-500">{kpi.label}</div>
-            <div className="mt-1.5 font-mono text-xl font-bold tabular-nums text-slate-900">
+            <div className="text-xs font-medium text-[#9CA3AF]">{kpi.label}</div>
+            <div className="mt-1.5 font-mono text-xl font-bold tabular-nums text-[#F9FAFB]">
               {kpi.value}
             </div>
-            <div className="mt-1 font-mono text-[11px] text-slate-500">{kpi.sub}</div>
+            <div className="mt-1 font-mono text-[11px] text-[#9CA3AF]">{kpi.sub}</div>
           </GlassPanel>
         ))}
       </div>
@@ -212,16 +212,16 @@ export function WalletPage() {
       <div className="grid items-stretch gap-6 lg:grid-cols-12">
         {/* Balances & Hot Vault Table */}
         <GlassPanel className="flex flex-col overflow-hidden lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/[0.08] px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1F2937] px-5 py-3.5">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-[#F9FAFB]">
                 Asset Custody Accounts &amp; Platform Hot Pools
               </h2>
-              <p className="font-mono text-[11px] text-slate-500">
+              <p className="font-mono text-[11px] text-[#9CA3AF]">
                 Click any asset row to inspect its simulated custody address or initiate a transfer
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-blue-700">
+            <span className="inline-flex items-center gap-1 rounded-md border border-[#6B7280]/40 bg-[#1F2937] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#F9FAFB]">
               <ShieldCheck className="h-3 w-3" />
               DOUBLE-ENTRY VERIFIED
             </span>
@@ -229,7 +229,7 @@ export function WalletPage() {
 
           <div className="flex-1 overflow-x-auto">
             <table className="w-full text-left font-mono text-xs tabular-nums">
-              <thead className="border-b border-slate-900/[0.08] bg-[#E8EEF6]/75 text-[10px] uppercase tracking-wider text-slate-500">
+              <thead className="border-b border-[#1F2937] bg-[#050814] text-[10px] uppercase tracking-wider text-[#9CA3AF]">
                 <tr>
                   <th className="px-5 py-3">Asset / Custody Pool</th>
                   <th className="px-4 py-3 text-right">Available</th>
@@ -239,7 +239,7 @@ export function WalletPage() {
                   <th className="px-5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-900/[0.06]">
+              <tbody className="divide-y divide-[#1F2937]">
                 {wallets.map((w) => {
                   const vault = vaults.find((v) => v.assetSymbol === w.assetSymbol);
                   const selected = assetSymbol === w.assetSymbol;
@@ -251,30 +251,30 @@ export function WalletPage() {
                         setAmount('');
                       }}
                       className={`cursor-pointer transition-colors ${
-                        selected ? 'bg-blue-50/70' : 'hover:bg-slate-900/[0.03]'
+                        selected ? 'bg-[#1F2937]/70' : 'hover:bg-[#1F2937]/60'
                       }`}
                     >
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-slate-900">{w.assetSymbol}</span>
+                          <span className="font-semibold text-[#F9FAFB]">{w.assetSymbol}</span>
                           {selected && (
-                            <span className="rounded bg-blue-100 px-1.5 py-0.2 text-[9px] font-bold text-blue-700">
+                            <span className="rounded bg-blue-100 px-1.5 py-0.2 text-[9px] font-bold text-[#F9FAFB]">
                               ACTIVE
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-[10px] text-[#9CA3AF]">
                           {vault?.custodyNetwork ?? w.assetName}
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 text-right font-semibold text-emerald-700">
+                      <td className="px-4 py-3.5 text-right font-semibold text-[#10B981]">
                         {w.availableBalance}
                       </td>
-                      <td className="px-4 py-3.5 text-right text-amber-700">{w.lockedBalance}</td>
-                      <td className="px-4 py-3.5 text-right font-semibold text-slate-900">
+                      <td className="px-4 py-3.5 text-right text-[#F59E0B]">{w.lockedBalance}</td>
+                      <td className="px-4 py-3.5 text-right font-semibold text-[#F9FAFB]">
                         ${w.estimatedUsdtValue}
                       </td>
-                      <td className="px-4 py-3.5 text-right text-slate-600">
+                      <td className="px-4 py-3.5 text-right text-[#9CA3AF]">
                         {vault
                           ? `${Number(vault.platformTotalCustody).toLocaleString(undefined, { maximumFractionDigits: 4 })} ($${Number(vault.platformTotalCustodyUsdt).toLocaleString()})`
                           : '—'}
@@ -291,13 +291,13 @@ export function WalletPage() {
                               setAssetSymbol(w.assetSymbol);
                               setAmount('');
                             }}
-                            className="rounded-lg border border-blue-200 bg-blue-50 px-2 py-1 text-[11px] font-semibold text-blue-700 transition hover:bg-blue-100"
+                            className="rounded-lg border border-[#6B7280]/40 bg-[#1F2937] px-2 py-1 text-[11px] font-semibold text-[#F9FAFB] transition hover:bg-blue-100"
                           >
                             + Fund
                           </button>
                           <Link
                             to="/convert"
-                            className="rounded-lg border border-slate-900/[0.12] bg-[#EDF2F8] px-2 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-blue-400 hover:text-slate-900"
+                            className="rounded-lg border border-[#1F2937] bg-[#101522] px-2 py-1 text-[11px] font-semibold text-[#D1D5DB] transition hover:border-blue-400 hover:text-[#F9FAFB]"
                           >
                             Swap
                           </Link>
@@ -337,7 +337,7 @@ export function WalletPage() {
                       setFeedback(null);
                     }}
                     className={`relative flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition-colors ${
-                      active ? 'text-[#181A20]' : 'text-slate-600 hover:text-slate-900'
+                      active ? 'text-[#181A20]' : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                     }`}
                   >
                     {active && (
@@ -358,29 +358,29 @@ export function WalletPage() {
             {activeVault && (
               <div className="glass-inset space-y-2 rounded-xl p-3 font-mono text-[11px]">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-700">
+                  <span className="font-semibold text-[#D1D5DB]">
                     {activeVault.assetSymbol} Custody Address
                   </span>
-                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
+                  <span className="rounded bg-[#10B981]/12 px-1.5 py-0.5 text-[9px] font-semibold text-[#10B981]">
                     SIMULATED
                   </span>
                 </div>
-                <div className="text-[10px] text-slate-500">{activeVault.custodyNetwork}</div>
-                <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-900/[0.08] bg-[#EEF2F8] px-2.5 py-1.5">
-                  <span className="truncate text-[11px] font-medium text-slate-900">
+                <div className="text-[10px] text-[#9CA3AF]">{activeVault.custodyNetwork}</div>
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-[#1F2937] bg-[#101522] px-2.5 py-1.5">
+                  <span className="truncate text-[11px] font-medium text-[#F9FAFB]">
                     {activeVault.simulatedDepositAddress}
                   </span>
                   <button
                     type="button"
                     onClick={() => void handleCopyAddress()}
                     title="Copy simulated custody address"
-                    className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-900/[0.1] bg-[#E2E8F2] px-2 py-0.5 text-[10px] font-semibold text-slate-700 transition hover:text-slate-900"
+                    className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-900/[0.1] bg-[#1F2937] px-2 py-0.5 text-[10px] font-semibold text-[#D1D5DB] transition hover:text-[#F9FAFB]"
                   >
-                    {copiedAddr ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                    {copiedAddr ? <Check className="h-3 w-3 text-[#10B981]" /> : <Copy className="h-3 w-3" />}
                     {copiedAddr ? 'Copied' : 'Copy'}
                   </button>
                 </div>
-                <div className="flex justify-between text-[10px] text-slate-500">
+                <div className="flex justify-between text-[10px] text-[#9CA3AF]">
                   <span>Min Dep: {activeVault.minSimulatedDeposit}</span>
                   <span>Min Wd: {activeVault.minSimulatedWithdraw}</span>
                 </div>
@@ -401,14 +401,14 @@ export function WalletPage() {
               }}
             >
               <div>
-                <label className="mb-1 block font-mono text-[11px] text-slate-600">Asset</label>
+                <label className="mb-1 block font-mono text-[11px] text-[#9CA3AF]">Asset</label>
                 <select
                   value={assetSymbol}
                   onChange={(e) => setAssetSymbol(e.target.value)}
-                  className="glass-input w-full rounded-xl px-3.5 py-2 font-mono text-xs text-slate-900"
+                  className="glass-input w-full rounded-xl px-3.5 py-2 font-mono text-xs text-[#F9FAFB]"
                 >
                   {['USDT', 'BTC', 'ETH', 'SOL'].map((sym) => (
-                    <option key={sym} value={sym} className="bg-[#EEF2F8] text-slate-900">
+                    <option key={sym} value={sym} className="bg-[#101522] text-[#F9FAFB]">
                       {sym} (Hot Vault)
                     </option>
                   ))}
@@ -416,7 +416,7 @@ export function WalletPage() {
               </div>
 
               <div>
-                <label className="mb-1 block font-mono text-[11px] text-slate-600">Amount</label>
+                <label className="mb-1 block font-mono text-[11px] text-[#9CA3AF]">Amount</label>
                 <input
                   type="text"
                   required
@@ -424,12 +424,12 @@ export function WalletPage() {
                   placeholder="0.00"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="glass-input w-full rounded-xl px-3.5 py-2 font-mono text-sm tabular-nums text-slate-900"
+                  className="glass-input w-full rounded-xl px-3.5 py-2 font-mono text-sm tabular-nums text-[#F9FAFB]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block font-mono text-[11px] text-slate-600">
+                <label className="mb-1 block font-mono text-[11px] text-[#9CA3AF]">
                   {mode === 'deposit' ? 'Funding Memo' : 'Destination Label / Address'}
                 </label>
                 <input
@@ -437,7 +437,7 @@ export function WalletPage() {
                   required={mode === 'withdraw'}
                   value={noteOrDest}
                   onChange={(e) => setNoteOrDest(e.target.value)}
-                  className="glass-input w-full rounded-xl px-3.5 py-2 text-xs text-slate-900"
+                  className="glass-input w-full rounded-xl px-3.5 py-2 text-xs text-[#F9FAFB]"
                 />
               </div>
 
@@ -445,8 +445,8 @@ export function WalletPage() {
                 <div
                   className={`vx-blur-in rounded-xl border px-3.5 py-2.5 text-xs ${
                     feedback.kind === 'ok'
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                      : 'border-rose-200 bg-rose-50 text-rose-800'
+                      ? 'border-[#10B981]/35 bg-[#10B981]/12 text-[#10B981]'
+                      : 'border-[#F6465D]/35 bg-[#F6465D]/12 text-[#F6465D]'
                   }`}
                 >
                   {feedback.text}
@@ -468,7 +468,7 @@ export function WalletPage() {
 
       {/* Transfer & Double-Entry Ledger History */}
       <GlassPanel className="overflow-hidden">
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-900/[0.08] px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[#1F2937] px-4 py-3">
           {[
             { id: 'transfers' as const, label: 'Hot Wallet Deposits & Withdrawals', icon: null },
             { id: 'ledger' as const, label: 'Double-Entry Ledger Journal', icon: BookOpen },
@@ -480,14 +480,14 @@ export function WalletPage() {
                 type="button"
                 onClick={() => setHistoryTab(id)}
                 className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
-                  active ? 'text-blue-700' : 'text-slate-600 hover:text-slate-900'
+                  active ? 'text-[#F9FAFB]' : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="vx-wallet-history-tab"
                     transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                    className="absolute inset-0 rounded-lg border border-blue-200 bg-blue-50"
+                    className="absolute inset-0 rounded-lg border border-[#6B7280]/40 bg-[#1F2937]"
                   />
                 )}
                 {Icon && <Icon className="relative z-10 h-3.5 w-3.5" />}
@@ -500,7 +500,7 @@ export function WalletPage() {
         <div key={historyTab} className="vx-blur-in overflow-x-auto">
           {historyTab === 'transfers' ? (
             <table className="w-full text-left font-mono text-xs tabular-nums">
-              <thead className="border-b border-slate-900/[0.08] bg-[#E8EEF6]/75 text-[10px] uppercase text-slate-500">
+              <thead className="border-b border-[#1F2937] bg-[#050814] text-[10px] uppercase text-[#9CA3AF]">
                 <tr>
                   <th className="px-5 py-2.5">Time</th>
                   <th className="px-4 py-2.5">Type</th>
@@ -510,7 +510,7 @@ export function WalletPage() {
                   <th className="px-5 py-2.5 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-900/[0.06]">
+              <tbody className="divide-y divide-[#1F2937]">
                 {[
                   ...(transfers?.deposits ?? []).map((d) => ({
                     id: d.id,
@@ -533,23 +533,23 @@ export function WalletPage() {
                 ]
                   .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
                   .map((row) => (
-                    <tr key={row.id} className="transition-colors hover:bg-slate-900/[0.03]">
-                      <td className="px-5 py-2.5 text-slate-500">
+                    <tr key={row.id} className="transition-colors hover:bg-[#1F2937]/60">
+                      <td className="px-5 py-2.5 text-[#9CA3AF]">
                         {new Date(row.createdAt).toLocaleString()}
                       </td>
-                      <td className="px-4 py-2.5 font-medium text-slate-900">{row.kind}</td>
-                      <td className="px-4 py-2.5 font-semibold text-slate-900">
+                      <td className="px-4 py-2.5 font-medium text-[#F9FAFB]">{row.kind}</td>
+                      <td className="px-4 py-2.5 font-semibold text-[#F9FAFB]">
                         {row.assetSymbol}
                       </td>
                       <td
                         className={`px-4 py-2.5 text-right font-semibold ${
-                          row.amount.startsWith('+') ? 'text-emerald-600' : 'text-rose-600'
+                          row.amount.startsWith('+') ? 'text-[#10B981]' : 'text-[#F6465D]'
                         }`}
                       >
                         {row.amount}
                       </td>
-                      <td className="px-4 py-2.5 text-slate-600">{row.detail}</td>
-                      <td className="px-5 py-2.5 text-right font-semibold text-blue-600">
+                      <td className="px-4 py-2.5 text-[#9CA3AF]">{row.detail}</td>
+                      <td className="px-5 py-2.5 text-right font-semibold text-[#F9FAFB]">
                         {row.status}
                       </td>
                     </tr>
@@ -558,7 +558,7 @@ export function WalletPage() {
             </table>
           ) : (
             <table className="w-full text-left font-mono text-xs tabular-nums">
-              <thead className="border-b border-slate-900/[0.08] bg-[#E8EEF6]/75 text-[10px] uppercase text-slate-500">
+              <thead className="border-b border-[#1F2937] bg-[#050814] text-[10px] uppercase text-[#9CA3AF]">
                 <tr>
                   <th className="px-5 py-2.5">Time</th>
                   <th className="px-4 py-2.5">Tx Type</th>
@@ -568,29 +568,29 @@ export function WalletPage() {
                   <th className="px-5 py-2.5 text-right">Balance After</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-900/[0.06]">
+              <tbody className="divide-y divide-[#1F2937]">
                 {ledgerEntries.map((e) => (
-                  <tr key={e.id} className="transition-colors hover:bg-slate-900/[0.03]">
-                    <td className="px-5 py-2.5 text-slate-500">
+                  <tr key={e.id} className="transition-colors hover:bg-[#1F2937]/60">
+                    <td className="px-5 py-2.5 text-[#9CA3AF]">
                       {new Date(e.createdAt).toLocaleString()}
                     </td>
-                    <td className="px-4 py-2.5 font-medium text-slate-900">{e.txType}</td>
-                    <td className="px-4 py-2.5 text-slate-600">{e.accountCode}</td>
+                    <td className="px-4 py-2.5 font-medium text-[#F9FAFB]">{e.txType}</td>
+                    <td className="px-4 py-2.5 text-[#9CA3AF]">{e.accountCode}</td>
                     <td className="px-4 py-2.5">
                       <span
                         className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                           e.direction === 'CREDIT'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-rose-50 text-rose-700'
+                            ? 'bg-[#10B981]/12 text-[#10B981]'
+                            : 'bg-[#F6465D]/12 text-[#F6465D]'
                         }`}
                       >
                         {e.direction}
                       </span>
                     </td>
-                    <td className="px-4 py-2.5 text-right font-semibold text-slate-900">
+                    <td className="px-4 py-2.5 text-right font-semibold text-[#F9FAFB]">
                       {e.amount} {e.assetSymbol}
                     </td>
-                    <td className="px-5 py-2.5 text-right text-slate-600">{e.balanceAfter}</td>
+                    <td className="px-5 py-2.5 text-right text-[#9CA3AF]">{e.balanceAfter}</td>
                   </tr>
                 ))}
               </tbody>

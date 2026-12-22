@@ -189,9 +189,9 @@ export function SpotTerminalPage() {
           onSelectPair={handleClearPrice}
         />
 
-        <div className="flex items-baseline gap-2.5 border-l border-black/[0.08] pl-3 font-mono tabular-nums dark:border-white/[0.08]">
-          <span className="text-[10px] tracking-wider text-[#707A8A] dark:text-[#848E9C]">PRICE</span>
-          <span className="text-base font-bold text-[#1E2329] dark:text-[#EAECEF]">
+        <div className="flex items-baseline gap-2.5 border-l border-[#1F2937] pl-3 font-mono tabular-nums">
+          <span className="text-[10px] tracking-wider text-[#9CA3AF]">PRICE</span>
+          <span className="text-base font-bold text-[#F9FAFB]">
             {hasRefPrice
               ? `$${formatPriceWithPrecision(activeTicker?.lastPrice, quotePrecision)}`
               : 'Loading...'}
@@ -238,7 +238,7 @@ export function SpotTerminalPage() {
               orderBook={orderBook}
             />
           ) : (
-            <GlassPanel className="flex h-full min-h-[300px] items-center justify-center p-4 font-mono text-xs text-[#707A8A] dark:text-[#848E9C]">
+            <GlassPanel className="flex h-full min-h-[300px] items-center justify-center p-4 font-mono text-xs text-[#9CA3AF]">
               Loading pair rules...
             </GlassPanel>
           )}
@@ -247,7 +247,7 @@ export function SpotTerminalPage() {
 
       {/* Compact Bottom Authenticated User Orders & Trade History Blotter */}
       <GlassPanel className="flex flex-col overflow-hidden lg:h-[168px]">
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] px-3.5 py-2 dark:border-white/[0.08]">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#1F2937] px-3.5 py-2">
           <div className="flex flex-wrap items-center gap-2">
             {[
               { id: 'open', label: `Open Orders (${openOrders.length})` },
@@ -260,7 +260,7 @@ export function SpotTerminalPage() {
                   type="button"
                   onClick={() => setBottomTab(tab.id as typeof bottomTab)}
                   className={`relative rounded-lg px-2.5 py-1 font-mono text-xs font-bold transition-colors ${
-                    active ? 'text-[#181A20]' : 'text-[#707A8A] hover:text-[#1E2329] dark:text-[#848E9C] dark:hover:text-[#EAECEF]'
+                    active ? 'text-[#181A20]' : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                   }`}
                 >
                   {active && (
@@ -289,14 +289,14 @@ export function SpotTerminalPage() {
         </div>
 
         {!isAuthenticated ? (
-          <div className="flex flex-1 items-center justify-center px-4 py-6 text-center text-xs text-[#707A8A] dark:text-[#848E9C]">
+          <div className="flex flex-1 items-center justify-center px-4 py-6 text-center text-xs text-[#9CA3AF]">
             Sign in or create an account in the Order Ticket to view open orders and order history.
           </div>
         ) : (
           <div key={bottomTab} className="vx-blur-in min-h-0 flex-1 overflow-auto">
             {bottomTab === 'open' && (
               <table className="w-full text-left font-mono text-xs tabular-nums">
-                <thead className="sticky top-0 border-b border-black/[0.08] bg-[#F1F3F6]/95 text-[10px] uppercase text-[#707A8A] backdrop-blur-md dark:border-white/[0.08] dark:bg-[#1E2329]/95 dark:text-[#848E9C]">
+                <thead className="sticky top-0 border-b border-[#1F2937] bg-[#F1F3F6]/95 text-[10px] uppercase text-[#9CA3AF] backdrop-blur-md/95">
                   <tr>
                     <th className="px-4 py-2">Time</th>
                     <th className="px-4 py-2">Pair</th>
@@ -311,17 +311,17 @@ export function SpotTerminalPage() {
                 <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
                   {openOrders.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="px-4 py-6 text-center text-[#707A8A] dark:text-[#848E9C]">
+                      <td colSpan={8} className="px-4 py-6 text-center text-[#9CA3AF]">
                         No open orders on {activeSymbol}.
                       </td>
                     </tr>
                   ) : (
                     openOrders.map((o) => (
-                      <tr key={o.id} className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
-                        <td className="px-4 py-2 text-[#707A8A] dark:text-[#848E9C]">
+                      <tr key={o.id} className="transition-colors hover:bg-[#050814] dark:hover:bg-white/[0.03]">
+                        <td className="px-4 py-2 text-[#9CA3AF]">
                           {new Date(o.placedAt).toLocaleTimeString()}
                         </td>
-                        <td className="px-4 py-2 font-semibold text-[#1E2329] dark:text-[#EAECEF]">{o.symbol}</td>
+                        <td className="px-4 py-2 font-semibold text-[#F9FAFB]">{o.symbol}</td>
                         <td
                           className={`px-4 py-2 font-semibold ${
                             o.side === OrderSide.BUY ? 'text-[#0ECB81]' : 'text-[#F6465D]'
@@ -329,14 +329,14 @@ export function SpotTerminalPage() {
                         >
                           {o.side} {o.type}
                         </td>
-                        <td className="px-4 py-2 text-right text-[#1E2329] dark:text-[#EAECEF]">
+                        <td className="px-4 py-2 text-right text-[#F9FAFB]">
                           {o.price ? formatPriceWithPrecision(o.price, quotePrecision) : 'MARKET'}
                         </td>
-                        <td className="px-4 py-2 text-right text-[#1E2329] dark:text-[#EAECEF]">{o.quantity}</td>
-                        <td className="px-4 py-2 text-right text-[#707A8A] dark:text-[#848E9C]">
+                        <td className="px-4 py-2 text-right text-[#F9FAFB]">{o.quantity}</td>
+                        <td className="px-4 py-2 text-right text-[#9CA3AF]">
                           {o.filledQuantity}
                         </td>
-                        <td className="px-4 py-2 text-right font-semibold text-[#B78900] dark:text-[#F0B90B]">
+                        <td className="px-4 py-2 text-right font-semibold text-[#F9FAFB]">
                           {o.status}
                         </td>
                         <td className="px-4 py-2 text-right">
@@ -358,7 +358,7 @@ export function SpotTerminalPage() {
 
             {bottomTab === 'history' && (
               <table className="w-full text-left font-mono text-xs tabular-nums">
-                <thead className="sticky top-0 border-b border-black/[0.08] bg-[#F1F3F6]/95 text-[10px] uppercase text-[#707A8A] backdrop-blur-md dark:border-white/[0.08] dark:bg-[#1E2329]/95 dark:text-[#848E9C]">
+                <thead className="sticky top-0 border-b border-[#1F2937] bg-[#F1F3F6]/95 text-[10px] uppercase text-[#9CA3AF] backdrop-blur-md/95">
                   <tr>
                     <th className="px-4 py-2">Placed</th>
                     <th className="px-4 py-2">Pair</th>
@@ -372,17 +372,17 @@ export function SpotTerminalPage() {
                 <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
                   {historyOrders.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="px-4 py-6 text-center text-[#707A8A] dark:text-[#848E9C]">
+                      <td colSpan={7} className="px-4 py-6 text-center text-[#9CA3AF]">
                         No historical orders yet.
                       </td>
                     </tr>
                   ) : (
                     historyOrders.map((o) => (
-                      <tr key={o.id} className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
-                        <td className="px-4 py-2 text-[#707A8A] dark:text-[#848E9C]">
+                      <tr key={o.id} className="transition-colors hover:bg-[#050814] dark:hover:bg-white/[0.03]">
+                        <td className="px-4 py-2 text-[#9CA3AF]">
                           {new Date(o.placedAt).toLocaleString()}
                         </td>
-                        <td className="px-4 py-2 font-semibold text-[#1E2329] dark:text-[#EAECEF]">{o.symbol}</td>
+                        <td className="px-4 py-2 font-semibold text-[#F9FAFB]">{o.symbol}</td>
                         <td
                           className={`px-4 py-2 font-semibold ${
                             o.side === OrderSide.BUY ? 'text-[#0ECB81]' : 'text-[#F6465D]'
@@ -390,12 +390,12 @@ export function SpotTerminalPage() {
                         >
                           {o.side} {o.type}
                         </td>
-                        <td className="px-4 py-2 text-right text-[#1E2329] dark:text-[#EAECEF]">
+                        <td className="px-4 py-2 text-right text-[#F9FAFB]">
                           {o.price ? formatPriceWithPrecision(o.price, quotePrecision) : 'MARKET'}
                         </td>
-                        <td className="px-4 py-2 text-right text-[#1E2329] dark:text-[#EAECEF]">{o.quantity}</td>
-                        <td className="px-4 py-2 text-right text-[#1E2329] dark:text-[#EAECEF]">{o.filledQuantity}</td>
-                        <td className="px-4 py-2 text-right text-[#707A8A] dark:text-[#848E9C]">{o.status}</td>
+                        <td className="px-4 py-2 text-right text-[#F9FAFB]">{o.quantity}</td>
+                        <td className="px-4 py-2 text-right text-[#F9FAFB]">{o.filledQuantity}</td>
+                        <td className="px-4 py-2 text-right text-[#9CA3AF]">{o.status}</td>
                       </tr>
                     ))
                   )}

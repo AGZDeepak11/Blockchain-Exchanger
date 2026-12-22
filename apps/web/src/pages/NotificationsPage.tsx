@@ -35,25 +35,25 @@ export function NotificationsPage() {
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-600">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#6B7280]/40 bg-[#1F2937] text-[#F9FAFB]">
             <Bell className="h-4 w-4" />
           </div>
-          <h1 className="text-xl font-semibold text-slate-900">Notifications</h1>
+          <h1 className="text-xl font-semibold text-[#F9FAFB]">Notifications</h1>
         </div>
         <button
           type="button"
           onClick={() => markAllMutation.mutate()}
           disabled={markAllMutation.isPending || (data?.unreadCount ?? 0) === 0}
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-900/[0.11] bg-[#EDF2F8]/85 px-3.5 text-xs font-medium text-slate-800 transition hover:border-blue-500/45 hover:bg-[#F3F6FB] disabled:opacity-50"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-900/[0.11] bg-[#101522]/85 px-3.5 text-xs font-medium text-[#F9FAFB] transition hover:border-blue-500/45 hover:bg-[#1F2937]/50 disabled:opacity-50"
         >
-          <CheckCheck className="h-3.5 w-3.5 text-blue-600" />
+          <CheckCheck className="h-3.5 w-3.5 text-[#F9FAFB]" />
           Mark All Read
         </button>
       </GlassPanel>
 
       <GlassPanel className="divide-y divide-slate-900/[0.08] overflow-hidden">
         {items.length === 0 ? (
-          <div className="p-10 text-center font-mono text-xs text-slate-500">
+          <div className="p-10 text-center font-mono text-xs text-[#9CA3AF]">
             No notifications yet.
           </div>
         ) : (
@@ -61,7 +61,7 @@ export function NotificationsPage() {
             <div
               key={n.id}
               className={`flex items-start justify-between gap-4 p-4 transition-colors ${
-                n.readAt ? 'opacity-70' : 'bg-[#EDF2F8]/65'
+                n.readAt ? 'opacity-70' : 'bg-[#101522]/65'
               }`}
             >
               <div>
@@ -69,13 +69,13 @@ export function NotificationsPage() {
                   {!n.readAt && (
                     <span className="h-2 w-2 rounded-full bg-[#F0B90B] shadow-[0_0_8px_rgba(240,185,11,0.55)]" />
                   )}
-                  <span className="text-sm font-medium text-slate-900">{n.title}</span>
-                  <span className="rounded-md border border-slate-900/[0.09] bg-[#E8EEF6]/80 px-2 py-0.5 font-mono text-[10px] text-slate-600">
+                  <span className="text-sm font-medium text-[#F9FAFB]">{n.title}</span>
+                  <span className="rounded-md border border-slate-900/[0.09] bg-[#050814]/80 px-2 py-0.5 font-mono text-[10px] text-[#9CA3AF]">
                     {n.type}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-slate-600">{n.message}</p>
-                <p className="mt-1.5 font-mono text-[10px] text-slate-500">
+                <p className="mt-1 text-xs text-[#9CA3AF]">{n.message}</p>
+                <p className="mt-1.5 font-mono text-[10px] text-[#9CA3AF]">
                   {new Date(n.createdAt).toLocaleString()}
                 </p>
               </div>
@@ -83,7 +83,7 @@ export function NotificationsPage() {
                 <button
                   type="button"
                   onClick={() => markReadMutation.mutate(n.id)}
-                  className="shrink-0 rounded-lg border border-slate-900/[0.10] bg-[#EDF2F8]/85 px-3 py-1 font-mono text-[11px] font-medium text-blue-700 transition hover:border-blue-500/45 hover:bg-[#F3F6FB]"
+                  className="shrink-0 rounded-lg border border-[#1F2937] bg-[#101522]/85 px-3 py-1 font-mono text-[11px] font-medium text-[#F9FAFB] transition hover:border-blue-500/45 hover:bg-[#1F2937]/50"
                 >
                   Mark Read
                 </button>

@@ -72,7 +72,7 @@ function AuthSplitShell({ children }: { children: ReactNode }) {
         {/* Left Atmospheric Visual Panel */}
         <div className="relative hidden min-h-[560px] overflow-hidden rounded-xl bg-[#050814] lg:col-span-6 lg:block">
           <img
-            src="/auth-visual.jpg?v=2"
+            src={`${import.meta.env.BASE_URL}auth-visual.jpg?v=2`}
             alt="Interconnected blockchain exchange network"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
@@ -687,7 +687,7 @@ export function LoginPage() {
                       aria-label="6-Digit Mail Verification Code"
                       value={mailOtpCode}
                       onChange={(e) => setMailOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                      className="h-11 flex-1 rounded-lg border border-[#1F2937] bg-[#1F2937]/55 px-3.5 font-mono text-sm tracking-[0.25em] text-[#F9FAFB] placeholder:tracking-normal placeholder:text-[#6B7280] focus:border-[#F9FAFB] focus:outline-none"
+                      className="h-11 min-w-0 flex-1 rounded-lg border border-[#1F2937] bg-[#1F2937]/55 px-3 font-mono text-sm tracking-[0.2em] text-[#F9FAFB] placeholder:tracking-normal placeholder:text-[#6B7280] focus:border-[#F9FAFB] focus:outline-none"
                       placeholder="6-digit code"
                     />
                     <button
@@ -698,7 +698,7 @@ export function LoginPage() {
                         resendCooldown > 0
                       }
                       onClick={() => sendMailOtpMutation.mutate()}
-                      className="h-11 shrink-0 rounded-lg border border-[#6B7280]/40 bg-[#050814] px-3.5 font-mono text-[11px] font-semibold text-[#F9FAFB] transition-colors hover:border-[#F9FAFB] disabled:opacity-45"
+                      className="h-11 shrink-0 whitespace-nowrap rounded-lg border border-[#6B7280]/40 bg-[#050814] px-3 font-mono text-[11px] font-semibold text-[#F9FAFB] transition-colors hover:border-[#F9FAFB] disabled:opacity-45"
                     >
                       {sendMailOtpMutation.isPending
                         ? 'Sending...'
@@ -950,7 +950,7 @@ export function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="h-11 w-full rounded-lg border border-[#1F2937] bg-[#1F2937]/55 px-3.5 pr-10 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:border-[#F9FAFB] focus:outline-none"
-              placeholder="Enter your password (min 10 chars)"
+              placeholder="Password (min 10 chars)"
             />
             <button
               type="button"

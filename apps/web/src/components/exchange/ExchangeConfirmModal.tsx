@@ -56,7 +56,7 @@ export function ExchangeConfirmModal({
         if (e.target === e.currentTarget && !submitting) onCancel();
       }}
     >
-      <div className="w-full max-w-md rounded-xl border border-[#1F2937] bg-[#101522] text-[#F9FAFB]">
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-[#1F2937] bg-[#101522] text-[#F9FAFB]">
         <div className="flex items-center justify-between border-b border-[#1F2937] px-5 py-3.5">
           <div className="flex items-center gap-2">
             <span

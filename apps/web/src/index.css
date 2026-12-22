@@ -29,7 +29,7 @@
 
   /* Compatibility aliases */
   --vx-bg: var(--ex-bg);
-  --vx-surface: var(--ex-card);
+  --vx-surface: var(--ex-secondary);
   --vx-surface-elevated: var(--ex-card);
   --vx-header: var(--ex-secondary);
   --vx-inset: var(--ex-secondary);
@@ -49,6 +49,7 @@
 
 html {
   background-color: var(--ex-bg);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -60,19 +61,62 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Consistent keyboard focus indicator */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid rgba(249, 250, 251, 0.72);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Fluid responsive typography helpers */
+.ex-page-title {
+  font-size: clamp(1.125rem, 0.98rem + 0.65vw, 1.5rem);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--ex-text);
+}
+
+.ex-hero-title {
+  font-size: clamp(1.5rem, 1.15rem + 1.8vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--ex-text);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
 .ex-container {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
-  padding: 1.5rem 1rem;
+  padding: 0.875rem 0.75rem;
+}
+
+.ex-container-wide {
+  max-width: 1680px;
 }
 
 @media (min-width: 640px) {
+  .ex-container {
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
   .ex-container {
     padding: 1.5rem;
   }
@@ -89,12 +133,12 @@ body {
 
 .glass-panel,
 .glass-panel-elevated {
-  background-color: var(--ex-card);
+  background-color: var(--ex-secondary);
   border: 1px solid var(--ex-border);
 }
 
 .glass-inset {
-  background-color: var(--ex-secondary);
+  background-color: var(--ex-bg);
   border: 1px solid var(--ex-border);
 }
 
@@ -190,55 +234,4 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #6B7280;
-}
-
-/* Dark-mode adapters mapping legacy page utilities consistently to Midnight Slate */
-:root .text-slate-900,
-:root .text-slate-800 {
-  color: #F9FAFB;
-}
-
-:root .text-slate-700 {
-  color: #D1D5DB;
-}
-
-:root .text-slate-600,
-:root .text-slate-500,
-:root .text-slate-400 {
-  color: #9CA3AF;
-}
-
-:root [class*="border-slate-900"] {
-  border-color: rgba(107, 114, 128, 0.3);
-}
-
-:root [class*="bg-[#EDF2F8]"],
-:root [class*="bg-[#E8EEF6]"],
-:root [class*="bg-[#EEF2F8]"],
-:root [class*="bg-[#F4F7FB]"],
-:root [class*="bg-[#E2E8F2]"] {
-  background-color: #101522;
-}
-
-:root .text-emerald-600,
-:root .text-emerald-700,
-:root .text-emerald-800 {
-  color: #10B981;
-}
-
-:root .text-rose-600,
-:root .text-rose-700,
-:root .text-rose-800 {
-  color: #EF4444;
-}
-
-:root .hover\:bg-slate-900\/\[0\.03\]:hover,
-:root .hover\:bg-slate-900\/\[0\.04\]:hover,
-:root .hover\:bg-\[\#F3F6FB\]:hover {
-  background-color: rgba(249, 250, 251, 0.05);
-}
-
-:root .divide-slate-900\/\[0\.06\] > :not(:last-child),
-:root .divide-slate-900\/\[0\.07\] > :not(:last-child) {
-  border-color: rgba(107, 114, 128, 0.25);
 }

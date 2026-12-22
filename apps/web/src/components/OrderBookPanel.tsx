@@ -39,7 +39,7 @@ export const OrderBookPanel = memo(function OrderBookPanel({
           {/* Asks */}
           <div className="flex flex-1 flex-col justify-end overflow-y-auto py-0.5">
             {asks.length === 0 ? (
-              <div className="my-auto px-3 py-4 text-center font-mono text-[11px] text-[#707A8A] dark:text-[#848E9C]">
+              <div className="my-auto px-3 py-4 text-center font-mono text-[11px] text-[#6B7280]">
                 No resting asks
               </div>
             ) : (
@@ -50,17 +50,17 @@ export const OrderBookPanel = memo(function OrderBookPanel({
                     key={`ask-${level.price}`}
                     type="button"
                     onClick={() => onSelectPrice(level.price)}
-                    className="relative grid w-full grid-cols-3 px-3 py-[3px] text-left font-mono text-[11px] tabular-nums transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.04]"
+                    className="relative grid w-full grid-cols-3 px-3 py-[3px] text-left font-mono text-[11px] tabular-nums transition-colors hover:bg-[#1F2937]/60"
                   >
                     <span
-                      className="pointer-events-none absolute inset-y-0 right-0 origin-right bg-[#F6465D]/14 transition-transform duration-150"
+                      className="pointer-events-none absolute inset-y-0 right-0 origin-right bg-[#F6465D]/15 transition-transform duration-150"
                       style={{ width: '100%', transform: `scaleX(${ratio})` }}
                     />
                     <span className="relative font-semibold text-[#F6465D]">
                       {formatPriceWithPrecision(level.price, quotePrecision)}
                     </span>
-                    <span className="relative text-right text-[#1E2329] dark:text-[#EAECEF]">{level.quantity}</span>
-                    <span className="relative text-right text-[#707A8A] dark:text-[#848E9C]">{level.total}</span>
+                    <span className="relative text-right text-[#F9FAFB]">{level.quantity}</span>
+                    <span className="relative text-right text-[#9CA3AF]">{level.total}</span>
                   </button>
                 );
               })
@@ -68,7 +68,7 @@ export const OrderBookPanel = memo(function OrderBookPanel({
           </div>
 
           {/* Spread & Clickable Mid Price */}
-          <div className="glass-inset mx-2 my-1 flex items-center justify-between rounded-lg px-2.5 py-1 font-mono text-[11px]">
+          <div className="mx-2 my-1 flex items-center justify-between rounded-md border border-[#1F2937] bg-[#050814] px-2.5 py-1 font-mono text-[11px]">
             {(() => {
               const bestBid = Number(bids[0]?.price ?? 0);
               const bestAsk = Number(book?.asks?.[0]?.price ?? 0);
@@ -86,13 +86,13 @@ export const OrderBookPanel = memo(function OrderBookPanel({
                       if (mid !== null) onSelectPrice(mid.toFixed(quotePrecision));
                     }}
                     title="Click to populate Limit price with book Mid price"
-                    className="font-semibold tabular-nums text-[#B78900] transition hover:underline disabled:text-[#707A8A] disabled:no-underline dark:text-[#F0B90B] dark:disabled:text-[#848E9C]"
+                    className="font-semibold tabular-nums text-[#F9FAFB] transition hover:underline disabled:text-[#6B7280] disabled:no-underline"
                   >
                     {mid !== null
                       ? `Mid $${formatPriceWithPrecision(mid, quotePrecision)}`
                       : 'Spread'}
                   </button>
-                  <span className="tabular-nums text-[#707A8A] dark:text-[#848E9C]">
+                  <span className="tabular-nums text-[#9CA3AF]">
                     {book?.spread
                       ? `${formatPriceWithPrecision(book.spread, quotePrecision)}${
                           spreadPct !== null ? ` (${spreadPct.toFixed(2)}%)` : ''
@@ -107,7 +107,7 @@ export const OrderBookPanel = memo(function OrderBookPanel({
           {/* Bids */}
           <div className="flex flex-1 flex-col justify-start overflow-y-auto py-0.5">
             {bids.length === 0 ? (
-              <div className="my-auto px-3 py-4 text-center font-mono text-[11px] text-[#707A8A] dark:text-[#848E9C]">
+              <div className="my-auto px-3 py-4 text-center font-mono text-[11px] text-[#6B7280]">
                 No resting bids
               </div>
             ) : (
@@ -118,17 +118,17 @@ export const OrderBookPanel = memo(function OrderBookPanel({
                     key={`bid-${level.price}`}
                     type="button"
                     onClick={() => onSelectPrice(level.price)}
-                    className="relative grid w-full grid-cols-3 px-3 py-[3px] text-left font-mono text-[11px] tabular-nums transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.04]"
+                    className="relative grid w-full grid-cols-3 px-3 py-[3px] text-left font-mono text-[11px] tabular-nums transition-colors hover:bg-[#1F2937]/60"
                   >
                     <span
-                      className="pointer-events-none absolute inset-y-0 right-0 origin-right bg-[#0ECB81]/14 transition-transform duration-150"
+                      className="pointer-events-none absolute inset-y-0 right-0 origin-right bg-[#10B981]/15 transition-transform duration-150"
                       style={{ width: '100%', transform: `scaleX(${ratio})` }}
                     />
-                    <span className="relative font-semibold text-[#0ECB81]">
+                    <span className="relative font-semibold text-[#10B981]">
                       {formatPriceWithPrecision(level.price, quotePrecision)}
                     </span>
-                    <span className="relative text-right text-[#1E2329] dark:text-[#EAECEF]">{level.quantity}</span>
-                    <span className="relative text-right text-[#707A8A] dark:text-[#848E9C]">{level.total}</span>
+                    <span className="relative text-right text-[#F9FAFB]">{level.quantity}</span>
+                    <span className="relative text-right text-[#9CA3AF]">{level.total}</span>
                   </button>
                 );
               })

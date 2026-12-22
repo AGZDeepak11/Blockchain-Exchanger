@@ -59,39 +59,39 @@ export function MarketsPage() {
       <GlassPanel className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl font-bold text-slate-900">Spot Markets &amp; Live Feeds</h1>
+            <h1 className="text-xl font-bold text-[#F9FAFB]">Spot Markets &amp; Live Feeds</h1>
             <span
               className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
                 feedMode === 'SYNTHETIC'
-                  ? 'border-cyan-200 bg-cyan-50 text-cyan-700'
-                  : 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                  ? 'border-[#6B7280]/40 bg-[#1F2937] text-[#9CA3AF]'
+                  : 'border-[#10B981]/35 bg-[#10B981]/12 text-[#10B981]'
               }`}
             >
               <Radio className="h-3 w-3" />
               {feedMode === 'SYNTHETIC' ? 'SYNTHETIC ENGINE' : `${activeProvider} · LIVE`}
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-600">
+          <p className="mt-1 text-xs text-[#9CA3AF]">
             Real-time reference market feeds displayed alongside Exchanger internal matching engine
             bid/ask spreads and execution prices.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="hidden rounded-xl border border-slate-900/[0.08] bg-[#E8EEF6]/75 px-3 py-1.5 font-mono text-[11px] xl:block">
-            <span className="text-slate-500">24H Feed Vol: </span>
-            <span className="font-semibold text-slate-900">
+          <div className="hidden rounded-xl border border-[#1F2937] bg-[#050814] px-3 py-1.5 font-mono text-[11px] xl:block">
+            <span className="text-[#9CA3AF]">24H Feed Vol: </span>
+            <span className="font-semibold text-[#F9FAFB]">
               ${totalQuoteVol.toLocaleString(undefined, { maximumFractionDigits: 0 })}
             </span>
           </div>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#6B7280]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search pair..."
-              className="glass-input h-9 rounded-xl pl-8 pr-3.5 text-xs text-slate-900 placeholder:text-slate-400"
+              className="glass-input h-9 rounded-xl pl-8 pr-3.5 text-xs text-[#F9FAFB] placeholder:text-[#6B7280]"
             />
           </div>
 
@@ -101,8 +101,8 @@ export function MarketsPage() {
               onClick={() => setWatchlistOnly((v) => !v)}
               className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition ${
                 watchlistOnly
-                  ? 'border-blue-300 bg-blue-50 text-blue-700'
-                  : 'border-slate-900/[0.10] bg-[#EDF2F8]/80 text-slate-700 hover:text-slate-900'
+                  ? 'border-[#6B7280]/60 bg-[#1F2937] text-[#F9FAFB]'
+                  : 'border-[#1F2937] bg-[#101522] text-[#D1D5DB] hover:text-[#F9FAFB]'
               }`}
             >
               <Star className={`h-3.5 w-3.5 ${watchlistOnly ? 'fill-current' : ''}`} />
@@ -126,7 +126,7 @@ export function MarketsPage() {
                 <th className="whitespace-nowrap px-4 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-900/[0.06]">
+            <tbody className="divide-y divide-[#1F2937]">
               {isLoading && (
                 <tr>
                   <td colSpan={7} className="px-5 py-10 text-center font-mono text-[#6B7280]">
@@ -151,7 +151,7 @@ export function MarketsPage() {
                 const hasPrice = Number(t.lastPrice) > 0;
 
                 return (
-                  <tr key={t.symbol} className="transition-colors hover:bg-slate-900/[0.03]">
+                  <tr key={t.symbol} className="transition-colors hover:bg-[#1F2937]/60">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-2.5">
                         {isAuthenticated && (
@@ -159,7 +159,7 @@ export function MarketsPage() {
                             type="button"
                             onClick={() => toggleWatchlistMutation.mutate(t.symbol)}
                             className={`transition ${
-                              starred ? 'text-amber-500' : 'text-slate-400 hover:text-slate-700'
+                              starred ? 'text-amber-500' : 'text-[#6B7280] hover:text-[#D1D5DB]'
                             }`}
                             aria-label={`Toggle ${t.symbol} watchlist`}
                           >
@@ -173,21 +173,21 @@ export function MarketsPage() {
                               title={badge.fullLabel}
                               className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-semibold ${
                                 badge.isSynthetic
-                                  ? 'border border-cyan-200 bg-cyan-50 text-cyan-700'
-                                  : 'border border-blue-200 bg-blue-50 text-blue-700'
+                                  ? 'border border-[#6B7280]/40 bg-[#1F2937] text-[#9CA3AF]'
+                                  : 'border border-[#6B7280]/40 bg-[#1F2937] text-[#F9FAFB]'
                               }`}
                             >
                               {badge.shortLabel}
                             </span>
                           </div>
-                          <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px] text-slate-500">
+                          <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px] text-[#9CA3AF]">
                             <span
                               className={`h-1.5 w-1.5 rounded-full ${
                                 t.isStale
-                                  ? 'bg-amber-500'
+                                  ? 'bg-[#F59E0B]/100'
                                   : badge.isSynthetic
-                                    ? 'bg-cyan-500'
-                                    : 'bg-emerald-500'
+                                    ? 'bg-[#1F2937]0'
+                                    : 'bg-[#10B981]/120'
                               }`}
                             />
                             {t.isStale

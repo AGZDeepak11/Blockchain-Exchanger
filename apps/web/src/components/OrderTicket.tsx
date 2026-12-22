@@ -268,8 +268,8 @@ export const OrderTicket = memo(function OrderTicket({
     >
       {/* Header */}
       <div className="mb-2 flex shrink-0 items-center justify-between">
-        <span className="text-xs font-bold text-[#1E2329] dark:text-[#EAECEF]">Spot Order</span>
-        <span className="font-mono text-[10px] font-medium text-[#707A8A] dark:text-[#848E9C]">{pair.symbol}</span>
+        <span className="text-xs font-bold text-[#F9FAFB]">Spot Order</span>
+        <span className="font-mono text-[10px] font-medium text-[#9CA3AF]">{pair.symbol}</span>
       </div>
 
       {/* Scrollable Inner Body */}
@@ -285,7 +285,7 @@ export const OrderTicket = memo(function OrderTicket({
                 type="button"
                 onClick={() => setSide(s)}
                 className={`relative rounded-lg py-1.5 text-xs font-bold transition-colors ${
-                  active ? 'text-white' : 'text-[#707A8A] hover:text-[#1E2329] dark:text-[#848E9C] dark:hover:text-[#EAECEF]'
+                  active ? 'text-white' : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                 }`}
               >
                 {active && (
@@ -306,7 +306,7 @@ export const OrderTicket = memo(function OrderTicket({
         </div>
 
         {/* Order Type */}
-        <div className="flex items-center border-b border-black/[0.08] pb-2 dark:border-white/[0.08]">
+        <div className="flex items-center border-b border-[#1F2937] pb-2">
           <div className="flex gap-2">
             {[OrderType.LIMIT, OrderType.MARKET].map((t) => {
               const active = type === t;
@@ -316,7 +316,7 @@ export const OrderTicket = memo(function OrderTicket({
                   type="button"
                   onClick={() => setType(t)}
                   className={`relative px-2 py-1 font-mono text-[11px] font-bold transition-colors ${
-                    active ? 'text-[#B78900] dark:text-[#F0B90B]' : 'text-[#707A8A] hover:text-[#1E2329] dark:text-[#848E9C] dark:hover:text-[#EAECEF]'
+                    active ? 'text-[#F9FAFB]' : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                   }`}
                 >
                   {active && (
@@ -335,8 +335,8 @@ export const OrderTicket = memo(function OrderTicket({
 
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-[#707A8A] dark:text-[#848E9C]">Avbl</span>
-            <span className="font-mono font-semibold tabular-nums text-[#1E2329] dark:text-[#EAECEF]">
+            <span className="text-[#9CA3AF]">Avbl</span>
+            <span className="font-mono font-semibold tabular-nums text-[#F9FAFB]">
               {availableDisplay}
             </span>
           </div>
@@ -344,7 +344,7 @@ export const OrderTicket = memo(function OrderTicket({
           {type === OrderType.LIMIT ? (
             <div>
               <div className="mb-1 flex items-center justify-between">
-                <label className="font-mono text-[10px] font-medium text-[#707A8A] dark:text-[#848E9C]">
+                <label className="font-mono text-[10px] font-medium text-[#9CA3AF]">
                   Price ({pair.quoteSymbol})
                 </label>
                 {(bbo.bidStr || bbo.midStr || bbo.askStr) && (
@@ -353,7 +353,7 @@ export const OrderTicket = memo(function OrderTicket({
                       <button
                         type="button"
                         onClick={() => setPrice(quantizeDown(bbo.bidStr!, pair.tickSize))}
-                        className="rounded border border-[#0ECB81]/30 bg-[#0ECB81]/12 px-1.5 py-0.5 text-[#0ECB81] transition hover:bg-[#0ECB81]/20"
+                        className="rounded border border-[#10B981]/35 bg-[#10B981]/10 px-1.5 py-0.5 text-[#10B981] transition hover:bg-[#10B981]/20"
                       >
                         Bid
                       </button>
@@ -362,7 +362,7 @@ export const OrderTicket = memo(function OrderTicket({
                       <button
                         type="button"
                         onClick={() => setPrice(bbo.midStr!)}
-                        className="rounded border border-[#F0B90B]/35 bg-[#F0B90B]/15 px-1.5 py-0.5 text-[#B78900] transition hover:bg-[#F0B90B]/25 dark:text-[#F0B90B]"
+                        className="rounded border border-[#6B7280]/40 bg-[#1F2937] px-1.5 py-0.5 text-[#F9FAFB] transition hover:border-[#F9FAFB]"
                       >
                         Mid
                       </button>
@@ -371,7 +371,7 @@ export const OrderTicket = memo(function OrderTicket({
                       <button
                         type="button"
                         onClick={() => setPrice(quantizeDown(bbo.askStr!, pair.tickSize))}
-                        className="rounded border border-[#F6465D]/30 bg-[#F6465D]/12 px-1.5 py-0.5 text-[#F6465D] transition hover:bg-[#F6465D]/20"
+                        className="rounded border border-[#F6465D]/35 bg-[#F6465D]/10 px-1.5 py-0.5 text-[#F6465D] transition hover:bg-[#F6465D]/20"
                       >
                         Ask
                       </button>
@@ -385,25 +385,25 @@ export const OrderTicket = memo(function OrderTicket({
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder={`Tick ${pair.tickSize}`}
-                className="glass-input w-full rounded-lg px-3 py-1.5 font-mono text-xs tabular-nums"
+                className="glass-input min-h-[40px] w-full rounded-md px-3 py-1.5 font-mono text-xs tabular-nums"
               />
             </div>
           ) : (
-            <div className="glass-inset space-y-1 rounded-lg px-3 py-1.5 font-mono text-[10px] leading-snug text-[#707A8A] dark:text-[#848E9C]">
+            <div className="glass-inset space-y-1 rounded-md px-3 py-2 font-mono text-[10px] leading-snug text-[#9CA3AF]">
               <div>
                 Market price · IOC against best resting{' '}
                 {side === OrderSide.BUY ? 'asks' : 'bids'}.
               </div>
               {marketExecutionEstimate?.ok && marketExecutionEstimate.avgFillPrice !== null && (
-                <div className="flex items-center justify-between border-t border-black/[0.06] pt-1 dark:border-white/[0.06]">
+                <div className="flex items-center justify-between border-t border-[#1F2937] pt-1">
                   <span>
                     Est. Avg: ${formatPriceWithPrecision(marketExecutionEstimate.avgFillPrice, quotePrecision)}
                   </span>
                   <span
                     className={`font-semibold ${
                       marketExecutionEstimate.priceImpactPct > 1
-                        ? 'text-[#F0B90B]'
-                        : 'text-[#0ECB81]'
+                        ? 'text-[#F59E0B]'
+                        : 'text-[#10B981]'
                     }`}
                   >
                     Impact {marketExecutionEstimate.priceImpactPct.toFixed(2)}%
@@ -411,7 +411,7 @@ export const OrderTicket = memo(function OrderTicket({
                 </div>
               )}
               {marketExecutionEstimate?.isPartialDepth && (
-                <div className="font-semibold text-[#F0B90B]">
+                <div className="font-semibold text-[#F59E0B]">
                   Depth cover: {marketExecutionEstimate.fillableQty.toFixed(5)} {pair.baseSymbol}
                 </div>
               )}
@@ -419,7 +419,7 @@ export const OrderTicket = memo(function OrderTicket({
           )}
 
           <div>
-            <label className="mb-1 block font-mono text-[10px] font-medium text-[#707A8A] dark:text-[#848E9C]">
+            <label className="mb-1 block font-mono text-[10px] font-medium text-[#9CA3AF]">
               Amount ({pair.baseSymbol})
             </label>
             <input
@@ -428,7 +428,7 @@ export const OrderTicket = memo(function OrderTicket({
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
               placeholder={`Min ${pair.minOrderQty}`}
-              className="glass-input w-full rounded-lg px-3 py-1.5 font-mono text-xs tabular-nums"
+              className="glass-input min-h-[40px] w-full rounded-md px-3 py-1.5 font-mono text-xs tabular-nums"
             />
           </div>
 
@@ -439,17 +439,17 @@ export const OrderTicket = memo(function OrderTicket({
                 type="button"
                 onClick={() => handlePercentClick(pct)}
                 disabled={!isAuthenticated}
-                className="rounded-md border border-black/[0.08] bg-black/[0.03] py-1 font-mono text-[10px] font-semibold text-[#707A8A] transition hover:border-[#F0B90B]/45 hover:text-[#1E2329] disabled:opacity-40 dark:border-white/[0.08] dark:bg-[#1E2329] dark:text-[#848E9C] dark:hover:text-[#F0B90B]"
+                className="min-h-[34px] rounded-md border border-[#1F2937] bg-[#050814] py-1 font-mono text-[10px] font-semibold text-[#9CA3AF] transition hover:border-[#6B7280] hover:text-[#F9FAFB] disabled:opacity-40"
               >
                 {pct}%
               </button>
             ))}
           </div>
 
-          <div className="glass-inset rounded-lg px-3 py-2 font-mono text-[10px]">
+          <div className="glass-inset rounded-md px-3 py-2 font-mono text-[10px]">
             <div className="flex justify-between">
-              <span className="text-[#707A8A] dark:text-[#848E9C]">Total</span>
-              <span className="font-semibold tabular-nums text-[#1E2329] dark:text-[#EAECEF]">
+              <span className="text-[#9CA3AF]">Total</span>
+              <span className="font-semibold tabular-nums text-[#F9FAFB]">
                 {estimatedNotional} {pair.quoteSymbol}
               </span>
             </div>
@@ -457,10 +457,10 @@ export const OrderTicket = memo(function OrderTicket({
 
           {feedback && (
             <div
-              className={`vx-blur-in rounded-lg border px-3 py-2 text-xs ${
+              className={`rounded-md border px-3 py-2 text-xs ${
                 feedback.kind === 'ok'
-                  ? 'border-[#0ECB81]/35 bg-[#0ECB81]/12 text-[#0ECB81]'
-                  : 'border-[#F6465D]/35 bg-[#F6465D]/12 text-[#F6465D]'
+                  ? 'border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]'
+                  : 'border-[#F6465D]/35 bg-[#F6465D]/10 text-[#F6465D]'
               }`}
             >
               {feedback.text}
@@ -470,7 +470,7 @@ export const OrderTicket = memo(function OrderTicket({
       </div>
 
       {/* Pinned Bottom Action Area */}
-      <div className="mt-3 shrink-0 space-y-2 border-t border-black/[0.08] pt-3 dark:border-white/[0.08]">
+      <div className="mt-3 shrink-0 space-y-2 border-t border-[#1F2937] pt-3">
         {isAuthenticated ? (
           <button
             type="button"
@@ -479,7 +479,7 @@ export const OrderTicket = memo(function OrderTicket({
               setFeedback(null);
               mutation.mutate();
             }}
-            className={`h-10 w-full rounded-lg text-xs shadow-sm disabled:opacity-50 ${
+            className={`min-h-[42px] w-full rounded-md text-xs disabled:opacity-50 ${
               side === OrderSide.BUY ? 'vx-btn-buy' : 'vx-btn-sell'
             }`}
           >
@@ -491,13 +491,13 @@ export const OrderTicket = memo(function OrderTicket({
           <div className="grid grid-cols-2 gap-2">
             <Link
               to="/login"
-              className="vx-btn-gold flex h-10 items-center justify-center rounded-lg px-2 text-xs shadow-sm"
+              className="vx-btn-gold flex min-h-[42px] items-center justify-center rounded-md px-2 text-xs"
             >
               Sign In
             </Link>
             <Link
               to="/register"
-              className="flex h-10 items-center justify-center rounded-lg border border-black/[0.10] bg-black/[0.04] text-xs font-semibold text-[#1E2329] transition hover:border-[#F0B90B]/50 dark:border-white/[0.12] dark:bg-[#2B3139] dark:text-[#EAECEF]"
+              className="flex min-h-[42px] items-center justify-center rounded-md border border-[#1F2937] bg-[#050814] text-xs font-semibold text-[#F9FAFB] transition hover:border-[#6B7280]"
             >
               Create Account
             </Link>

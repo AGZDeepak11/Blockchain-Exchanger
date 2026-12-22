@@ -22,7 +22,12 @@ interface CandlestickChartProps {
 
 const INTERVALS = ['1m', '5m', '15m', '1h', '4h', '1d'] as const;
 
-const CHART_HEIGHT = 380;
+function resolveChartHeight(): number {
+  if (typeof window === 'undefined') return 380;
+  if (window.innerWidth < 640) return 300;
+  if (window.innerWidth >= 1536) return 440;
+  return 380;
+}
 
 export const CandlestickChart = memo(function CandlestickChart({
   symbol,
@@ -38,6 +43,7 @@ export const CandlestickChart = memo(function CandlestickChart({
   const volumeSeriesRef = useRef<ISeriesApi<'Histogram'> | null>(null);
   const lastFittedKeyRef = useRef<string | null>(null);
   const lastWidthRef = useRef<number>(0);
+  const lastHeightRef = useRef<number>(resolveChartHeight());
   const lastRenderedRef = useRef<{
     symbol: string;
     interval: string;
@@ -84,7 +90,7 @@ export const CandlestickChart = memo(function CandlestickChart({
         rightOffset: 2,
       },
       width: initialWidth,
-      height: CHART_HEIGHT,
+      height: resolveChartHeight(),
     });
 
     const candleSeries = chart.addCandlestickSeries({
@@ -113,9 +119,11 @@ export const CandlestickChart = memo(function CandlestickChart({
       const entry = entries[0];
       if (!entry) return;
       const w = Math.floor(entry.contentRect.width);
-      if (w > 0 && w !== lastWidthRef.current) {
+      const targetH = resolveChartHeight();
+      if (w > 0 && (w !== lastWidthRef.current || targetH !== lastHeightRef.current)) {
         lastWidthRef.current = w;
-        chart.applyOptions({ width: w, height: CHART_HEIGHT });
+        lastHeightRef.current = targetH;
+        chart.applyOptions({ width: w, height: targetH });
       }
     });
     observer.observe(el);
@@ -246,8 +254,8 @@ export const CandlestickChart = memo(function CandlestickChart({
         </div>
       </div>
 
-      {/* Fixed-height Candlestick Body (prevents ResizeObserver feedback loops) */}
-      <div className="relative h-[380px] w-full overflow-hidden">
+      {/* Responsive fixed-tier Candlestick Body (prevents ResizeObserver feedback loops) */}
+      <div className="relative h-[300px] w-full overflow-hidden sm:h-[380px] 2xl:h-[440px]">
         {isLoading && candles.length === 0 && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#101522]/90 font-mono text-xs text-[#9CA3AF]">
             Loading market candlesticks...
@@ -258,7 +266,7 @@ export const CandlestickChart = memo(function CandlestickChart({
             Awaiting candle bars for {symbol}.
           </div>
         )}
-        <div ref={containerRef} className="h-[380px] w-full" />
+        <div ref={containerRef} className="h-[300px] w-full sm:h-[380px] 2xl:h-[440px]" />
       </div>
     </GlassPanel>
   );

@@ -178,22 +178,22 @@ export function PortfolioPage() {
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl font-bold text-slate-900">Portfolio &amp; Real-Time P&amp;L</h1>
+            <h1 className="text-xl font-bold text-[#F9FAFB]">Portfolio &amp; Real-Time P&amp;L</h1>
             <span
               className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${
                 live.isLiveStreamed
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                  : 'border-cyan-200 bg-cyan-50 text-cyan-700'
+                  ? 'border-[#10B981]/35 bg-[#10B981]/12 text-[#10B981]'
+                  : 'border-[#6B7280]/40 bg-[#1F2937] text-[#9CA3AF]'
               }`}
             >
               <Radio className="h-3 w-3" />
               {live.isLiveStreamed ? 'LIVE MARK-TO-MARKET' : 'SYNTHETIC VALUATION'}
             </span>
-            <span className="rounded-md border border-amber-300/60 bg-amber-50/90 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800">
+            <span className="rounded-md border border-amber-300/60 bg-[#F59E0B]/10/90 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800">
               SIMULATED PORTFOLIO
             </span>
           </div>
-          <p className="mt-1 font-mono text-xs text-slate-500">
+          <p className="mt-1 font-mono text-xs text-[#9CA3AF]">
             Valuation Source: {live.feedLabel} · Synced{' '}
             {portfolio ? new Date(portfolio.valuationTimestamp).toLocaleTimeString() : '—'}
           </p>
@@ -202,9 +202,9 @@ export function PortfolioPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/wallet"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-900/[0.12] bg-[#EDF2F8]/85 px-3.5 text-xs font-semibold text-slate-800 transition hover:border-blue-500/45 hover:bg-[#F3F6FB]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#1F2937] bg-[#101522]/85 px-3.5 text-xs font-semibold text-[#F9FAFB] transition hover:border-blue-500/45 hover:bg-[#1F2937]/50"
           >
-            <Vault className="h-3.5 w-3.5 text-blue-600" />
+            <Vault className="h-3.5 w-3.5 text-[#F9FAFB]" />
             Hot Wallet
           </Link>
           <Link
@@ -221,8 +221,8 @@ export function PortfolioPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <BlurSection delay={0.02} className="h-full">
           <GlassPanel className="flex h-full flex-col justify-between p-5">
-            <div className="text-xs font-medium text-slate-500">Total Live Portfolio Equity</div>
-            <div className="my-2 font-mono text-2xl font-bold tabular-nums text-slate-900">
+            <div className="text-xs font-medium text-[#9CA3AF]">Total Live Portfolio Equity</div>
+            <div className="my-2 font-mono text-2xl font-bold tabular-nums text-[#F9FAFB]">
               {isLoading && !portfolio
                 ? '...'
                 : `$${live.totalValueUsdt.toLocaleString(undefined, {
@@ -230,7 +230,7 @@ export function PortfolioPage() {
                     maximumFractionDigits: 2,
                   })}`}
             </div>
-            <div className="font-mono text-[11px] text-slate-500">
+            <div className="font-mono text-[11px] text-[#9CA3AF]">
               Avail ${live.availableValueUsdt.toFixed(2)} · Escrow ${live.lockedValueUsdt.toFixed(2)}
             </div>
           </GlassPanel>
@@ -238,22 +238,22 @@ export function PortfolioPage() {
 
         <BlurSection delay={0.05} className="h-full">
           <GlassPanel className="flex h-full flex-col justify-between p-5">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+            <div className="flex items-center justify-between text-xs font-medium text-[#9CA3AF]">
               <span>24H Holdings Mark-to-Market</span>
               {dayPos ? (
-                <TrendingUp className="h-4 w-4 text-emerald-600" />
+                <TrendingUp className="h-4 w-4 text-[#10B981]" />
               ) : (
-                <TrendingDown className="h-4 w-4 text-rose-600" />
+                <TrendingDown className="h-4 w-4 text-[#F6465D]" />
               )}
             </div>
             <div
               className={`my-2 font-mono text-2xl font-bold tabular-nums ${
-                dayPos ? 'text-emerald-700' : 'text-rose-700'
+                dayPos ? 'text-[#10B981]' : 'text-[#F6465D]'
               }`}
             >
               {dayPos ? '+' : ''}${live.dayChangeUsdt.toFixed(2)}
             </div>
-            <div className="font-mono text-[11px] text-slate-500">
+            <div className="font-mono text-[11px] text-[#9CA3AF]">
               24h Change: {dayPos ? '+' : ''}
               {live.dayChangePct.toFixed(2)}% across active holdings
             </div>
@@ -262,15 +262,15 @@ export function PortfolioPage() {
 
         <BlurSection delay={0.08} className="h-full">
           <GlassPanel className="flex h-full flex-col justify-between p-5">
-            <div className="text-xs font-medium text-slate-500">Unrealized &amp; Realized P&amp;L</div>
+            <div className="text-xs font-medium text-[#9CA3AF]">Unrealized &amp; Realized P&amp;L</div>
             <div
               className={`my-2 font-mono text-2xl font-bold tabular-nums ${
-                unrealPos ? 'text-emerald-700' : 'text-rose-700'
+                unrealPos ? 'text-[#10B981]' : 'text-[#F6465D]'
               }`}
             >
               {unrealPos ? '+' : ''}${live.unrealizedPnlUsdt.toFixed(2)}
             </div>
-            <div className="font-mono text-[11px] text-slate-500">
+            <div className="font-mono text-[11px] text-[#9CA3AF]">
               Realized P&amp;L: ${live.realizedPnlUsdt.toFixed(2)} ({live.tradeCount} fills)
             </div>
           </GlassPanel>
@@ -278,14 +278,14 @@ export function PortfolioPage() {
 
         <BlurSection delay={0.11} className="h-full">
           <GlassPanel className="flex h-full flex-col justify-between p-5">
-            <div className="text-xs font-medium text-slate-500">30D Exchange Turnover</div>
-            <div className="my-2 font-mono text-2xl font-bold tabular-nums text-slate-900">
+            <div className="text-xs font-medium text-[#9CA3AF]">30D Exchange Turnover</div>
+            <div className="my-2 font-mono text-2xl font-bold tabular-nums text-[#F9FAFB]">
               ${live.tradingVolume30dUsdt.toLocaleString(undefined, {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
               })}
             </div>
-            <div className="font-mono text-[11px] text-slate-500">
+            <div className="font-mono text-[11px] text-[#9CA3AF]">
               Spot + Instant Convert executions
             </div>
           </GlassPanel>
@@ -296,25 +296,25 @@ export function PortfolioPage() {
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Left: Interactive Portfolio Value Trajectory */}
         <GlassPanel className="flex flex-col justify-between p-5 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/[0.08] pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1F2937] pb-3">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-[#F9FAFB]">
                 Holdings Value Trajectory (15m Market Marks)
               </h2>
-              <p className="font-mono text-[11px] text-slate-500">
+              <p className="font-mono text-[11px] text-[#9CA3AF]">
                 Live portfolio valuation projected across underlying asset candles
               </p>
             </div>
             {hoveredEquity && (
               <div className="text-right font-mono text-xs tabular-nums">
-                <div className="font-bold text-slate-900">
+                <div className="font-bold text-[#F9FAFB]">
                   $
                   {hoveredEquity.valueUsdt.toLocaleString(undefined, {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2,
                   })}
                 </div>
-                <div className="text-[10px] text-slate-500">
+                <div className="text-[10px] text-[#9CA3AF]">
                   {new Date(hoveredEquity.time * 1000).toLocaleTimeString()}
                 </div>
               </div>
@@ -391,13 +391,13 @@ export function PortfolioPage() {
                     </>
                   )}
                 </svg>
-                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-500">
+                <div className="mt-1 flex justify-between font-mono text-[10px] text-[#9CA3AF]">
                   <span>Range Low: ${equityChartGeometry.minVal.toFixed(2)}</span>
                   <span>Range High: ${equityChartGeometry.maxVal.toFixed(2)}</span>
                 </div>
               </div>
             ) : (
-              <div className="glass-inset flex h-52 items-center justify-center rounded-xl font-mono text-xs text-slate-500">
+              <div className="glass-inset flex h-52 items-center justify-center rounded-xl font-mono text-xs text-[#9CA3AF]">
                 Fund or hold crypto assets to visualize live portfolio trajectory.
               </div>
             )}
@@ -406,14 +406,14 @@ export function PortfolioPage() {
 
         {/* Right: Custom SVG Asset Allocation Donut Chart */}
         <GlassPanel className="flex flex-col justify-between p-5 lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-slate-900/[0.08] pb-3">
+          <div className="flex items-center justify-between border-b border-[#1F2937] pb-3">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Asset Allocation Donut</h2>
-              <p className="font-mono text-[11px] text-slate-500">
+              <h2 className="text-sm font-semibold text-[#F9FAFB]">Asset Allocation Donut</h2>
+              <p className="font-mono text-[11px] text-[#9CA3AF]">
                 Live exposure weighted at current market prices
               </p>
             </div>
-            <span className="font-mono text-[11px] text-slate-500">
+            <span className="font-mono text-[11px] text-[#9CA3AF]">
               {donutSlices.length} active
             </span>
           </div>
@@ -463,10 +463,10 @@ export function PortfolioPage() {
               </svg>
 
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#9CA3AF]">
                   {selectedSlice ? selectedSlice.assetSymbol : 'TOTAL VALUE'}
                 </span>
-                <span className="mt-0.5 font-mono text-sm font-bold tabular-nums text-slate-900">
+                <span className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#F9FAFB]">
                   {selectedSlice
                     ? `$${selectedSlice.liveUsdtValueNum.toLocaleString(undefined, {
                         maximumFractionDigits: 2,
@@ -475,7 +475,7 @@ export function PortfolioPage() {
                         maximumFractionDigits: 2,
                       })}`}
                 </span>
-                <span className="font-mono text-[10px] font-semibold tabular-nums text-blue-600">
+                <span className="font-mono text-[10px] font-semibold tabular-nums text-[#F9FAFB]">
                   {selectedSlice ? `${selectedSlice.allocationPercent}%` : '100%'}
                 </span>
               </div>
@@ -483,7 +483,7 @@ export function PortfolioPage() {
 
             <div className="space-y-2">
               {donutSlices.length === 0 ? (
-                <div className="font-mono text-xs text-slate-500">No valued assets yet.</div>
+                <div className="font-mono text-xs text-[#9CA3AF]">No valued assets yet.</div>
               ) : (
                 donutSlices.map((slice) => {
                   const isSelected = activeAsset === slice.assetSymbol;
@@ -500,8 +500,8 @@ export function PortfolioPage() {
                       }
                       className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left font-mono text-xs transition ${
                         isSelected
-                          ? 'border-blue-500/45 bg-blue-50/90'
-                          : 'border-slate-900/[0.08] bg-[#EDF2F8]/75 hover:border-slate-900/[0.16]'
+                          ? 'border-blue-500/45 bg-[#1F2937]/90'
+                          : 'border-[#1F2937] bg-[#101522]/75 hover:border-slate-900/[0.16]'
                       }`}
                     >
                       <span className="flex items-center gap-2">
@@ -509,11 +509,11 @@ export function PortfolioPage() {
                           className="h-2.5 w-2.5 rounded-full"
                           style={{ backgroundColor: slice.color }}
                         />
-                        <span className="font-semibold text-slate-900">{slice.assetSymbol}</span>
+                        <span className="font-semibold text-[#F9FAFB]">{slice.assetSymbol}</span>
                       </span>
-                      <span className="tabular-nums text-slate-700">
+                      <span className="tabular-nums text-[#D1D5DB]">
                         ${slice.liveUsdtValueNum.toLocaleString(undefined, { maximumFractionDigits: 2 })}{' '}
-                        <span className="text-slate-500">({slice.allocationPercent}%)</span>
+                        <span className="text-[#9CA3AF]">({slice.allocationPercent}%)</span>
                       </span>
                     </button>
                   );
@@ -526,23 +526,23 @@ export function PortfolioPage() {
 
       {/* Capital Availability & Per-Asset Unrealized P&L Bars */}
       <GlassPanel className="space-y-4 p-5">
-        <div className="border-b border-slate-900/[0.08] pb-3">
-          <h2 className="text-sm font-semibold text-slate-900">
+        <div className="border-b border-[#1F2937] pb-3">
+          <h2 className="text-sm font-semibold text-[#F9FAFB]">
             Hot Wallet Availability vs Escrow &amp; Per-Asset P&amp;L
           </h2>
         </div>
 
         <div className="glass-inset rounded-xl p-3.5">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-            <span className="text-slate-700">
+            <span className="text-[#D1D5DB]">
               Available Hot Liquidity:{' '}
-              <span className="font-semibold text-emerald-700">
+              <span className="font-semibold text-[#10B981]">
                 ${live.availableValueUsdt.toFixed(2)} ({availRatio.toFixed(1)}%)
               </span>
             </span>
-            <span className="text-slate-700">
+            <span className="text-[#D1D5DB]">
               Escrowed in Open Orders:{' '}
-              <span className="font-semibold text-amber-700">
+              <span className="font-semibold text-[#F59E0B]">
                 ${live.lockedValueUsdt.toFixed(2)} ({lockedRatio.toFixed(1)}%)
               </span>
             </span>
@@ -571,18 +571,18 @@ export function PortfolioPage() {
             return (
               <div
                 key={a.assetSymbol}
-                className="rounded-xl border border-slate-900/[0.08] bg-[#EDF2F8]/65 p-3"
+                className="rounded-xl border border-[#1F2937] bg-[#101522]/65 p-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-slate-900">{a.assetSymbol}</span>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="font-semibold text-[#F9FAFB]">{a.assetSymbol}</span>
+                    <span className="text-[10px] text-[#9CA3AF]">
                       Avail {a.availableBalance} · Escrow {a.lockedBalance}
                     </span>
                   </div>
                   <span
                     className={`font-semibold tabular-nums ${
-                      pnlPos ? 'text-emerald-600' : 'text-rose-600'
+                      pnlPos ? 'text-[#10B981]' : 'text-[#F6465D]'
                     }`}
                   >
                     Unrealized: {pnlPos ? '+' : ''}${pnl.toFixed(2)}
@@ -594,7 +594,7 @@ export function PortfolioPage() {
 
                 <div className="mt-2 grid gap-3 sm:grid-cols-2">
                   <div>
-                    <div className="mb-1 font-mono text-[10px] text-slate-500">Available Share</div>
+                    <div className="mb-1 font-mono text-[10px] text-[#9CA3AF]">Available Share</div>
                     <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
                       <div
                         className="h-full bg-blue-600 transition-all duration-500"
@@ -603,13 +603,13 @@ export function PortfolioPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="mb-1 font-mono text-[10px] text-slate-500">
+                    <div className="mb-1 font-mono text-[10px] text-[#9CA3AF]">
                       Relative P&amp;L Magnitude
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
-                          pnlPos ? 'bg-emerald-500' : 'bg-rose-500'
+                          pnlPos ? 'bg-[#10B981]/120' : 'bg-[#F6465D]/120'
                         }`}
                         style={{ width: `${pnl !== 0 ? Math.max(4, pnlWidthPct) : 0}%` }}
                       />
@@ -624,12 +624,12 @@ export function PortfolioPage() {
 
       {/* Holdings & Quick Actions Table */}
       <GlassPanel className="overflow-hidden">
-        <div className="border-b border-slate-900/[0.08] px-5 py-3.5">
-          <h2 className="text-sm font-semibold text-slate-900">Holdings Breakdown &amp; Live Valuation</h2>
+        <div className="border-b border-[#1F2937] px-5 py-3.5">
+          <h2 className="text-sm font-semibold text-[#F9FAFB]">Holdings Breakdown &amp; Live Valuation</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left font-mono text-xs tabular-nums">
-            <thead className="border-b border-slate-900/[0.08] bg-[#E8EEF6]/75 text-[10px] uppercase tracking-wider text-slate-500">
+            <thead className="border-b border-[#1F2937] bg-[#050814] text-[10px] uppercase tracking-wider text-[#9CA3AF]">
               <tr>
                 <th className="px-5 py-3">Asset</th>
                 <th className="px-4 py-3 text-right">Live Price (24h)</th>
@@ -640,19 +640,19 @@ export function PortfolioPage() {
                 <th className="px-5 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-900/[0.06]">
+            <tbody className="divide-y divide-[#1F2937]">
               {live.allocations.map((a) => (
-                <tr key={a.assetSymbol} className="transition-colors hover:bg-slate-900/[0.03]">
+                <tr key={a.assetSymbol} className="transition-colors hover:bg-[#1F2937]/60">
                   <td className="px-5 py-3.5">
-                    <div className="font-semibold text-slate-900">{a.assetSymbol}</div>
-                    <div className="text-[10px] text-slate-500">{a.assetName}</div>
+                    <div className="font-semibold text-[#F9FAFB]">{a.assetSymbol}</div>
+                    <div className="text-[10px] text-[#9CA3AF]">{a.assetName}</div>
                   </td>
                   <td className="px-4 py-3.5 text-right">
-                    <div className="font-medium text-slate-900">${a.livePriceUsdt}</div>
+                    <div className="font-medium text-[#F9FAFB]">${a.livePriceUsdt}</div>
                     {a.assetSymbol !== 'USDT' && (
                       <div
                         className={`text-[10px] font-semibold ${
-                          a.priceChange24hPct >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                          a.priceChange24hPct >= 0 ? 'text-[#10B981]' : 'text-[#F6465D]'
                         }`}
                       >
                         {a.priceChange24hPct >= 0 ? '+' : ''}
@@ -660,8 +660,8 @@ export function PortfolioPage() {
                       </div>
                     )}
                   </td>
-                  <td className="px-4 py-3.5 text-right text-slate-900">{a.totalBalance}</td>
-                  <td className="px-4 py-3.5 text-right font-semibold text-slate-900">
+                  <td className="px-4 py-3.5 text-right text-[#F9FAFB]">{a.totalBalance}</td>
+                  <td className="px-4 py-3.5 text-right font-semibold text-[#F9FAFB]">
                     ${a.usdtValue}
                   </td>
                   <td className="px-4 py-3.5 text-right">
@@ -672,12 +672,12 @@ export function PortfolioPage() {
                           style={{ width: `${Math.min(100, a.liveAllocationPercent)}%` }}
                         />
                       </div>
-                      <span className="w-12 text-right text-slate-900">{a.allocationPercent}%</span>
+                      <span className="w-12 text-right text-[#F9FAFB]">{a.allocationPercent}%</span>
                     </div>
                   </td>
                   <td
                     className={`px-4 py-3.5 text-right font-semibold ${
-                      a.liveUnrealizedPnlNum >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                      a.liveUnrealizedPnlNum >= 0 ? 'text-[#10B981]' : 'text-[#F6465D]'
                     }`}
                   >
                     ${a.unrealizedPnlUsdt}
@@ -686,7 +686,7 @@ export function PortfolioPage() {
                     <div className="inline-flex items-center gap-1.5">
                       <Link
                         to="/convert"
-                        className="rounded-lg border border-slate-900/[0.12] bg-[#EDF2F8] px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-blue-400 hover:text-slate-900"
+                        className="rounded-lg border border-[#1F2937] bg-[#101522] px-2.5 py-1 text-[11px] font-semibold text-[#D1D5DB] transition hover:border-blue-400 hover:text-[#F9FAFB]"
                       >
                         Swap
                       </Link>
@@ -709,15 +709,15 @@ export function PortfolioPage() {
 
       {/* Recent Trade & Conversion Fills */}
       <GlassPanel className="overflow-hidden">
-        <div className="flex items-center justify-between border-b border-slate-900/[0.08] px-5 py-3.5">
-          <h2 className="text-sm font-semibold text-slate-900">
+        <div className="flex items-center justify-between border-b border-[#1F2937] px-5 py-3.5">
+          <h2 className="text-sm font-semibold text-[#F9FAFB]">
             Recent Trade &amp; Exchanger Settlements
           </h2>
-          <span className="font-mono text-[11px] text-slate-500">{myTrades.length} fills</span>
+          <span className="font-mono text-[11px] text-[#9CA3AF]">{myTrades.length} fills</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left font-mono text-xs tabular-nums">
-            <thead className="border-b border-slate-900/[0.08] bg-[#E8EEF6]/75 text-[10px] uppercase text-slate-500">
+            <thead className="border-b border-[#1F2937] bg-[#050814] text-[10px] uppercase text-[#9CA3AF]">
               <tr>
                 <th className="px-5 py-2.5">Time</th>
                 <th className="px-4 py-2.5">Pair</th>
@@ -728,33 +728,33 @@ export function PortfolioPage() {
                 <th className="px-5 py-2.5 text-right">Fee</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-900/[0.06]">
+            <tbody className="divide-y divide-[#1F2937]">
               {myTrades.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-5 py-6 text-center text-slate-500">
+                  <td colSpan={7} className="px-5 py-6 text-center text-[#9CA3AF]">
                     No executed spot orders or swaps yet.
                   </td>
                 </tr>
               ) : (
                 myTrades.slice(0, 12).map((t) => (
-                  <tr key={t.id} className="transition-colors hover:bg-slate-900/[0.03]">
-                    <td className="px-5 py-2.5 text-slate-500">
+                  <tr key={t.id} className="transition-colors hover:bg-[#1F2937]/60">
+                    <td className="px-5 py-2.5 text-[#9CA3AF]">
                       {new Date(t.executedAt).toLocaleString()}
                     </td>
-                    <td className="px-4 py-2.5 font-semibold text-slate-900">{t.symbol}</td>
+                    <td className="px-4 py-2.5 font-semibold text-[#F9FAFB]">{t.symbol}</td>
                     <td
                       className={`px-4 py-2.5 font-semibold ${
-                        t.side === OrderSide.BUY ? 'text-emerald-600' : 'text-rose-600'
+                        t.side === OrderSide.BUY ? 'text-[#10B981]' : 'text-[#F6465D]'
                       }`}
                     >
                       {t.role} · {t.side}
                     </td>
-                    <td className="px-4 py-2.5 text-right text-slate-900">
+                    <td className="px-4 py-2.5 text-right text-[#F9FAFB]">
                       ${formatPriceWithPrecision(t.price, 2)}
                     </td>
-                    <td className="px-4 py-2.5 text-right text-slate-900">{t.quantity}</td>
-                    <td className="px-4 py-2.5 text-right text-slate-900">{t.quoteAmount}</td>
-                    <td className="px-5 py-2.5 text-right text-slate-500">{t.feeAmount}</td>
+                    <td className="px-4 py-2.5 text-right text-[#F9FAFB]">{t.quantity}</td>
+                    <td className="px-4 py-2.5 text-right text-[#F9FAFB]">{t.quoteAmount}</td>
+                    <td className="px-5 py-2.5 text-right text-[#9CA3AF]">{t.feeAmount}</td>
                   </tr>
                 ))
               )}

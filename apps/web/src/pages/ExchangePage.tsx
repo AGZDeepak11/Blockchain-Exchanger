@@ -232,7 +232,7 @@ export function ExchangePage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1400px] space-y-4">
+    <div className="mx-auto w-full space-y-4">
       {/* Market Header + Pair Selector */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#1F2937] bg-[#101522] px-4 py-3">
         <div className="flex flex-wrap items-center gap-4">
@@ -253,7 +253,7 @@ export function ExchangePage() {
             </button>
 
             {pairMenuOpen && (
-              <div className="absolute left-0 top-full z-40 mt-2 w-72 rounded-lg border border-[#1F2937] bg-[#101522] p-2 shadow-xl">
+              <div className="absolute left-0 top-full z-40 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-lg border border-[#1F2937] bg-[#101522] p-2 shadow-xl">
                 <div className="relative mb-2">
                   <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]" />
                   <input
@@ -305,7 +305,7 @@ export function ExchangePage() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 font-mono">
+          <div className="grid grid-cols-2 gap-3 font-mono sm:flex sm:flex-wrap sm:items-center sm:gap-5">
             <div>
               <div className={`text-lg font-bold ${isPos ? 'text-[#10B981]' : 'text-[#F6465D]'}`}>
                 {hasRefPrice
