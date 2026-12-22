@@ -437,10 +437,11 @@ export function LoginPage() {
         setErrorMsg('Enter the 6-digit Authenticator code to finish Google sign-in.');
         return;
       }
-      // Static hosting (GitHub Pages) fallback when backend API is unreachable:
-      // allow entering the app cleanly using verified Google ID token profile claims.
-      const isNetworkFailure = !(err instanceof ApiError) || err.status === 0;
-      if (isNetworkFailure) {
+      // Static hosting (GitHub Pages) fallback when backend API is unreachable or rejects POST (405/404):
+      // allow entering the app cleanly using Google ID token profile claims.
+      const isStaticOrOffline =
+        !(err instanceof ApiError) || err.status === 0 || err.status === 404 || err.status === 405;
+      if (isStaticOrOffline) {
         const claims = decodeGoogleJwtClaims(vars.credential);
         if (claims?.email) {
           setPendingGoogleCredential(null);
