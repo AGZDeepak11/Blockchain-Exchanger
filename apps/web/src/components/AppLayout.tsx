@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { ExchangerLogo } from './ExchangerLogo';
 import { exchangeApi } from '../lib/exchange-api';
 import { useAuth } from '../lib/auth-context';
 import { useExchangeSocket } from '../lib/realtime-socket';
@@ -227,16 +228,11 @@ export function AppLayout() {
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
 
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#F9FAFB] font-mono text-xs font-bold text-[#050814]">
-                EX
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold tracking-wide text-[#F9FAFB]">EXCHANGER</span>
-                <span className="hidden rounded border border-[#1F2937] bg-[#050814] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#6B7280] sm:inline-block">
-                  DEV
-                </span>
-              </div>
+            <Link to="/" className="flex items-center gap-2">
+              <ExchangerLogo size="md" />
+              <span className="hidden rounded border border-[#1F2937] bg-[#050814] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#6B7280] sm:inline-block">
+                DEV
+              </span>
             </Link>
           </div>
 

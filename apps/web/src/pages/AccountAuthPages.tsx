@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { ExchangerLogo } from '../components/ExchangerLogo';
 import { ApiError, exchangeApi, getApiBaseUrl } from '../lib/exchange-api';
 import { useAuth } from '../lib/auth-context';
 import {
@@ -86,11 +87,8 @@ function AuthSplitShell({ children }: { children: ReactNode }) {
 
           <div className="relative z-10 flex h-full flex-col justify-between p-6">
             <div className="flex items-center justify-between gap-3">
-              <Link to="/" className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#F9FAFB] font-mono text-[11px] font-bold text-[#050814]">
-                  EX
-                </div>
-                <span className="text-sm font-bold tracking-wider text-[#F9FAFB]">EXCHANGER</span>
+              <Link to="/" className="flex items-center">
+                <ExchangerLogo size="sm" />
               </Link>
 
               <Link
@@ -127,11 +125,8 @@ function AuthSplitShell({ children }: { children: ReactNode }) {
         {/* Right Form Panel */}
         <div className="flex flex-col justify-center px-3 py-6 sm:px-6 lg:col-span-6 lg:px-8">
           <div className="mb-5 flex items-center justify-between lg:hidden">
-            <Link to="/" className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#F9FAFB] font-mono text-[11px] font-bold text-[#050814]">
-                EX
-              </div>
-              <span className="text-sm font-bold tracking-wider text-[#F9FAFB]">EXCHANGER</span>
+            <Link to="/" className="flex items-center">
+              <ExchangerLogo size="sm" />
             </Link>
             <Link
               to="/"
