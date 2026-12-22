@@ -27,7 +27,7 @@ import { WalletsModule } from './modules/wallets/wallets.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: ['../../.env', '.env'],
+      envFilePath: ['.env', '../../.env'],
       load: [loadEnvConfig],
     }),
     ThrottlerModule.forRoot([
