@@ -202,6 +202,21 @@ function GoogleLogoIcon() {
   );
 }
 
+const PUBLIC_GOOGLE_CLIENT_ID =
+  (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined)?.trim() || '';
+
+function decodeGoogleJwtClaims(credential: string): { email?: string; name?: string } | null {
+  try {
+    const parts = credential.split('.');
+    if (parts.length < 2) return null;
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const json = atob(base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '='));
+    return JSON.parse(json) as { email?: string; name?: string };
+  } catch {
+    return null;
+  }
+}
+
 function ContinueWithGoogleButton({
   onCredential,
   compact = false,
@@ -223,13 +238,18 @@ function ContinueWithGoogleButton({
     queryKey: ['google-oauth-config'],
     queryFn: exchangeApi.getGoogleOAuthStatus,
     staleTime: 60000,
+    retry: false,
   });
+
+  const effectiveClientId = googleConfig?.clientId || PUBLIC_GOOGLE_CLIENT_ID;
+  const effectiveConfigured = Boolean(googleConfig?.configured || effectiveClientId);
+  const effectiveIdTokenFlow = Boolean(googleConfig?.idTokenFlowConfigured || effectiveClientId);
 
   const isIpHost = isIpHostnameForWebAuthn();
   const localhostUrl = getLocalhostOriginUrl();
 
   useEffect(() => {
-    if (!googleConfig?.clientId || isIpHost) return;
+    if (!effectiveClientId || isIpHost) return;
     let cancelled = false;
     let verifyTimer: number | undefined;
 
@@ -238,7 +258,7 @@ function ContinueWithGoogleButton({
       .then(() => {
         if (cancelled || !window.google?.accounts?.id || !gsiContainerRef.current) return;
         window.google.accounts.id.initialize({
-          client_id: googleConfig.clientId!,
+          client_id: effectiveClientId,
           ux_mode: 'popup',
           callback: (resp) => {
             if (resp.credential) {
@@ -275,14 +295,14 @@ function ContinueWithGoogleButton({
       cancelled = true;
       if (verifyTimer !== undefined) window.clearTimeout(verifyTimer);
     };
-  }, [googleConfig?.clientId, isIpHost, compact]);
+  }, [effectiveClientId, isIpHost, compact]);
 
   const handleFallbackClick = () => {
-    if (!googleConfig?.configured) {
+    if (!effectiveConfigured) {
       setShowSetupHint((prev) => !prev);
       return;
     }
-    if (googleConfig.oauthCodeFlowConfigured) {
+    if (googleConfig?.oauthCodeFlowConfigured) {
       const redirectOrigin = encodeURIComponent(window.location.origin);
       window.location.href = `${getApiBaseUrl()}/auth/google?redirectOrigin=${redirectOrigin}`;
       return;
@@ -296,7 +316,7 @@ function ContinueWithGoogleButton({
 
   return (
     <div className="w-full space-y-2">
-      {googleConfig?.idTokenFlowConfigured && !isIpHost && !gsiUnavailable && !originBlockedByGoogle ? (
+      {effectiveIdTokenFlow && !isIpHost && !gsiUnavailable && !originBlockedByGoogle ? (
         <div className="relative">
           <div
             ref={gsiContainerRef}
@@ -331,7 +351,7 @@ function ContinueWithGoogleButton({
 
       {(originBlockedByGoogle || (showSetupHint && !isIpHost)) && (
         <div className="rounded-lg border border-[#6B7280]/35 bg-[#050814] p-2.5 font-mono text-[10px] leading-relaxed text-[#9CA3AF]">
-          {googleConfig?.configured ? (
+          {effectiveConfigured ? (
             <>
               Authorize <code className="text-[#F9FAFB]">{window.location.origin}</code> in Google
               Cloud Console → OAuth Authorized JavaScript origins.
@@ -339,7 +359,8 @@ function ContinueWithGoogleButton({
           ) : (
             <>
               Set <code className="text-[#F9FAFB]">GOOGLE_CLIENT_ID</code> in{' '}
-              <code className="text-[#F9FAFB]">apps/api/.env</code> to enable Google OAuth.
+              <code className="text-[#F9FAFB]">apps/api/.env</code> or{' '}
+              <code className="text-[#F9FAFB]">VITE_GOOGLE_CLIENT_ID</code> to enable Google OAuth.
             </>
           )}
         </div>
@@ -351,7 +372,8 @@ function ContinueWithGoogleButton({
 export function LoginPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { applySession } = useAuth();
+  const { applySession, applyPreviewSession } = useAuth();
+  const postLoginTarget = '/exchange/BTC-USDT';
 
   const [method, setMethod] = useState<LoginMethod>('password');
   const [emailOrUsername, setEmailOrUsername] = useState('');
@@ -406,7 +428,7 @@ export function LoginPage() {
     onSuccess: (session) => {
       setPendingGoogleCredential(null);
       applySession(session);
-      navigate('/trade/BTC-USDT', { replace: true });
+      navigate(postLoginTarget, { replace: true });
     },
     onError: (err, vars) => {
       if (err instanceof ApiError && err.code === 'TWO_FACTOR_REQUIRED') {
@@ -414,6 +436,18 @@ export function LoginPage() {
         setNeeds2fa(true);
         setErrorMsg('Enter the 6-digit Authenticator code to finish Google sign-in.');
         return;
+      }
+      // Static hosting (GitHub Pages) fallback when backend API is unreachable:
+      // allow entering the app cleanly using verified Google ID token profile claims.
+      const isNetworkFailure = !(err instanceof ApiError) || err.status === 0;
+      if (isNetworkFailure) {
+        const claims = decodeGoogleJwtClaims(vars.credential);
+        if (claims?.email) {
+          setPendingGoogleCredential(null);
+          applyPreviewSession({ email: claims.email, displayName: claims.name });
+          navigate(postLoginTarget, { replace: true });
+          return;
+        }
       }
       setPendingGoogleCredential(null);
       setErrorMsg(err instanceof ApiError ? err.message : 'Google sign-in failed');

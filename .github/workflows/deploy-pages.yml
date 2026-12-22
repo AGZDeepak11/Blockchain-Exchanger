@@ -36,6 +36,7 @@ jobs:
       - name: Build web app for GitHub Pages
         env:
           VITE_BASE_PATH: /Blockchain-Exchanger/
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID || '35398465509-ntc3sk4unj66hhp1q2qqekrl4ro8l984.apps.googleusercontent.com' }}
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
           VITE_WS_URL: ${{ vars.VITE_WS_URL }}
           VITE_ENVIRONMENT_LABEL: ${{ vars.VITE_ENVIRONMENT_LABEL || 'PAGES' }}

@@ -1,9 +1,9 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppLayout } from './components/AppLayout';
 import { SkeletonBlock } from './components/GlassPrimitives';
 import { ToastProvider } from './components/ToastProvider';
-import { AuthProvider } from './lib/auth-context';
+import { AuthProvider, useAuth } from './lib/auth-context';
 import { ThemeProvider } from './lib/theme-context';
 import { HomePage } from './pages/HomePage';
 
@@ -56,6 +56,21 @@ function RouteLoadingFallback() {
   );
 }
 
+function RequireAuth({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated, isLoading } = useAuth();
+  const location = useLocation();
+
+  if (isLoading) {
+    return <RouteLoadingFallback />;
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return <>{children}</>;
+}
+
 export function App() {
   return (
     <ThemeProvider>
@@ -67,7 +82,13 @@ export function App() {
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-                <Route element={<AppLayout />}>
+                <Route
+                  element={
+                    <RequireAuth>
+                      <AppLayout />
+                    </RequireAuth>
+                  }
+                >
                   <Route path="/" element={<HomePage />} />
                   <Route path="/markets" element={<MarketsPage />} />
                     <Route path="/convert" element={<ExchangerPage />} />
