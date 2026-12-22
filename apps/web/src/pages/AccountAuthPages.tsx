@@ -73,8 +73,8 @@ function AuthSplitShell({ children }: { children: ReactNode }) {
         {/* Left Atmospheric Visual Panel */}
         <div className="relative hidden min-h-[560px] overflow-hidden rounded-xl bg-[#050814] lg:col-span-6 lg:block">
           <img
-            src={`${import.meta.env.BASE_URL}auth-visual.jpg?v=2`}
-            alt="Interconnected blockchain exchange network"
+            src={`${import.meta.env.BASE_URL}auth-visual.jpg?v=3`}
+            alt="Bitcoin and Ethereum connected blockchain exchange artwork"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
           <div
