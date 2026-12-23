@@ -726,11 +726,19 @@ export function LoginPage() {
                     </button>
                   </div>
 
-                  {!googleStatus?.gmailSmtpConfigured && (
+                  {!getApiBaseUrl() ? (
+                    <div className="font-mono text-[10px] text-[#6B7280]">
+                      Gmail OTP requires a deployed backend API. Use Continue with Google on GitHub Pages.
+                    </div>
+                  ) : googleStatus?.gmailSmtpConfigured ? (
+                    <div className="font-mono text-[10px] text-[#10B981]">
+                      Live Gmail SMTP active — 6-digit OTP will be sent to your inbox.
+                    </div>
+                  ) : googleStatus !== undefined ? (
                     <div className="font-mono text-[10px] text-[#6B7280]">
                       Dev mail preview mode active (configure GMAIL_USER for live SMTP).
                     </div>
-                  )}
+                  ) : null}
 
                   {mailPreview && (
                     <div className="space-y-1.5 rounded-lg border border-[#1F2937] bg-[#050814] p-3 text-xs">
