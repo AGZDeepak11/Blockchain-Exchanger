@@ -5,6 +5,8 @@ import { SkeletonBlock } from './components/GlassPrimitives';
 import { ToastProvider } from './components/ToastProvider';
 import { AuthProvider, useAuth } from './lib/auth-context';
 import { ThemeProvider } from './lib/theme-context';
+import { Web3WalletProvider } from './lib/web3-wallet-context';
+import { ConnectWalletModal } from './components/ConnectWalletModal';
 import { HomePage } from './pages/HomePage';
 
 const LoginPage = lazy(() =>
@@ -75,9 +77,11 @@ export function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <ToastProvider>
-          <BrowserRouter basename={import.meta.env.BASE_URL}>
-            <Suspense fallback={<RouteLoadingFallback />}>
+        <Web3WalletProvider>
+          <ToastProvider>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
+              <ConnectWalletModal />
+              <Suspense fallback={<RouteLoadingFallback />}>
               <Routes>
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
@@ -183,6 +187,7 @@ export function App() {
             </Suspense>
           </BrowserRouter>
         </ToastProvider>
+        </Web3WalletProvider>
       </AuthProvider>
     </ThemeProvider>
   );

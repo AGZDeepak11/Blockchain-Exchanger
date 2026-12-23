@@ -28,6 +28,7 @@ import { ExchangerLogo } from './ExchangerLogo';
 import { exchangeApi } from '../lib/exchange-api';
 import { useAuth } from '../lib/auth-context';
 import { useExchangeSocket } from '../lib/realtime-socket';
+import { shortenWalletAddress, useWeb3Wallet } from '../lib/web3-wallet-context';
 
 export interface ExchangeOutletContext {
   wsConnected: boolean;
@@ -172,6 +173,7 @@ function SidebarContent({
 
 export function AppLayout() {
   const { user, isAuthenticated, logout } = useAuth();
+  const { connected: web3Wallet, openModal: openWalletModal } = useWeb3Wallet();
   const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();
@@ -251,6 +253,22 @@ export function AppLayout() {
               />
               <span>{wsConnected ? 'Stream Connected' : 'Disconnected'}</span>
             </div>
+
+            <button
+              type="button"
+              onClick={openWalletModal}
+              className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 font-mono text-[11px] font-semibold transition-colors ${
+                web3Wallet
+                  ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#10B981] hover:border-[#10B981]'
+                  : 'border-[#6B7280]/40 bg-[#050814] text-[#F9FAFB] hover:border-[#F9FAFB]'
+              }`}
+              title={web3Wallet ? `Connected: ${web3Wallet.walletName} (${web3Wallet.chainName})` : 'Connect EVM, Solana, or Bitcoin wallet'}
+            >
+              <Wallet className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">
+                {web3Wallet ? shortenWalletAddress(web3Wallet.address) : 'Connect Wallet'}
+              </span>
+            </button>
 
             {isAuthenticated ? (
               <>

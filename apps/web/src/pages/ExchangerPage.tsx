@@ -26,6 +26,7 @@ import { BlurSection, GlassPanel } from '../components/GlassPrimitives';
 import { useToast } from '../components/ToastProvider';
 import { ApiError, exchangeApi } from '../lib/exchange-api';
 import { useAuth } from '../lib/auth-context';
+import { shortenWalletAddress, useWeb3Wallet } from '../lib/web3-wallet-context';
 import {
   CoinNetworkOption,
   EXCHANGER_ASSETS,
@@ -253,6 +254,7 @@ function CoinNetworkPicker({
 export function ExchangerPage() {
   const queryClient = useQueryClient();
   const { isAuthenticated } = useAuth();
+  const { connected: web3Wallet, openModal: openWalletModal } = useWeb3Wallet();
   const { pushToast } = useToast();
 
   const [fromAsset, setFromAsset] = useState<string>('USDT');
@@ -454,13 +456,29 @@ export function ExchangerPage() {
           </p>
         </div>
 
-        <Link
-          to="/exchange/BTC-USDT"
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#1F2937] bg-[#050814] px-3.5 text-xs font-semibold text-[#F9FAFB] transition hover:border-[#6B7280]"
-        >
-          Open Pro Spot Terminal
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={openWalletModal}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3.5 font-mono text-xs font-semibold transition ${
+              web3Wallet
+                ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#10B981] hover:border-[#10B981]'
+                : 'border-[#6B7280]/40 bg-[#F9FAFB] text-[#050814] hover:bg-[#E5E7EB]'
+            }`}
+          >
+            {web3Wallet
+              ? `${web3Wallet.walletName} · ${shortenWalletAddress(web3Wallet.address)}`
+              : 'Connect Web3 Wallet'}
+          </button>
+
+          <Link
+            to="/exchange/BTC-USDT"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#1F2937] bg-[#050814] px-3.5 text-xs font-semibold text-[#F9FAFB] transition hover:border-[#6B7280]"
+          >
+            Open Pro Spot Terminal
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </GlassPanel>
 
       <div className="grid items-start gap-6 lg:grid-cols-12">

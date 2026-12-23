@@ -17,9 +17,12 @@ import { useToast } from '../components/ToastProvider';
 import { ApiError, exchangeApi } from '../lib/exchange-api';
 import { useAuth } from '../lib/auth-context';
 import { useLiveExternalMarket } from '../lib/live-market-feed';
+import { shortenWalletAddress, useWeb3Wallet } from '../lib/web3-wallet-context';
 
 export function WalletPage() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
+  const { connected: web3Wallet, openModal: openWalletModal, disconnect: disconnectWeb3 } =
+    useWeb3Wallet();
   const queryClient = useQueryClient();
   const { pushToast } = useToast();
 
@@ -144,7 +147,7 @@ export function WalletPage() {
             <span className="rounded-md border border-[#10B981]/35 bg-[#10B981]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#10B981]">
               100% SQL LEDGER PARITY
             </span>
-            <span className="rounded-md border border-amber-300/60 bg-[#F59E0B]/10/90 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800">
+            <span className="rounded-md border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[10px] font-medium text-[#F59E0B]">
               SIMULATED CUSTODY
             </span>
           </div>
@@ -169,6 +172,54 @@ export function WalletPage() {
           >
             View Live Portfolio
           </Link>
+        </div>
+      </GlassPanel>
+
+      {/* All-in-One Non-Custodial Web3 Wallet Hub */}
+      <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-5">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-bold text-[#F9FAFB]">
+              All-in-One External Web3 Wallets
+            </span>
+            <span
+              className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                web3Wallet
+                  ? 'border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]'
+                  : 'border-[#1F2937] bg-[#050814] text-[#6B7280]'
+              }`}
+            >
+              {web3Wallet ? `CONNECTED · ${web3Wallet.chainName}` : 'NOT CONNECTED'}
+            </span>
+          </div>
+          <p className="font-mono text-[11px] text-[#9CA3AF]">
+            {web3Wallet
+              ? `${web3Wallet.walletName} (${shortenWalletAddress(web3Wallet.address, 6)})${
+                  web3Wallet.nativeBalance !== null
+                    ? ` · ${web3Wallet.nativeBalance} ${web3Wallet.nativeSymbol}`
+                    : ''
+                }`
+              : 'Connect MetaMask, Coinbase, Rabby, Trust, OKX, Brave, Rainbow (EVM), Phantom, Solflare, Backpack (Solana), Unisat, Xverse, Leather (Bitcoin), or a Watch-Only address.'}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={openWalletModal}
+            className="vx-btn-gold inline-flex h-9 items-center rounded-xl px-4 text-xs font-semibold"
+          >
+            {web3Wallet ? 'Manage Wallet & Networks' : 'Connect Wallet'}
+          </button>
+          {web3Wallet && (
+            <button
+              type="button"
+              onClick={disconnectWeb3}
+              className="inline-flex h-9 items-center rounded-xl border border-[#F6465D]/40 bg-[#F6465D]/10 px-3 text-xs font-semibold text-[#F6465D] transition hover:bg-[#F6465D]/20"
+            >
+              Disconnect
+            </button>
+          )}
         </div>
       </GlassPanel>
 
