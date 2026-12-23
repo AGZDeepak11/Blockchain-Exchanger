@@ -71,17 +71,25 @@ function AuthSplitShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen items-center justify-center bg-[#050814] p-4 sm:p-6">
       <div className="grid w-full max-w-[980px] grid-cols-1 gap-4 rounded-2xl border border-[#1F2937] bg-[#101522] p-3 sm:p-4 lg:grid-cols-12 lg:gap-6">
         {/* Left Atmospheric Visual Panel */}
-        <div className="relative hidden min-h-[560px] overflow-hidden rounded-xl bg-[#0A0A0B] lg:col-span-6 lg:block">
+        <div className="relative hidden min-h-[560px] overflow-hidden rounded-xl bg-[#050814] lg:col-span-6 lg:block">
           <img
             src={`${import.meta.env.BASE_URL}auth-visual.jpg?v=4`}
             alt="EXCHANGER metallic orbital diamond emblem"
             className="absolute inset-0 h-full w-full object-contain object-center"
+            style={{
+              WebkitMaskImage:
+                'radial-gradient(ellipse 92% 48% at center, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 98%)',
+              maskImage:
+                'radial-gradient(ellipse 92% 48% at center, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 98%)',
+              filter: 'contrast(1.18) brightness(0.95)',
+              mixBlendMode: 'lighten',
+            }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(10,10,11,0) 48%, rgba(10,10,11,0.72) 85%, rgba(10,10,11,0.95) 100%), linear-gradient(180deg, rgba(10,10,11,0.55) 0%, rgba(10,10,11,0) 35%, rgba(10,10,11,0.88) 100%)',
+                'linear-gradient(180deg, rgba(5,8,20,0.45) 0%, rgba(5,8,20,0) 30%, rgba(5,8,20,0) 70%, rgba(5,8,20,0.85) 100%)',
             }}
           />
 
