@@ -1,0 +1,47 @@
+name: Backend CI (Build & Test API)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "apps/api/**"
+      - "packages/shared/**"
+      - ".github/workflows/ci-backend.yml"
+      - "render.yaml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "apps/api/**"
+      - "packages/shared/**"
+  workflow_dispatch:
+
+jobs:
+  verify-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build shared package
+        run: npm run build --workspace=@visionx/shared
+
+      - name: Generate Prisma client
+        run: npx prisma generate --schema=apps/api/prisma/schema.prisma
+
+      - name: Typecheck API
+        run: npm run typecheck --workspace=@visionx/api
+
+      - name: Run API unit tests
+        run: npm run test --workspace=@visionx/api
+
+      - name: Build API for production
+        run: npm run build --workspace=@visionx/api

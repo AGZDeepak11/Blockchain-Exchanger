@@ -11,8 +11,9 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   const configService = app.get(ConfigService);
-  const host = configService.get<string>('API_HOST') ?? '127.0.0.1';
-  const rawPort = Number(configService.get<unknown>('API_PORT'));
+  const cloudPort = configService.get<unknown>('PORT');
+  const host = configService.get<string>('API_HOST') ?? (cloudPort ? '0.0.0.0' : '127.0.0.1');
+  const rawPort = Number(cloudPort ?? configService.get<unknown>('API_PORT'));
   const port = Number.isInteger(rawPort) && rawPort > 0 ? rawPort : 4000;
   const prefix = configService.get<string>('API_PREFIX') ?? 'api/v1';
   const corsOriginsRaw =

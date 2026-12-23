@@ -183,5 +183,30 @@ npm run build
 
 ---
 
+## Deploying Frontend & Backend
+
+### 1. Frontend (GitHub Pages — Automated)
+- Workflow: `.github/workflows/deploy-pages.yml`
+- Live URL: `https://agzdeepak11.github.io/Blockchain-Exchanger/`
+
+### 2. Backend API + PostgreSQL (`apps/api` via Render Blueprint)
+> GitHub Pages hosts static frontend files only and cannot run a persistent Node.js server or PostgreSQL database. Use the included [render.yaml](render.yaml) + [apps/api/Dockerfile](apps/api/Dockerfile) to deploy the backend directly from this GitHub repository.
+
+1. Open [Render Blueprints](https://dashboard.render.com/blueprints) and connect **`AGZDeepak11/Blockchain-Exchanger`**.
+2. Render automatically provisions **`exchanger-api`** (NestJS Docker container) and **`exchanger-db`** (managed PostgreSQL), pushes the Prisma schema on boot, and checks `/api/v1/health`.
+3. In Render → `exchanger-api` → **Environment**, add your private secrets (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL`, `GMAIL_USER`, `GMAIL_APP_PASSWORD` — never commit them to GitHub).
+4. Once deployed (e.g. `https://exchanger-api.onrender.com`), open your GitHub repo **Settings → Secrets and variables → Actions → Variables** and add:
+   - `VITE_API_BASE_URL` = `https://exchanger-api.onrender.com/api/v1`
+   - `VITE_WS_URL` = `https://exchanger-api.onrender.com`
+5. Re-run **Deploy Web to GitHub Pages** in the **Actions** tab. Full login, Gmail OTP, orders, wallets, and trading history will now run live on GitHub Pages!
+
+### 3. Docker (Self-Hosted)
+```powershell
+docker build -f apps/api/Dockerfile -t exchanger-api .
+docker run -p 4000:4000 --env-file apps/api/.env exchanger-api
+```
+
+---
+
 ## Repository
 - **GitHub**: [https://github.com/AGZDeepak11/Blockchain-Exchanger](https://github.com/AGZDeepak11/Blockchain-Exchanger)

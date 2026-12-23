@@ -1,0 +1,45 @@
+# One-click Render Blueprint for EXCHANGER Backend (NestJS API + PostgreSQL)
+# Deploy from: https://dashboard.render.com/blueprints
+# Never commit real secrets here — fill sync: false values in Render Dashboard.
+
+services:
+  - type: web
+    name: exchanger-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: API_PREFIX
+        value: api/v1
+      - key: DATABASE_URL
+        fromDatabase:
+          name: exchanger-db
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://agzdeepak11.github.io,http://localhost:5173,http://127.0.0.1:5173
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_CALLBACK_URL
+        sync: false
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+
+databases:
+  - name: exchanger-db
+    plan: free
+    databaseName: exchanger
+    user: exchanger
