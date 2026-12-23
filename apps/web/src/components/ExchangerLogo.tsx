@@ -2,6 +2,7 @@ interface ExchangerLogoProps {
   size?: 'sm' | 'md' | 'lg';
   showWordmark?: boolean;
   className?: string;
+  src?: string;
 }
 
 const SIZE_CLASSES: Record<NonNullable<ExchangerLogoProps['size']>, string> = {
@@ -14,13 +15,15 @@ export function ExchangerLogo({
   size = 'md',
   showWordmark = true,
   className = '',
+  src,
 }: ExchangerLogoProps) {
+  const logoSrc = src ?? `${import.meta.env.BASE_URL}exchanger-logo.jpg?v=2`;
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <img
-        src={`${import.meta.env.BASE_URL}exchanger-logo.jpg?v=2`}
+        src={logoSrc}
         alt="EXCHANGER logo"
-        className={`${SIZE_CLASSES[size]} shrink-0 border border-[#1F2937] bg-[#050814] object-cover`}
+        className={`${SIZE_CLASSES[size]} shrink-0 border border-[#1F2937] bg-[#050814] object-cover object-center`}
       />
       {showWordmark && (
         <span className="text-sm font-bold tracking-wider text-[#F9FAFB]">EXCHANGER</span>

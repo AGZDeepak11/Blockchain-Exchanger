@@ -88,7 +88,10 @@ function AuthSplitShell({ children }: { children: ReactNode }) {
           <div className="relative z-10 flex h-full flex-col justify-between p-6">
             <div className="flex items-center justify-between gap-3">
               <Link to="/" className="flex items-center">
-                <ExchangerLogo size="sm" />
+                <ExchangerLogo
+                  size="sm"
+                  src={`${import.meta.env.BASE_URL}login-logo.jpg`}
+                />
               </Link>
 
               <Link
@@ -126,7 +129,10 @@ function AuthSplitShell({ children }: { children: ReactNode }) {
         <div className="flex flex-col justify-center px-3 py-6 sm:px-6 lg:col-span-6 lg:px-8">
           <div className="mb-5 flex items-center justify-between lg:hidden">
             <Link to="/" className="flex items-center">
-              <ExchangerLogo size="sm" />
+              <ExchangerLogo
+                size="sm"
+                src={`${import.meta.env.BASE_URL}login-logo.jpg`}
+              />
             </Link>
             <Link
               to="/"
