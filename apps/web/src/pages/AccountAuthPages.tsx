@@ -71,27 +71,24 @@ function AuthSplitShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen items-center justify-center bg-[#050814] p-4 sm:p-6">
       <div className="grid w-full max-w-[980px] grid-cols-1 gap-4 rounded-2xl border border-[#1F2937] bg-[#101522] p-3 sm:p-4 lg:grid-cols-12 lg:gap-6">
         {/* Left Atmospheric Visual Panel */}
-        <div className="relative hidden min-h-[560px] overflow-hidden rounded-xl bg-[#050814] lg:col-span-6 lg:block">
+        <div className="relative hidden min-h-[560px] overflow-hidden rounded-xl bg-[#0A0A0B] lg:col-span-6 lg:block">
           <img
-            src={`${import.meta.env.BASE_URL}auth-visual.jpg?v=3`}
-            alt="Bitcoin and Ethereum connected blockchain exchange artwork"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            src={`${import.meta.env.BASE_URL}auth-visual.jpg?v=4`}
+            alt="EXCHANGER metallic orbital diamond emblem"
+            className="absolute inset-0 h-full w-full object-contain object-center"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(5,8,20,0.45) 0%, rgba(5,8,20,0.08) 45%, rgba(5,8,20,0.88) 100%)',
+                'radial-gradient(ellipse at center, rgba(10,10,11,0) 48%, rgba(10,10,11,0.72) 85%, rgba(10,10,11,0.95) 100%), linear-gradient(180deg, rgba(10,10,11,0.55) 0%, rgba(10,10,11,0) 35%, rgba(10,10,11,0.88) 100%)',
             }}
           />
 
           <div className="relative z-10 flex h-full flex-col justify-between p-6">
             <div className="flex items-center justify-between gap-3">
               <Link to="/" className="flex items-center">
-                <ExchangerLogo
-                  size="sm"
-                  src={`${import.meta.env.BASE_URL}login-logo.jpg`}
-                />
+                <ExchangerLogo size="sm" />
               </Link>
 
               <Link
@@ -129,10 +126,7 @@ function AuthSplitShell({ children }: { children: ReactNode }) {
         <div className="flex flex-col justify-center px-3 py-6 sm:px-6 lg:col-span-6 lg:px-8">
           <div className="mb-5 flex items-center justify-between lg:hidden">
             <Link to="/" className="flex items-center">
-              <ExchangerLogo
-                size="sm"
-                src={`${import.meta.env.BASE_URL}login-logo.jpg`}
-              />
+              <ExchangerLogo size="sm" />
             </Link>
             <Link
               to="/"
