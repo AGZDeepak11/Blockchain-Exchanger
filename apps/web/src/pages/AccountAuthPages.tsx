@@ -499,19 +499,32 @@ export function LoginPage() {
   }, [resendCooldown]);
 
   const sendMailOtpMutation = useMutation({
-    mutationFn: () => exchangeApi.requestMailOtp(emailOrUsername.trim()),
+    mutationFn: () => {
+      if (!getApiBaseUrl()) {
+        throw new ApiError(
+          0,
+          'STATIC_HOST',
+          'Gmail OTP login requires a running backend API.',
+        );
+      }
+      return exchangeApi.requestMailOtp(emailOrUsername.trim());
+    },
     onSuccess: (res) => {
       setErrorMsg(null);
+      setMailOtpCode('');
       setResendCooldown(30);
       setMailPreview({
         maskedEmail: res.maskedEmail,
         deliveredVia: res.deliveredVia,
         devOtpCode: res.devOtpCode,
         subject: res.devInboxPreview?.subject,
-        body: res.devInboxPreview?.body,
+        body: res.smtpWarning
+          ? `Gmail SMTP rejected login (needs 16-letter App Password). Dev preview code shown above.`
+          : res.devInboxPreview?.body,
       });
     },
     onError: (err) => {
+      setMailPreview(null);
       setErrorMsg(err instanceof ApiError ? err.message : 'Failed to send verification mail');
     },
   });

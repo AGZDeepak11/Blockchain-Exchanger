@@ -636,12 +636,10 @@ export class AuthService {
     });
 
     if (!user || user.status === UserStatus.SUSPENDED || user.status === UserStatus.CLOSED) {
-      return {
-        sent: true,
-        maskedEmail: identifier.includes('@') ? maskEmailAddress(identifier) : '***',
-        expiresInSeconds: 300,
-        deliveredVia: 'dev_preview' as const,
-      };
+      throw new UnauthorizedException({
+        code: 'ACCOUNT_NOT_FOUND',
+        message: 'No active account found for this email. Create an account first or continue with Google.',
+      });
     }
 
     const code = generateSixDigitOtp();
@@ -668,13 +666,16 @@ export class AuthService {
     });
 
     const isProd = this.configService.get<string>('NODE_ENV') === 'production';
+    const sentViaSmtp = dispatch.deliveredVia === 'smtp';
     return {
       sent: true,
       maskedEmail: maskEmailAddress(user.email),
       expiresInSeconds: 300,
       deliveredVia: dispatch.deliveredVia,
-      devOtpCode: !isProd ? code : undefined,
+      // Only return inline dev OTP when SMTP did not deliver to a real inbox
+      devOtpCode: !isProd && !sentViaSmtp ? code : undefined,
       devInboxPreview: !isProd ? dispatch.preview : undefined,
+      smtpWarning: !isProd ? dispatch.smtpError : undefined,
     };
   }
 

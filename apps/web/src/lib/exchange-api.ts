@@ -226,6 +226,7 @@ export const exchangeApi = {
       expiresInSeconds: number;
       deliveredVia: 'smtp' | 'dev_preview';
       devOtpCode?: string;
+      smtpWarning?: string;
       devInboxPreview?: { to: string; subject: string; code: string; body: string };
     }>('/auth/mail-otp/request', {
       method: 'POST',
