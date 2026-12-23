@@ -292,6 +292,31 @@ export function validateWatchAddress(raw: string): { valid: boolean; family: Wal
   return { valid: false, family: 'watch', chainName: 'Unknown' };
 }
 
+function formatWalletError(err: unknown, fallback: string): string {
+  const code =
+    err && typeof err === 'object' && 'code' in err
+      ? (err as { code?: unknown }).code
+      : undefined;
+  const rawMsg =
+    err instanceof Error
+      ? err.message
+      : err && typeof err === 'object' && 'message' in err && typeof (err as { message?: unknown }).message === 'string'
+        ? (err as { message: string }).message
+        : '';
+
+  if (code === 4001) {
+    return 'Connection rejected in your wallet popup. Open your wallet and approve the request to connect.';
+  }
+  if (code === -32002) {
+    return 'A connection request is already open in your wallet extension. Click the extension icon to approve it.';
+  }
+  if (code === 4902) {
+    return 'This network is not added in your wallet yet. Add it inside your wallet extension first.';
+  }
+  if (rawMsg) return rawMsg;
+  return fallback;
+}
+
 function loadSavedWallet(): ConnectedWeb3Wallet | null {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY);
@@ -546,8 +571,7 @@ export function Web3WalletProvider({ children }: { children: React.ReactNode }) 
           setModalOpen(false);
         }
       } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Wallet connection rejected or failed.';
-        setError(msg);
+        setError(formatWalletError(err, 'Wallet connection rejected or failed.'));
       } finally {
         setConnectingId(null);
       }
@@ -598,9 +622,7 @@ export function Web3WalletProvider({ children }: { children: React.ReactNode }) 
             : prev,
         );
       } catch (err) {
-        setError(
-          err instanceof Error ? err.message : 'Unable to switch network in connected wallet.',
-        );
+        setError(formatWalletError(err, 'Unable to switch network in connected wallet.'));
       }
     },
     [activeEvmProvider],
