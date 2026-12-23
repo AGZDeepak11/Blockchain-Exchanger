@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from './lib/auth-context';
 import { ThemeProvider } from './lib/theme-context';
 import { Web3WalletProvider } from './lib/web3-wallet-context';
 import { ConnectWalletModal } from './components/ConnectWalletModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomePage } from './pages/HomePage';
 
 const LoginPage = lazy(() =>
@@ -75,7 +76,8 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
 
 export function App() {
   return (
-    <ThemeProvider>
+    <ErrorBoundary>
+      <ThemeProvider>
       <AuthProvider>
         <Web3WalletProvider>
           <ToastProvider>
@@ -189,7 +191,8 @@ export function App() {
         </ToastProvider>
         </Web3WalletProvider>
       </AuthProvider>
-    </ThemeProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }
 

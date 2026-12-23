@@ -61,8 +61,15 @@ export function useExchangeSocket(activeSymbol: string | null, isAuthenticated: 
   activeSymbolRef.current = activeSymbol;
 
   useEffect(() => {
+    const wsBase = getWsBaseUrl();
+    if (!wsBase) {
+      // Static hosting (GitHub Pages) has no WebSocket backend; avoid console retry spam
+      setConnected(false);
+      return;
+    }
+
     const tokens = loadStoredTokens();
-    const socket: Socket = io(`${getWsBaseUrl()}/ws`, {
+    const socket: Socket = io(`${wsBase}/ws`, {
       transports: ['websocket', 'polling'],
       auth: tokens?.accessToken ? { token: tokens.accessToken } : undefined,
       reconnection: true,

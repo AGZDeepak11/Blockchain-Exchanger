@@ -26,6 +26,11 @@ import {
   WalletBalanceDto,
   WithdrawalDto,
 } from '@visionx/shared';
+import {
+  fetchPublicCandles,
+  fetchPublicTickers,
+  getPublicTradingPairs,
+} from './public-market-fallback';
 
 const rawApiBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
 const rawWsBase = (import.meta.env.VITE_WS_URL as string | undefined)?.trim();
@@ -361,7 +366,10 @@ export const exchangeApi = {
     documentType: 'PASSPORT' | 'NATIONAL_ID' | 'DRIVERS_LICENSE';
     documentRef: string;
   }) => apiRequest('/users/me/kyc', { method: 'POST', body: payload, auth: true }),
-  getWatchlist: () => apiRequest<string[]>('/users/me/watchlist', { auth: true }),
+  getWatchlist: () =>
+    API_BASE_URL
+      ? apiRequest<string[]>('/users/me/watchlist', { auth: true })
+      : Promise.resolve([]),
   toggleWatchlist: (symbol: string) => {
     const [base, quote] = symbol.split('/');
     return apiRequest<{ symbol: string; watchlisted: boolean }>(
@@ -370,27 +378,77 @@ export const exchangeApi = {
     );
   },
 
-  // Markets & Pairs
-  getTradingPairs: () => apiRequest<TradingPairDto[]>('/trading-pairs'),
-  getTickers: () => apiRequest<MarketTickerDto[]>('/markets/tickers'),
+  // Markets & Pairs (falls back cleanly to Binance Vision / Coinbase public feeds on static hosting)
+  getTradingPairs: () =>
+    API_BASE_URL
+      ? apiRequest<TradingPairDto[]>('/trading-pairs')
+      : Promise.resolve(getPublicTradingPairs()),
+  getTickers: () =>
+    API_BASE_URL
+      ? apiRequest<MarketTickerDto[]>('/markets/tickers')
+      : fetchPublicTickers(),
   getCandles: (symbol: string, interval: string) => {
+    if (!API_BASE_URL) {
+      return fetchPublicCandles(symbol, interval);
+    }
     const [base, quote] = symbol.split('/');
     return apiRequest<CandleSeriesDto>(
       `/markets/candles/${base}/${quote}?interval=${interval}&limit=180`,
     );
   },
   syncReferenceAnchor: (payload: ReferenceSyncInput) =>
-    apiRequest<{ synced: boolean; ticker: MarketTickerDto }>('/markets/reference-sync', {
-      method: 'POST',
-      body: payload,
-    }),
+    API_BASE_URL
+      ? apiRequest<{ synced: boolean; ticker: MarketTickerDto }>('/markets/reference-sync', {
+          method: 'POST',
+          body: payload,
+        })
+      : Promise.resolve({
+          synced: false,
+          ticker: (() => {
+            const open = payload.openPrice24h ?? payload.lastPrice;
+            const change = payload.lastPrice - open;
+            const pct = open > 0 ? (change / open) * 100 : 0;
+            return {
+              symbol: payload.symbol,
+              source: MarketDataSource.EXTERNAL_REFERENCE,
+              sourceLabel: 'PUBLIC FEED · READ-ONLY',
+              provider: (payload.provider ?? 'BINANCE_VISION') as MarketProviderId,
+              isSynthetic: false,
+              lastPrice: String(payload.lastPrice),
+              openPrice24h: String(open),
+              priceChange24h: String(change),
+              priceChangePercent24h: pct.toFixed(2),
+              high24h: String(payload.high24h ?? payload.lastPrice),
+              low24h: String(payload.low24h ?? payload.lastPrice),
+              volume24h: String(payload.volume24h ?? 0),
+              quoteVolume24h: String(payload.quoteVolume24h ?? 0),
+              bestBid: null,
+              bestAsk: null,
+              internalLastPrice: null,
+              isStale: false,
+              updatedAt: new Date().toISOString(),
+            };
+          })(),
+        }),
 
   // Order Book & Orders
   getOrderBook: (symbol: string) => {
+    if (!API_BASE_URL) {
+      return Promise.resolve({
+        symbol,
+        source: MarketDataSource.VISIONX_INTERNAL,
+        bids: [],
+        asks: [],
+        spread: null,
+        sequence: 0,
+        updatedAt: new Date().toISOString(),
+      } as OrderBookSnapshotDto);
+    }
     const [base, quote] = symbol.split('/');
     return apiRequest<OrderBookSnapshotDto>(`/orders/book/${base}/${quote}?depth=16`);
   },
   getPublicTrades: (symbol: string) => {
+    if (!API_BASE_URL) return Promise.resolve([]);
     const [base, quote] = symbol.split('/');
     return apiRequest<PublicTradeDto[]>(`/orders/trades/${base}/${quote}?limit=40`);
   },
@@ -412,19 +470,32 @@ export const exchangeApi = {
     });
   },
   getOrders: (scope: 'open' | 'history' | 'all', symbol?: string) => {
+    if (!API_BASE_URL) return Promise.resolve([]);
     const qs = new URLSearchParams({ scope });
     if (symbol) qs.set('symbol', symbol);
     return apiRequest<OrderDto[]>(`/orders?${qs.toString()}`, { auth: true });
   },
   getMyTrades: (symbol?: string) => {
+    if (!API_BASE_URL) return Promise.resolve([]);
     const qs = symbol ? `?symbol=${encodeURIComponent(symbol)}` : '';
     return apiRequest<UserTradeDto[]>(`/orders/my-trades${qs}`, { auth: true });
   },
 
   // Wallets, Ledger & Portfolio
-  getWallets: () => apiRequest<WalletBalanceDto[]>('/wallets', { auth: true }),
+  getWallets: () =>
+    API_BASE_URL ? apiRequest<WalletBalanceDto[]>('/wallets', { auth: true }) : Promise.resolve([]),
   getHotWalletOverview: () =>
-    apiRequest<HotWalletOverviewDto>('/wallets/hot-wallet', { auth: true }),
+    API_BASE_URL
+      ? apiRequest<HotWalletOverviewDto>('/wallets/hot-wallet', { auth: true })
+      : Promise.resolve({
+          custodyModel: 'Static Preview (Connect Backend API for Live SQL Custody)',
+          userTotalValueUsdt: '0.00',
+          userAvailableValueUsdt: '0.00',
+          userLockedValueUsdt: '0.00',
+          omnibusTotalValueUsdt: '0.00',
+          solvencyRatioPct: '100.00',
+          vaults: [],
+        } as unknown as HotWalletOverviewDto),
   simulateDeposit: (payload: {
     assetSymbol: string;
     amount: string;
@@ -448,15 +519,32 @@ export const exchangeApi = {
       auth: true,
     }),
   getTransfers: () =>
-    apiRequest<{ deposits: DepositDto[]; withdrawals: WithdrawalDto[] }>('/wallets/transfers', {
-      auth: true,
-    }),
-  getLedgerEntries: () => apiRequest<LedgerEntryDto[]>('/wallets/ledger', { auth: true }),
-  getPortfolio: () => apiRequest<PortfolioSummaryDto>('/wallets/portfolio', { auth: true }),
+    API_BASE_URL
+      ? apiRequest<{ deposits: DepositDto[]; withdrawals: WithdrawalDto[] }>('/wallets/transfers', {
+          auth: true,
+        })
+      : Promise.resolve({ deposits: [], withdrawals: [] }),
+  getLedgerEntries: () =>
+    API_BASE_URL
+      ? apiRequest<LedgerEntryDto[]>('/wallets/ledger', { auth: true })
+      : Promise.resolve([]),
+  getPortfolio: () =>
+    API_BASE_URL
+      ? apiRequest<PortfolioSummaryDto>('/wallets/portfolio', { auth: true })
+      : Promise.resolve({
+          totalValueUsdt: '0.00',
+          availableValueUsdt: '0.00',
+          lockedValueUsdt: '0.00',
+          realizedPnlUsdt: '0.00',
+          unrealizedPnlUsdt: '0.00',
+          assets: [],
+        } as unknown as PortfolioSummaryDto),
 
   // Notifications
   getNotifications: () =>
-    apiRequest<{ unreadCount: number; items: NotificationDto[] }>('/notifications', { auth: true }),
+    API_BASE_URL
+      ? apiRequest<{ unreadCount: number; items: NotificationDto[] }>('/notifications', { auth: true })
+      : Promise.resolve({ unreadCount: 0, items: [] }),
   markNotificationRead: (id: string) =>
     apiRequest<{ updated: boolean }>(`/notifications/${id}/read`, { method: 'PATCH', auth: true }),
   markAllNotificationsRead: () =>

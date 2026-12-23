@@ -25,7 +25,7 @@ import {
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ExchangerLogo } from './ExchangerLogo';
-import { exchangeApi } from '../lib/exchange-api';
+import { exchangeApi, getWsBaseUrl } from '../lib/exchange-api';
 import { useAuth } from '../lib/auth-context';
 import { useExchangeSocket } from '../lib/realtime-socket';
 import { shortenWalletAddress, useWeb3Wallet } from '../lib/web3-wallet-context';
@@ -47,7 +47,12 @@ interface NavGroup {
   items: NavItem[];
 }
 
-const ADMIN_CONSOLE_URL = 'http://127.0.0.1:5174';
+const ADMIN_CONSOLE_URL =
+  (import.meta.env.VITE_ADMIN_CONSOLE_URL as string | undefined)?.trim() ||
+  (typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://127.0.0.1:5174'
+    : '');
 
 const NAV_GROUPS: NavGroup[] = [
   {
@@ -142,7 +147,7 @@ function SidebarContent({
           </div>
         ))}
 
-        {isAdmin && (
+        {isAdmin && ADMIN_CONSOLE_URL && (
           <div>
             <div className="mb-1.5 px-2.5 font-mono text-[10px] font-semibold tracking-wider text-[#F9FAFB]">
               ADMIN
@@ -243,15 +248,23 @@ export function AppLayout() {
               className={`hidden items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[10px] sm:inline-flex ${
                 wsConnected
                   ? 'border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]'
-                  : 'border-[#1F2937] bg-[#050814] text-[#6B7280]'
+                  : !getWsBaseUrl()
+                    ? 'border-[#6B7280]/40 bg-[#050814] text-[#9CA3AF]'
+                    : 'border-[#1F2937] bg-[#050814] text-[#6B7280]'
               }`}
             >
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  wsConnected ? 'bg-[#10B981]' : 'bg-[#6B7280]'
+                  wsConnected ? 'bg-[#10B981]' : !getWsBaseUrl() ? 'bg-[#10B981]/70' : 'bg-[#6B7280]'
                 }`}
               />
-              <span>{wsConnected ? 'Stream Connected' : 'Disconnected'}</span>
+              <span>
+                {wsConnected
+                  ? 'Stream Connected'
+                  : !getWsBaseUrl()
+                    ? 'Public Feed'
+                    : 'Disconnected'}
+              </span>
             </div>
 
             <button

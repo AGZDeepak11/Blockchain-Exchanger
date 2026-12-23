@@ -292,7 +292,7 @@ export function validateWatchAddress(raw: string): { valid: boolean; family: Wal
   return { valid: false, family: 'watch', chainName: 'Unknown' };
 }
 
-function formatWalletError(err: unknown, fallback: string): string {
+export function formatWalletError(err: unknown, fallback: string): string {
   const code =
     err && typeof err === 'object' && 'code' in err
       ? (err as { code?: unknown }).code

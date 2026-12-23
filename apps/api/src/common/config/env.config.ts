@@ -36,5 +36,17 @@ export function loadEnvConfig(): AppEnv {
   if (!parsed.success) {
     throw new Error(`Invalid environment configuration: ${parsed.error.message}`);
   }
-  return parsed.data;
+  const env = parsed.data;
+  if (env.NODE_ENV === 'production') {
+    const accessWeak =
+      env.JWT_ACCESS_SECRET.length < 32 || env.JWT_ACCESS_SECRET.startsWith('dev-only-');
+    const refreshWeak =
+      env.JWT_REFRESH_SECRET.length < 32 || env.JWT_REFRESH_SECRET.startsWith('dev-only-');
+    if (accessWeak || refreshWeak) {
+      throw new Error(
+        'Production requires strong JWT_ACCESS_SECRET and JWT_REFRESH_SECRET (min 32 chars, non-default).',
+      );
+    }
+  }
+  return env;
 }

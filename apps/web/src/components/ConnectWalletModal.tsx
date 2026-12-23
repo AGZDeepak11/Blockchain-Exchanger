@@ -327,12 +327,35 @@ export function ConnectWalletModal() {
                 </div>
               )}
 
-              <div className="flex items-start gap-2 rounded-lg border border-[#1F2937] bg-[#050814] p-3 text-[11px] text-[#9CA3AF]">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
-                <span>
-                  Non-custodial connections only. Private keys and recovery phrases never leave
-                  your wallet and are never sent to EXCHANGER servers.
-                </span>
+              <div className="space-y-2 rounded-lg border border-[#1F2937] bg-[#050814] p-3 text-[11px] text-[#9CA3AF]">
+                <div className="flex items-start gap-2">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
+                  <span>
+                    Non-custodial connections only. Private keys and recovery phrases never leave
+                    your wallet and are never sent to EXCHANGER servers.
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 border-t border-[#1F2937] pt-2 font-mono text-[10px] sm:hidden">
+                  <span className="text-[#6B7280]">Mobile apps:</span>
+                  <a
+                    href={`https://metamask.app.link/dapp/${typeof window !== 'undefined' ? window.location.host : ''}`}
+                    className="rounded border border-[#1F2937] bg-[#101522] px-2 py-0.5 text-[#F9FAFB]"
+                  >
+                    MetaMask
+                  </a>
+                  <a
+                    href={`https://phantom.app/ul/browse/${typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : ''}`}
+                    className="rounded border border-[#1F2937] bg-[#101522] px-2 py-0.5 text-[#F9FAFB]"
+                  >
+                    Phantom
+                  </a>
+                  <a
+                    href={`https://link.trustwallet.com/open_url?coin_id=60&url=${typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : ''}`}
+                    className="rounded border border-[#1F2937] bg-[#101522] px-2 py-0.5 text-[#F9FAFB]"
+                  >
+                    Trust
+                  </a>
+                </div>
               </div>
             </>
           )}

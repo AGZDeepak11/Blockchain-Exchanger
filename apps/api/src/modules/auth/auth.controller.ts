@@ -1,5 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import {
   ChangePasswordRequestSchema,
   ForgotPasswordRequestSchema,
@@ -100,6 +101,7 @@ export class AuthController {
   }
 
   @Post('mail-otp/request')
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Request a 6-digit Mail OTP sign-in verification code' })
   requestMailOtp(@Body(new ZodValidationPipe(MailOtpRequestSchema)) body: { emailOrUsername: string }) {
@@ -107,6 +109,7 @@ export class AuthController {
   }
 
   @Post('mail-otp/login')
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Sign in using 6-digit Mail OTP (plus Authenticator TOTP if enabled)' })
   loginWithMailOtp(
@@ -208,6 +211,7 @@ export class AuthController {
   }
 
   @Post('forgot-password')
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Request password recovery token' })
   forgotPassword(@Body(new ZodValidationPipe(ForgotPasswordRequestSchema)) body: { email: string }) {
@@ -215,6 +219,7 @@ export class AuthController {
   }
 
   @Post('reset-password')
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Reset password with 6-digit Gmail OTP or recovery token' })
   resetPassword(
