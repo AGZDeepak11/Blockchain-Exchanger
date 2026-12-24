@@ -134,8 +134,8 @@ export const QuickPairPills = memo(function QuickPairPills({
             }}
             className={`relative flex shrink-0 items-center gap-2.5 overflow-hidden rounded-md border px-3 py-1.5 text-left transition ${
               isActive
-                ? 'border-[#F9FAFB]/50 bg-[#1F2937]'
-                : 'border-[#1F2937] bg-[#101522] hover:border-[#6B7280]'
+                ? 'border-[#EAECEF]/50 bg-[#2B3139]'
+                : 'border-[#2B3139] bg-[#161A1E] hover:border-[#5E6673]'
             }`}
           >
             {flash && (
@@ -149,15 +149,15 @@ export const QuickPairPills = memo(function QuickPairPills({
             )}
 
             <div className="relative z-10">
-              <div className="font-mono text-xs font-bold text-[#F9FAFB]">{symbol}</div>
+              <div className="font-mono text-xs font-bold text-[#EAECEF]">{symbol}</div>
               <div className="mt-0.5 flex items-center gap-2 font-mono text-[11px] tabular-nums">
-                <span className="font-semibold text-[#9CA3AF]">
+                <span className="font-semibold text-[#848E9C]">
                   {hasValidPrice
                     ? `$${formatPriceWithPrecision(ticker?.lastPrice, precision)}`
                     : 'Loading...'}
                 </span>
                 {ticker && (
-                  <span className={pos ? 'font-semibold text-[#10B981]' : 'font-semibold text-[#F6465D]'}>
+                  <span className={pos ? 'font-semibold text-[#0ECB81]' : 'font-semibold text-[#F6465D]'}>
                     {pos ? '+' : ''}
                     {Number(ticker.priceChangePercent24h).toFixed(2)}%
                   </span>

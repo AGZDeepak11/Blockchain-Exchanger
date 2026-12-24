@@ -7,7 +7,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { GlassPanel } from '../components/GlassPrimitives';
+import { GlassPanel, SkeletonBlock } from '../components/GlassPrimitives';
 import {
   fetchVerifiedLiquidityPools,
   formatUsdCompact,
@@ -186,8 +186,10 @@ export function LiquidityPoolsPage() {
       <GlassPanel className="overflow-hidden">
         <div className="overflow-x-auto">
           {isLoading ? (
-            <div className="py-12 text-center font-mono text-xs text-[#5E6673]">
-              Loading verified on-chain pools from DeFiLlama...
+            <div className="space-y-2 p-4">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <SkeletonBlock key={`pool-sk-${idx}`} className="h-8 w-full" />
+              ))}
             </div>
           ) : isError ? (
             <div className="space-y-2 py-12 text-center text-xs text-[#848E9C]">

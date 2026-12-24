@@ -179,7 +179,7 @@ export function SpotTerminalPage() {
   const hasRefPrice = Boolean(activeTicker?.lastPrice && Number(activeTicker.lastPrice) > 0);
 
   return (
-    <div className="mx-auto max-w-[1560px] space-y-2.5 px-4 py-2.5 sm:px-6">
+    <div className="space-y-3">
       {/* Compact Market Strip: Pair Switcher + Live Price & 24h % */}
       <GlassPanel className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2">
         <QuickPairPills

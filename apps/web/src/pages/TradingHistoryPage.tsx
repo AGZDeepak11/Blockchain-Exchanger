@@ -3,6 +3,7 @@ import { OrderSide, OrderStatus } from '@visionx/shared';
 import { Filter, History } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { PageHeader } from '../components/GlassPrimitives';
 import { useAuth } from '../lib/auth-context';
 import { exchangeApi } from '../lib/exchange-api';
 
@@ -64,26 +65,20 @@ export function TradingHistoryPage() {
   }, [ledger, symbolFilter]);
 
   return (
-    <div className="mx-auto w-full max-w-[1400px] space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#2B3139] bg-[#161A1E] px-5 py-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[#2B3139] bg-[#0B0E11]">
-            <History className="h-4 w-4 text-[#EAECEF]" />
-          </div>
-          <div>
-            <h1 className="text-base font-bold text-[#EAECEF]">Trading History</h1>
-            <p className="font-mono text-[11px] text-[#5E6673]">
-              Orders, executed fills, and audited wallet ledger movements
-            </p>
-          </div>
-        </div>
-        <Link
-          to="/exchange/BTC-USDT"
-          className="rounded-md border border-[#2B3139] bg-[#0B0E11] px-3 py-1.5 font-mono text-xs text-[#EAECEF] transition-colors hover:border-[#5E6673]"
-        >
-          Open Exchange
-        </Link>
-      </div>
+    <div className="space-y-4">
+      <PageHeader
+        icon={<History className="h-4 w-4" />}
+        title="Trading History"
+        subtitle="Orders, executed fills, and audited double-entry wallet ledger movements."
+        actions={
+          <Link
+            to="/exchange/BTC-USDT"
+            className="rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3.5 py-2 font-mono text-xs font-semibold text-[#EAECEF] transition-colors hover:border-[#F0B90B] hover:text-[#F0B90B]"
+          >
+            Open Exchange
+          </Link>
+        }
+      />
 
       {/* Tabs + Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#2B3139] bg-[#161A1E] px-4 py-3">

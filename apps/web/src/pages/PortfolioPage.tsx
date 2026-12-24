@@ -173,7 +173,7 @@ export function PortfolioPage() {
   const unrealPos = live.unrealizedPnlUsdt >= 0;
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-6 px-4 py-7 sm:px-6">
+    <div className="space-y-4">
       {/* Header */}
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>

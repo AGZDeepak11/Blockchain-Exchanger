@@ -106,9 +106,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             const variantStyles =
               toast.variant === 'success'
                 ? {
-                    border: 'border-[#10B981]/40',
-                    icon: <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />,
-                    accent: 'bg-[#10B981]/10 border-[#10B981]/30',
+                    border: 'border-[#0ECB81]/40',
+                    icon: <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0ECB81]" />,
+                    accent: 'bg-[#0ECB81]/10 border-[#0ECB81]/30',
                   }
                 : toast.variant === 'error'
                   ? {
@@ -117,9 +117,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                       accent: 'bg-[#F6465D]/10 border-[#F6465D]/30',
                     }
                   : {
-                      border: 'border-[#6B7280]/40',
-                      icon: <Info className="h-4 w-4 shrink-0 text-[#F9FAFB]" />,
-                      accent: 'bg-[#1F2937] border-[#6B7280]/40',
+                      border: 'border-[#5E6673]/40',
+                      icon: <Info className="h-4 w-4 shrink-0 text-[#EAECEF]" />,
+                      accent: 'bg-[#2B3139] border-[#5E6673]/40',
                     };
 
             return (
@@ -131,7 +131,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 exit={{ opacity: 0, y: 8 }}
                 transition={{ duration: 0.16, ease: BLUR_EASE }}
                 role="status"
-                className={`pointer-events-auto flex items-start gap-3 rounded-lg border bg-[#101522] p-3.5 ${variantStyles.border}`}
+                className={`pointer-events-auto flex items-start gap-3 rounded-lg border bg-[#161A1E] p-3.5 ${variantStyles.border}`}
               >
                 <div
                   className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border ${variantStyles.accent}`}
@@ -139,9 +139,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   {variantStyles.icon}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-[#F9FAFB]">{toast.title}</div>
+                  <div className="text-xs font-semibold text-[#EAECEF]">{toast.title}</div>
                   {toast.description && (
-                    <div className="mt-0.5 break-words font-mono text-[11px] leading-relaxed text-[#9CA3AF]">
+                    <div className="mt-0.5 break-words font-mono text-[11px] leading-relaxed text-[#848E9C]">
                       {toast.description}
                     </div>
                   )}
@@ -150,7 +150,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => dismissToast(toast.id)}
                   aria-label="Dismiss notification"
-                  className="rounded-md p-1 text-[#6B7280] transition hover:bg-[#1F2937] hover:text-[#F9FAFB]"
+                  className="rounded-md p-1 text-[#5E6673] transition hover:bg-[#2B3139] hover:text-[#EAECEF]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

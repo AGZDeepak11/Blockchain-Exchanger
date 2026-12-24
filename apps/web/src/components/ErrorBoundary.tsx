@@ -43,20 +43,20 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     }
 
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#050814] p-4 text-[#F9FAFB]">
-        <div className="w-full max-w-md space-y-4 rounded-xl border border-[#1F2937] bg-[#101522] p-6">
+      <div className="flex min-h-screen items-center justify-center bg-[#0B0E11] p-4 text-[#EAECEF]">
+        <div className="w-full max-w-md space-y-4 rounded-xl border border-[#2B3139] bg-[#161A1E] p-6">
           <div className="space-y-1">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F6465D]">
               Runtime Recovery
             </div>
-            <h1 className="text-lg font-bold text-[#F9FAFB]">Something went wrong</h1>
-            <p className="text-xs leading-relaxed text-[#9CA3AF]">
+            <h1 className="text-lg font-bold text-[#EAECEF]">Something went wrong</h1>
+            <p className="text-xs leading-relaxed text-[#848E9C]">
               A view encountered an unexpected error. Your account data and wallets are safe.
             </p>
           </div>
 
           {this.state.message && (
-            <div className="rounded-lg border border-[#1F2937] bg-[#050814] p-3 font-mono text-[11px] text-[#9CA3AF] break-words">
+            <div className="rounded-lg border border-[#2B3139] bg-[#0B0E11] p-3 font-mono text-[11px] text-[#848E9C] break-words">
               {this.state.message}
             </div>
           )}
@@ -65,14 +65,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={this.handleReload}
-              className="rounded-lg bg-[#F9FAFB] px-4 py-2 text-xs font-semibold text-[#050814] transition-colors hover:bg-[#E5E7EB]"
+              className="rounded-lg bg-[#EAECEF] px-4 py-2 text-xs font-semibold text-[#0B0E11] transition-colors hover:bg-[#E5E7EB]"
             >
               Reload App
             </button>
             <button
               type="button"
               onClick={this.handleGoHome}
-              className="rounded-lg border border-[#1F2937] bg-[#050814] px-4 py-2 text-xs font-semibold text-[#F9FAFB] transition-colors hover:border-[#6B7280]"
+              className="rounded-lg border border-[#2B3139] bg-[#0B0E11] px-4 py-2 text-xs font-semibold text-[#EAECEF] transition-colors hover:border-[#5E6673]"
             >
               Back to Exchange
             </button>

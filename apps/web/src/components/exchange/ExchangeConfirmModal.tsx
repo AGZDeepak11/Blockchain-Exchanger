@@ -56,13 +56,13 @@ export function ExchangeConfirmModal({
         if (e.target === e.currentTarget && !submitting) onCancel();
       }}
     >
-      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-[#1F2937] bg-[#101522] text-[#F9FAFB]">
-        <div className="flex items-center justify-between border-b border-[#1F2937] px-5 py-3.5">
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-[#2B3139] bg-[#161A1E] text-[#EAECEF]">
+        <div className="flex items-center justify-between border-b border-[#2B3139] px-5 py-3.5">
           <div className="flex items-center gap-2">
             <span
               className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold ${
                 isBuy
-                  ? 'bg-[#10B981]/15 text-[#10B981]'
+                  ? 'bg-[#0ECB81]/15 text-[#0ECB81]'
                   : 'bg-[#F6465D]/15 text-[#F6465D]'
               }`}
             >
@@ -76,7 +76,7 @@ export function ExchangeConfirmModal({
             type="button"
             disabled={submitting}
             onClick={onCancel}
-            className="rounded-md p-1 text-[#6B7280] transition-colors hover:bg-[#1F2937] hover:text-[#F9FAFB] disabled:opacity-50"
+            className="rounded-md p-1 text-[#5E6673] transition-colors hover:bg-[#2B3139] hover:text-[#EAECEF] disabled:opacity-50"
             aria-label="Close confirmation modal"
           >
             <X className="h-4 w-4" />
@@ -84,7 +84,7 @@ export function ExchangeConfirmModal({
         </div>
 
         <div className="space-y-3 p-5 text-xs">
-          <div className="space-y-2 rounded-lg border border-[#1F2937] bg-[#050814] p-3.5 font-mono">
+          <div className="space-y-2 rounded-lg border border-[#2B3139] bg-[#0B0E11] p-3.5 font-mono">
             <Row label="Trading Pair" value={order.symbol} strong />
             <Row label="Order Type" value={order.type.replace('_', '-')} />
             {order.stopPrice && (
@@ -103,7 +103,7 @@ export function ExchangeConfirmModal({
               label={`Est. Fee (${order.feeRateLabel})`}
               value={`${order.estimatedFee} ${order.quoteSymbol}`}
             />
-            <div className="border-t border-[#1F2937] pt-2">
+            <div className="border-t border-[#2B3139] pt-2">
               <Row
                 label={order.totalLabel}
                 value={`${order.totalValue} ${order.quoteSymbol}`}
@@ -112,8 +112,8 @@ export function ExchangeConfirmModal({
             </div>
           </div>
 
-          <div className="flex items-start gap-2 rounded-lg border border-[#1F2937] bg-[#050814] px-3 py-2 text-[11px] text-[#9CA3AF]">
-            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6B7280]" />
+          <div className="flex items-start gap-2 rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3 py-2 text-[11px] text-[#848E9C]">
+            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#5E6673]" />
             <span>
               Paper trading execution using server-side matching engine and atomic balance
               reservations. No real funds are charged.
@@ -125,7 +125,7 @@ export function ExchangeConfirmModal({
               type="button"
               disabled={submitting}
               onClick={onCancel}
-              className="rounded-lg border border-[#1F2937] bg-[#050814] px-4 py-2 text-xs font-medium text-[#F9FAFB] transition-colors hover:border-[#6B7280] disabled:opacity-50"
+              className="rounded-lg border border-[#2B3139] bg-[#0B0E11] px-4 py-2 text-xs font-medium text-[#EAECEF] transition-colors hover:border-[#5E6673] disabled:opacity-50"
             >
               Cancel
             </button>
@@ -133,8 +133,8 @@ export function ExchangeConfirmModal({
               type="button"
               disabled={submitting}
               onClick={onConfirm}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-[#050814] transition-opacity disabled:opacity-60 ${
-                isBuy ? 'bg-[#10B981] hover:bg-[#059669]' : 'bg-[#F6465D] text-white hover:bg-[#E11D48]'
+              className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-[#0B0E11] transition-opacity disabled:opacity-60 ${
+                isBuy ? 'bg-[#0ECB81] hover:bg-[#059669]' : 'bg-[#F6465D] text-white hover:bg-[#E11D48]'
               }`}
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
@@ -154,8 +154,8 @@ export function ExchangeConfirmModal({
 function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="text-[#6B7280]">{label}</span>
-      <span className={strong ? 'font-bold text-[#F9FAFB]' : 'text-[#E5E7EB]'}>{value}</span>
+      <span className="text-[#5E6673]">{label}</span>
+      <span className={strong ? 'font-bold text-[#EAECEF]' : 'text-[#E5E7EB]'}>{value}</span>
     </div>
   );
 }

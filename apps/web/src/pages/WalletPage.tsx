@@ -135,7 +135,7 @@ export function WalletPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-6 px-4 py-7 sm:px-6">
+    <div className="space-y-4">
       {/* Hot Wallet Architecture Header */}
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeftRight, Flame, Radio, Search, Star, TrendingDown, TrendingUp } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { GlassPanel } from '../components/GlassPrimitives';
+import { GlassPanel, SkeletonBlock } from '../components/GlassPrimitives';
 import {
   exchangeApi,
   formatPriceWithPrecision,
@@ -99,7 +99,7 @@ export function MarketsPage() {
   }, [tickers, search, tab, watchlist, sortBy, sortDir]);
 
   return (
-    <div className="mx-auto max-w-[1560px] space-y-5 px-4 py-6 sm:px-6">
+    <div className="space-y-4">
       {/* Binance / Bybit Top Movers Strip */}
       {tickers.length > 0 && (
         <div className="grid gap-3 md:grid-cols-3">
@@ -234,13 +234,14 @@ export function MarketsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#2B3139]">
-              {isLoading && (
-                <tr>
-                  <td colSpan={7} className="px-5 py-10 text-center font-mono text-[#5E6673]">
-                    Loading market feeds...
-                  </td>
-                </tr>
-              )}
+              {isLoading &&
+                Array.from({ length: 5 }).map((_, idx) => (
+                  <tr key={`sk-${idx}`}>
+                    <td colSpan={7} className="px-4 py-3">
+                      <SkeletonBlock className="h-7 w-full" />
+                    </td>
+                  </tr>
+                ))}
               {!isLoading && filtered.length === 0 && (
                 <tr>
                   <td colSpan={7} className="px-5 py-10 text-center font-mono text-[#5E6673]">

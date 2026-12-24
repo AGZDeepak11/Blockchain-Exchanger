@@ -66,7 +66,7 @@ export const CandlestickChart = memo(function CandlestickChart({
     const chart = createChart(el, {
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
-        textColor: '#9CA3AF',
+        textColor: '#848E9C',
         fontFamily: 'JetBrains Mono, ui-monospace, monospace',
         fontSize: 11,
       },
@@ -139,13 +139,13 @@ export const CandlestickChart = memo(function CandlestickChart({
 
   useEffect(() => {
     chartRef.current?.applyOptions({
-      layout: { textColor: '#9CA3AF' },
+      layout: { textColor: '#848E9C' },
       grid: {
         vertLines: { color: 'rgba(107, 114, 128, 0.14)' },
         horzLines: { color: 'rgba(107, 114, 128, 0.14)' },
       },
-      rightPriceScale: { borderColor: '#1F2937' },
-      timeScale: { borderColor: '#1F2937' },
+      rightPriceScale: { borderColor: '#2B3139' },
+      timeScale: { borderColor: '#2B3139' },
     });
   }, [isDark]);
 
@@ -228,12 +228,12 @@ export const CandlestickChart = memo(function CandlestickChart({
   }, [candles, interval, symbol]);
 
   return (
-    <GlassPanel className="flex flex-col overflow-hidden rounded-lg border border-[#1F2937] bg-[#101522]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1F2937] px-3.5 py-2">
-        <span className="font-mono text-xs font-bold text-[#F9FAFB]">{symbol}</span>
+    <GlassPanel className="flex flex-col overflow-hidden rounded-lg border border-[#2B3139] bg-[#161A1E]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2B3139] px-3.5 py-2">
+        <span className="font-mono text-xs font-bold text-[#EAECEF]">{symbol}</span>
 
         {/* Timeframe selector */}
-        <div className="flex items-center gap-0.5 rounded-md border border-[#1F2937] bg-[#050814] p-0.5">
+        <div className="flex items-center gap-0.5 rounded-md border border-[#2B3139] bg-[#0B0E11] p-0.5">
           {INTERVALS.map((tf) => {
             const active = interval === tf;
             return (
@@ -243,8 +243,8 @@ export const CandlestickChart = memo(function CandlestickChart({
                 onClick={() => onIntervalChange(tf)}
                 className={`rounded px-2 py-1 font-mono text-[11px] font-semibold transition-colors ${
                   active
-                    ? 'bg-[#1F2937] text-[#F9FAFB]'
-                    : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                    ? 'bg-[#2B3139] text-[#EAECEF]'
+                    : 'text-[#5E6673] hover:text-[#EAECEF]'
                 }`}
               >
                 {tf}
@@ -257,12 +257,12 @@ export const CandlestickChart = memo(function CandlestickChart({
       {/* Responsive fixed-tier Candlestick Body (prevents ResizeObserver feedback loops) */}
       <div className="relative h-[300px] w-full overflow-hidden sm:h-[380px] 2xl:h-[440px]">
         {isLoading && candles.length === 0 && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#101522]/90 font-mono text-xs text-[#9CA3AF]">
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#161A1E]/90 font-mono text-xs text-[#848E9C]">
             Loading market candlesticks...
           </div>
         )}
         {!isLoading && candles.length === 0 && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#101522]/95 px-6 text-center font-mono text-xs text-[#9CA3AF]">
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#161A1E]/95 px-6 text-center font-mono text-xs text-[#848E9C]">
             Awaiting candle bars for {symbol}.
           </div>
         )}

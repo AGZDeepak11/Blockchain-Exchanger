@@ -116,7 +116,7 @@ export const WALLET_CATALOG: WalletCatalogEntry[] = [
     family: 'evm',
     subtitle: 'Universal EVM & Web3',
     installUrl: 'https://www.okx.com/web3',
-    accent: '#F9FAFB',
+    accent: '#EAECEF',
     rdnsHints: ['com.okex.wallet'],
   },
   {
@@ -134,7 +134,7 @@ export const WALLET_CATALOG: WalletCatalogEntry[] = [
     family: 'evm',
     subtitle: 'Ethereum & L2 wallet',
     installUrl: 'https://rainbow.me/',
-    accent: '#10B981',
+    accent: '#0ECB81',
     rdnsHints: ['me.rainbow'],
   },
   {
@@ -167,7 +167,7 @@ export const WALLET_CATALOG: WalletCatalogEntry[] = [
     family: 'solana',
     subtitle: 'OKX Solana connector',
     installUrl: 'https://www.okx.com/web3',
-    accent: '#F9FAFB',
+    accent: '#EAECEF',
   },
   {
     id: 'unisat',
@@ -191,7 +191,7 @@ export const WALLET_CATALOG: WalletCatalogEntry[] = [
     family: 'bitcoin',
     subtitle: 'Bitcoin & Stacks wallet',
     installUrl: 'https://leather.io/install-extension',
-    accent: '#9CA3AF',
+    accent: '#848E9C',
   },
 ];
 
