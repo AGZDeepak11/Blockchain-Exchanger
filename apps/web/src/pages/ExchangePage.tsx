@@ -1,13 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { OrderSide, OrderStatus, OrderType } from '@visionx/shared';
 import {
+  BarChart3,
   ChevronDown,
   Search,
   Wallet,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { CandlestickChart } from '../components/CandlestickChart';
 import { DualBuySellPanel } from '../components/exchange/DualBuySellPanel';
 import { OrderBookPanel } from '../components/OrderBookPanel';
 import { useToast } from '../components/ToastProvider';
@@ -30,7 +30,6 @@ export function ExchangePage() {
   const { pushToast } = useToast();
 
   const activeSymbol = (pairParam ?? 'BTC-USDT').replace('-', '/').toUpperCase();
-  const [interval, setInterval] = useState('15m');
   const [selectedPrice, setSelectedPrice] = useState<string | null>(null);
   const [pairMenuOpen, setPairMenuOpen] = useState(false);
   const [pairSearch, setPairSearch] = useState('');
@@ -77,14 +76,7 @@ export function ExchangePage() {
   useLiveExternalMarket({
     symbols: pairSymbols,
     activeSymbol,
-    interval,
     enabled: true,
-  });
-
-  const { data: candlePayload, isLoading: candlesLoading } = useQuery({
-    queryKey: ['candles', activeSymbol, interval],
-    queryFn: () => exchangeApi.getCandles(activeSymbol, interval),
-    refetchInterval: 30000,
   });
 
   const { data: orderBook } = useQuery({
@@ -375,6 +367,15 @@ export function ExchangePage() {
             {isSyntheticFeed ? 'SYNTHETIC FEED' : 'LIVE FEED'}
           </span>
 
+          <Link
+            to={`/trade/${activeSymbol.replace('/', '-')}`}
+            className="inline-flex items-center gap-1 rounded-md border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#EAECEF] transition-colors hover:border-[#F0B90B] hover:text-[#F0B90B]"
+            title="Open Spot Terminal with Candlestick Chart"
+          >
+            <BarChart3 className="h-3 w-3" />
+            <span>Chart</span>
+          </Link>
+
           <div className="hidden items-center gap-2 rounded-lg border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[10px] lg:flex">
             <Wallet className="h-3 w-3 text-[#F0B90B]" />
             <span className="text-[#848E9C]">Avail</span>
@@ -389,17 +390,9 @@ export function ExchangePage() {
         </div>
       </div>
 
-      {/* Main Edge-to-Edge Dual Exchange Layout */}
+      {/* Main Chart-Free Dual Exchange Workspace (Buy & Sell front and center) */}
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="space-y-3 xl:col-span-8">
-          <CandlestickChart
-            symbol={activeSymbol}
-            interval={interval}
-            onIntervalChange={setInterval}
-            candles={candlePayload?.candles ?? []}
-            isLoading={candlesLoading}
-          />
-
           {activePair && (
             <DualBuySellPanel
               pair={activePair}
@@ -409,6 +402,31 @@ export function ExchangePage() {
               referencePrice={activeTicker?.lastPrice ?? null}
             />
           )}
+
+          {/* Concise Dual Exchange Guide Strip */}
+          <div className="grid gap-2 rounded-xl border border-[#2B3139] bg-[#161A1E] p-3 font-mono text-[11px] sm:grid-cols-3">
+            <div className="rounded-lg border border-[#2B3139]/70 bg-[#0B0E11] px-3 py-2">
+              <span className="font-bold text-[#F0B90B]">1.</span>{' '}
+              <span className="text-[#EAECEF] font-semibold">Pick Order Type</span>
+              <div className="mt-0.5 text-[10px] text-[#848E9C]">
+                Limit (set price), Market (instant), or Stop-Limit (trigger).
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#2B3139]/70 bg-[#0B0E11] px-3 py-2">
+              <span className="font-bold text-[#F0B90B]">2.</span>{' '}
+              <span className="text-[#EAECEF] font-semibold">Click Book Price</span>
+              <div className="mt-0.5 text-[10px] text-[#848E9C]">
+                Click any Bid/Ask row on the right to fill Buy &amp; Sell Limit price.
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#2B3139]/70 bg-[#0B0E11] px-3 py-2">
+              <span className="font-bold text-[#F0B90B]">3.</span>{' '}
+              <span className="text-[#EAECEF] font-semibold">Confirm &amp; Track</span>
+              <div className="mt-0.5 text-[10px] text-[#848E9C]">
+                Review fee-adjusted total and manage orders below in real time.
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-col gap-3 xl:col-span-4">
