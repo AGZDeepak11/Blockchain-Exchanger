@@ -1,3 +1,5 @@
+import { getApiBaseUrl } from './exchange-api';
+
 export interface LiquidityPool {
   pool: string;
   chain: string;
@@ -30,8 +32,35 @@ const MAJOR_PROJECTS = new Set([
   'jito',
 ]);
 
+async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function fetchVerifiedLiquidityPools(): Promise<LiquidityPool[]> {
-  const res = await fetch('https://yields.llama.fi/pools');
+  const apiBase = getApiBaseUrl();
+
+  // Prefer the backend's 5-min cached & gzip-compressed Top-150 slice (~25 KB vs ~12 MB raw)
+  if (apiBase) {
+    try {
+      const proxyRes = await fetchWithTimeout(`${apiBase}/markets/liquidity-pools`, 12000);
+      if (proxyRes.ok) {
+        const body = (await proxyRes.json()) as { pools?: LiquidityPool[] };
+        if (Array.isArray(body.pools)) {
+          return body.pools;
+        }
+      }
+    } catch {
+      // fall through to direct public feed if backend proxy is unavailable
+    }
+  }
+
+  const res = await fetchWithTimeout('https://yields.llama.fi/pools', 15000);
   if (!res.ok) {
     throw new Error(`DeFiLlama yields API responded HTTP ${res.status}`);
   }

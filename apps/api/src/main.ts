@@ -3,6 +3,7 @@ import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import compression from 'compression';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 
@@ -20,6 +21,7 @@ async function bootstrap() {
     configService.get<string>('CORS_ORIGINS') ??
     'http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:5174,http://localhost:5174';
 
+  app.use(compression({ threshold: 1024 }));
   app.use(
     helmet({
       crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
@@ -41,7 +43,11 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api/docs', app, document);
 
-  await app.listen(port, host);
+  const server = await app.listen(port, host);
+  if (typeof server?.keepAliveTimeout === 'number') {
+    server.keepAliveTimeout = 65000;
+    server.headersTimeout = 66000;
+  }
   logger.log(`Exchanger API listening on http://${host}:${port}/${prefix}`);
   logger.log(`Swagger OpenAPI docs available at http://${host}:${port}/api/docs`);
 }

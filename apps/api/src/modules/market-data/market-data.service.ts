@@ -4,6 +4,7 @@ import {
   OnModuleDestroy,
   OnModuleInit,
   Optional,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
@@ -819,5 +820,132 @@ export class MarketDataService implements OnModuleInit, OnModuleDestroy {
     }
 
     return { synced: true, ticker: dto };
+  }
+
+  /**
+   * Server-side cached DeFiLlama verified pools proxy (5-minute TTL).
+   * Compresses ~12 MB raw 18k-pool upstream response into a ~25 KB Top-150 JSON slice.
+   */
+  async getLiquidityPools(): Promise<{
+    source: 'DEFILLAMA_YIELDS';
+    cached: boolean;
+    updatedAt: string;
+    pools: Array<Record<string, unknown>>;
+  }> {
+    const cacheKey = 'markets:defillama-pools:v1';
+    const hit = await this.redis.getTransient(cacheKey);
+    if (hit) {
+      try {
+        const parsed = JSON.parse(hit) as {
+          updatedAt: string;
+          pools: Array<Record<string, unknown>>;
+        };
+        if (Array.isArray(parsed.pools)) {
+          return {
+            source: 'DEFILLAMA_YIELDS',
+            cached: true,
+            updatedAt: parsed.updatedAt,
+            pools: parsed.pools,
+          };
+        }
+      } catch {
+        // corrupt cache entry, refetch below
+      }
+    }
+
+    const MAJOR_PROJECTS = new Set([
+      'uniswap-v3',
+      'aave-v3',
+      'lido',
+      'curve-dex',
+      'pancakeswap-amm-v3',
+      'compound-v3',
+      'raydium-amm',
+      'aerodrome-slipstream',
+      'pendle',
+      'sky-lending',
+      'spark',
+      'morpho-blue',
+      'jito',
+    ]);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const res = await this.fetchFn('https://yields.llama.fi/pools', {
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const payload = (await res.json()) as {
+        data?: Array<{
+          pool: string;
+          chain: string;
+          project: string;
+          symbol: string;
+          tvlUsd: number;
+          apy: number;
+          apyBase: number | null;
+          apyReward: number | null;
+          apyMean30d: number | null;
+          stablecoin: boolean;
+          ilRisk: string;
+          exposure: string;
+          volumeUsd1d: number | null;
+        }>;
+      };
+      const rows = Array.isArray(payload.data) ? payload.data : [];
+      const pools = rows
+        .filter(
+          (p) =>
+            p &&
+            Number.isFinite(p.tvlUsd) &&
+            p.tvlUsd >= 5_000_000 &&
+            Number.isFinite(p.apy) &&
+            p.apy >= 0 &&
+            p.apy <= 500,
+        )
+        .sort((a, b) => {
+          const aMajor = MAJOR_PROJECTS.has(a.project) ? 1 : 0;
+          const bMajor = MAJOR_PROJECTS.has(b.project) ? 1 : 0;
+          if (aMajor !== bMajor) return bMajor - aMajor;
+          return b.tvlUsd - a.tvlUsd;
+        })
+        .slice(0, 150)
+        .map((p) => ({
+          pool: p.pool,
+          chain: p.chain,
+          project: p.project,
+          symbol: p.symbol,
+          tvlUsd: p.tvlUsd,
+          apy: p.apy,
+          apyBase: p.apyBase ?? null,
+          apyReward: p.apyReward ?? null,
+          apyMean30d: p.apyMean30d ?? null,
+          stablecoin: Boolean(p.stablecoin),
+          ilRisk: String(p.ilRisk ?? 'unknown'),
+          exposure: String(p.exposure ?? 'single'),
+          volumeUsd1d: p.volumeUsd1d ?? null,
+        }));
+
+      const updatedAt = new Date().toISOString();
+      await this.redis.setTransient(cacheKey, JSON.stringify({ updatedAt, pools }), 300);
+      return {
+        source: 'DEFILLAMA_YIELDS',
+        cached: false,
+        updatedAt,
+        pools,
+      };
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : 'Upstream timeout';
+      this.logger.warn(`DeFiLlama yields proxy failed: ${msg}`);
+      throw new ServiceUnavailableException({
+        code: 'YIELDS_FEED_UNAVAILABLE',
+        message: 'Verified on-chain yields feed is temporarily unavailable.',
+      });
+    } finally {
+      clearTimeout(timer);
+    }
   }
 }

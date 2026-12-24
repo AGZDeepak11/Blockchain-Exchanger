@@ -8,7 +8,10 @@ import { ThemeProvider } from './lib/theme-context';
 import { Web3WalletProvider } from './lib/web3-wallet-context';
 import { ConnectWalletModal } from './components/ConnectWalletModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { HomePage } from './pages/HomePage';
+
+const HomePage = lazy(() =>
+  import('./pages/HomePage').then((m) => ({ default: m.HomePage })),
+);
 
 const LoginPage = lazy(() =>
   import('./pages/AccountAuthPages').then((m) => ({ default: m.LoginPage })),

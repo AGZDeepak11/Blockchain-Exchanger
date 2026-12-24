@@ -1,3 +1,4 @@
+import Decimal from 'decimal.js';
 import {
   MarketDataSource,
   OrderBookLevelDto,
@@ -24,6 +25,11 @@ export interface BookOrder {
   placedAtMs: number;
 }
 
+interface InternalBookOrder extends BookOrder {
+  /** Pre-parsed price for zero-allocation comparisons during binary insertion & matching */
+  priceDec: Decimal;
+}
+
 export interface BookFill {
   makerOrderId: string;
   makerUserId: string;
@@ -48,8 +54,9 @@ export interface BookMatchResult {
  * Asks: lowest price first, then lowest sequenceNumber (FIFO).
  */
 export class OrderBook {
-  private bids: BookOrder[] = [];
-  private asks: BookOrder[] = [];
+  private bids: InternalBookOrder[] = [];
+  private asks: InternalBookOrder[] = [];
+  private orderSideIndex = new Map<string, OrderSide>();
   private sequenceCounter = 0;
 
   constructor(public readonly symbol: string) {}
@@ -58,6 +65,7 @@ export class OrderBook {
     const copy = new OrderBook(this.symbol);
     copy.bids = this.bids.map((b) => ({ ...b }));
     copy.asks = this.asks.map((a) => ({ ...a }));
+    copy.orderSideIndex = new Map(this.orderSideIndex);
     copy.sequenceCounter = this.sequenceCounter;
     return copy;
   }
@@ -65,48 +73,61 @@ export class OrderBook {
   replaceFrom(other: OrderBook): void {
     this.bids = other.bids;
     this.asks = other.asks;
+    this.orderSideIndex = other.orderSideIndex;
     this.sequenceCounter = other.sequenceCounter;
   }
 
-  private sortBids(): void {
-    this.bids.sort((a, b) => {
-      const priceCmp = cmpDec(b.price, a.price); // Descending price
-      if (priceCmp !== 0) return priceCmp;
-      return a.sequenceNumber - b.sequenceNumber; // Ascending time/seq
-    });
+  private compareOrders(a: InternalBookOrder, b: InternalBookOrder, isBid: boolean): number {
+    const priceCmp = isBid ? b.priceDec.comparedTo(a.priceDec) : a.priceDec.comparedTo(b.priceDec);
+    if (priceCmp !== 0) return priceCmp;
+    return a.sequenceNumber - b.sequenceNumber;
   }
 
-  private sortAsks(): void {
-    this.asks.sort((a, b) => {
-      const priceCmp = cmpDec(a.price, b.price); // Ascending price
-      if (priceCmp !== 0) return priceCmp;
-      return a.sequenceNumber - b.sequenceNumber; // Ascending time/seq
-    });
+  private insertSorted(book: InternalBookOrder[], order: InternalBookOrder, isBid: boolean): void {
+    let lo = 0;
+    let hi = book.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (this.compareOrders(book[mid], order, isBid) <= 0) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    book.splice(lo, 0, order);
   }
 
   seedRestingOrder(order: BookOrder): void {
     this.sequenceCounter = Math.max(this.sequenceCounter, order.sequenceNumber);
-    if (order.side === OrderSide.BUY) {
-      this.bids.push({ ...order });
-      this.sortBids();
-    } else {
-      this.asks.push({ ...order });
-      this.sortAsks();
-    }
+    const entry: InternalBookOrder = {
+      ...order,
+      priceDec: new Decimal(order.price),
+    };
+    const isBid = order.side === OrderSide.BUY;
+    this.insertSorted(isBid ? this.bids : this.asks, entry, isBid);
+    this.orderSideIndex.set(order.orderId, order.side);
   }
 
   removeOrder(orderId: string): BookOrder | null {
-    const bidIdx = this.bids.findIndex((o) => o.orderId === orderId);
-    if (bidIdx >= 0) {
-      const [removed] = this.bids.splice(bidIdx, 1);
-      return removed;
+    const side = this.orderSideIndex.get(orderId);
+    if (!side) return null;
+    const book = side === OrderSide.BUY ? this.bids : this.asks;
+    const idx = book.findIndex((o) => o.orderId === orderId);
+    if (idx < 0) {
+      this.orderSideIndex.delete(orderId);
+      return null;
     }
-    const askIdx = this.asks.findIndex((o) => o.orderId === orderId);
-    if (askIdx >= 0) {
-      const [removed] = this.asks.splice(askIdx, 1);
-      return removed;
-    }
-    return null;
+    const [removed] = book.splice(idx, 1);
+    this.orderSideIndex.delete(orderId);
+    return {
+      orderId: removed.orderId,
+      userId: removed.userId,
+      side: removed.side,
+      price: removed.price,
+      remainingQuantity: removed.remainingQuantity,
+      sequenceNumber: removed.sequenceNumber,
+      placedAtMs: removed.placedAtMs,
+    };
   }
 
   /**
@@ -245,15 +266,20 @@ export class OrderBook {
   }): BookMatchResult {
     const oppositeBook = params.side === OrderSide.BUY ? this.asks : this.bids;
 
+    const takerPriceDec =
+      params.type === OrderType.LIMIT && params.price !== null
+        ? new Decimal(params.price)
+        : null;
+
     // For FOK orders, pre-check whether full quantity can be filled within price limit
-    if (params.type === OrderType.LIMIT && params.timeInForce === TimeInForce.FOK) {
+    if (params.type === OrderType.LIMIT && params.timeInForce === TimeInForce.FOK && takerPriceDec) {
       let availableFill = '0';
       for (const maker of oppositeBook) {
         if (maker.userId === params.userId) continue;
         const priceOk =
           params.side === OrderSide.BUY
-            ? cmpDec(maker.price, params.price!) <= 0
-            : cmpDec(maker.price, params.price!) >= 0;
+            ? maker.priceDec.comparedTo(takerPriceDec) <= 0
+            : maker.priceDec.comparedTo(takerPriceDec) >= 0;
         if (!priceOk) break;
         availableFill = addDec(availableFill, maker.remainingQuantity);
         if (cmpDec(availableFill, params.quantity) >= 0) break;
@@ -277,11 +303,11 @@ export class OrderBook {
     while (i < oppositeBook.length && isPositiveDec(remaining)) {
       const maker = oppositeBook[i];
 
-      if (params.type === OrderType.LIMIT && params.price !== null) {
+      if (takerPriceDec) {
         const crosses =
           params.side === OrderSide.BUY
-            ? cmpDec(maker.price, params.price) <= 0
-            : cmpDec(maker.price, params.price) >= 0;
+            ? maker.priceDec.comparedTo(takerPriceDec) <= 0
+            : maker.priceDec.comparedTo(takerPriceDec) >= 0;
         if (!crosses) {
           break; // Sorted book means no further orders can cross
         }
@@ -311,6 +337,7 @@ export class OrderBook {
       });
 
       if (!isPositiveDec(maker.remainingQuantity)) {
+        this.orderSideIndex.delete(maker.orderId);
         oppositeBook.splice(i, 1);
       } else {
         i += 1;

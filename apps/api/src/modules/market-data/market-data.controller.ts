@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Header, Param, Post, Query } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import {
   CandleSeriesDto,
@@ -15,6 +15,7 @@ export class MarketDataController {
   constructor(private readonly marketDataService: MarketDataService) {}
 
   @Get('tickers')
+  @Header('Cache-Control', 'public, max-age=5, stale-while-revalidate=10')
   @ApiOperation({
     summary:
       'Get reference tickers (Binance -> Coinbase -> Kraken -> OKX -> Bybit -> Synthetic) and internal best bid/ask for all pairs',
@@ -24,6 +25,7 @@ export class MarketDataController {
   }
 
   @Get('tickers/:base/:quote')
+  @Header('Cache-Control', 'public, max-age=5, stale-while-revalidate=10')
   @ApiOperation({ summary: 'Get ticker for a specific trading pair' })
   getPairTicker(
     @Param('base') base: string,
@@ -33,6 +35,7 @@ export class MarketDataController {
   }
 
   @Get('candles/:base/:quote')
+  @Header('Cache-Control', 'public, max-age=10, stale-while-revalidate=20')
   @ApiOperation({
     summary:
       'Get OHLCV candlesticks (Binance -> Coinbase -> Kraken -> OKX -> Bybit -> Synthetic fallback) for chart display',
@@ -51,6 +54,15 @@ export class MarketDataController {
       interval,
       Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 150,
     );
+  }
+
+  @Get('liquidity-pools')
+  @Header('Cache-Control', 'public, max-age=60, stale-while-revalidate=120')
+  @ApiOperation({
+    summary: 'Get server-cached Top 150 verified DeFiLlama liquidity pools (>= $5M TVL)',
+  })
+  getLiquidityPools() {
+    return this.marketDataService.getLiquidityPools();
   }
 
   @Post('reference-sync')

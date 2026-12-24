@@ -7,7 +7,8 @@ import {
   Wallet,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useOutletContext, useParams } from 'react-router-dom';
+import { ExchangeOutletContext } from '../components/AppLayout';
 import { DualBuySellPanel } from '../components/exchange/DualBuySellPanel';
 import { OrderBookPanel } from '../components/OrderBookPanel';
 import { useToast } from '../components/ToastProvider';
@@ -27,6 +28,7 @@ export function ExchangePage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { isAuthenticated } = useAuth();
+  const { wsConnected } = useOutletContext<ExchangeOutletContext>();
   const { pushToast } = useToast();
 
   const activeSymbol = (pairParam ?? 'BTC-USDT').replace('-', '/').toUpperCase();
@@ -65,7 +67,7 @@ export function ExchangePage() {
   const { data: tickers = [] } = useQuery({
     queryKey: ['tickers'],
     queryFn: exchangeApi.getTickers,
-    refetchInterval: 10000,
+    refetchInterval: wsConnected ? 30000 : 10000,
   });
 
   const pairSymbols = useMemo(
@@ -82,13 +84,13 @@ export function ExchangePage() {
   const { data: orderBook } = useQuery({
     queryKey: ['orderbook', activeSymbol],
     queryFn: () => exchangeApi.getOrderBook(activeSymbol),
-    refetchInterval: 5000,
+    refetchInterval: wsConnected ? 20000 : 5000,
   });
 
   const { data: publicTrades = [] } = useQuery({
     queryKey: ['public-trades', activeSymbol],
     queryFn: () => exchangeApi.getPublicTrades(activeSymbol),
-    refetchInterval: 6000,
+    refetchInterval: wsConnected ? 25000 : 6000,
   });
 
   const { data: wallets = [] } = useQuery({
@@ -101,7 +103,7 @@ export function ExchangePage() {
     queryKey: ['orders', 'open', activeSymbol],
     queryFn: () => exchangeApi.getOrders('open', activeSymbol),
     enabled: isAuthenticated,
-    refetchInterval: 4000,
+    refetchInterval: wsConnected ? 20000 : 4000,
   });
 
   const { data: historyOrders = [] } = useQuery({

@@ -183,18 +183,19 @@ export function AppLayout() {
     queryKey: ['notifications'],
     queryFn: exchangeApi.getNotifications,
     enabled: isAuthenticated,
-    refetchInterval: 20000,
+    refetchInterval: wsConnected ? 60000 : 20000,
   });
 
   const { data: pairs = [] } = useQuery({
     queryKey: ['trading-pairs'],
     queryFn: exchangeApi.getTradingPairs,
+    staleTime: 60000,
   });
 
   const { data: tickers = [] } = useQuery({
     queryKey: ['tickers'],
     queryFn: exchangeApi.getTickers,
-    refetchInterval: 15000,
+    refetchInterval: wsConnected ? 30000 : 12000,
   });
 
   const handleLogout = async () => {

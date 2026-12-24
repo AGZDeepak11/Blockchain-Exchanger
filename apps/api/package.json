@@ -27,6 +27,7 @@
     "@node-rs/argon2": "^2.0.2",
     "@prisma/client": "^5.22.0",
     "@visionx/shared": "*",
+    "compression": "^1.8.2",
     "decimal.js": "^10.4.3",
     "helmet": "^8.0.0",
     "ioredis": "^5.4.2",
@@ -40,6 +41,9 @@
   },
   "devDependencies": {
     "@nestjs/cli": "^10.4.9",
+    "@swc/cli": "^0.7.10",
+    "@swc/core": "^1.16.32",
+    "@types/compression": "^1.8.1",
     "@types/express": "^5.0.0",
     "@types/node": "^20.17.10",
     "@types/qrcode": "^1.5.5",

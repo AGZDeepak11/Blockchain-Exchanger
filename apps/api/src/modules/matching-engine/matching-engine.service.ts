@@ -104,7 +104,11 @@ export class MatchingEngineService implements OnModuleInit, IMatchingEngine {
       () => task(this.getOrCreateBook(key)),
     );
 
-    const tracked = next.catch(() => {});
+    const tracked = next.catch(() => {}).finally(() => {
+      if (this.pairLocks.get(key) === tracked) {
+        this.pairLocks.delete(key);
+      }
+    });
     this.pairLocks.set(key, tracked);
     return next;
   }
