@@ -1,8 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { OrderSide, OrderStatus, OrderType } from '@visionx/shared';
 import {
-  ArrowDownToLine,
-  ArrowUpFromLine,
   ChevronDown,
   Search,
   Wallet,
@@ -348,7 +346,25 @@ export function ExchangePage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* 1-Click Quick Pair Pills */}
+          <div className="hidden items-center gap-1 rounded-lg border border-[#2B3139] bg-[#0B0E11] p-1 md:flex">
+            {FEATURED_SYMBOLS.map((sym) => (
+              <button
+                key={sym}
+                type="button"
+                onClick={() => handleSelectPair(sym)}
+                className={`rounded-md px-2 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                  sym === activeSymbol
+                    ? 'bg-[#2B3139] text-[#F0B90B]'
+                    : 'text-[#848E9C] hover:text-[#EAECEF]'
+                }`}
+              >
+                {sym.split('/')[0]}
+              </button>
+            ))}
+          </div>
+
           <span
             className={`rounded border px-2 py-1 font-mono text-[10px] font-semibold ${
               isSyntheticFeed
@@ -356,55 +372,26 @@ export function ExchangePage() {
                 : 'border-[#0ECB81]/35 bg-[#0ECB81]/10 text-[#0ECB81]'
             }`}
           >
-            {isSyntheticFeed ? 'DEMO / SYNTHETIC FEED' : 'LIVE MARKET DATA'}
+            {isSyntheticFeed ? 'SYNTHETIC FEED' : 'LIVE FEED'}
           </span>
-          <span className="rounded border border-[#2B3139] bg-[#0B0E11] px-2 py-1 font-mono text-[10px] text-[#5E6673]">
-            PAPER TRADING
-          </span>
+
+          <div className="hidden items-center gap-2 rounded-lg border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[10px] lg:flex">
+            <Wallet className="h-3 w-3 text-[#F0B90B]" />
+            <span className="text-[#848E9C]">Avail</span>
+            <strong className="text-[#EAECEF]">{walletSummary.available.toFixed(2)} USDT</strong>
+            <Link
+              to="/wallet?tab=deposit"
+              className="rounded bg-[#F0B90B] px-1.5 py-0.5 font-bold text-[#0B0E11] hover:bg-[#FCD535]"
+            >
+              Deposit
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* Inline Wallet Summary Strip (zero-balance default) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#2B3139] bg-[#161A1E] px-4 py-2.5 text-xs">
-        <div className="flex flex-wrap items-center gap-5 font-mono">
-          <span className="inline-flex items-center gap-1.5 text-[#848E9C]">
-            <Wallet className="h-3.5 w-3.5 text-[#5E6673]" />
-            <span>Wallet Summary</span>
-          </span>
-          <span className="text-[#5E6673]">
-            Total:{' '}
-            <strong className="text-[#EAECEF]">{walletSummary.total.toFixed(2)} USDT</strong>
-          </span>
-          <span className="text-[#5E6673]">
-            Available:{' '}
-            <strong className="text-[#0ECB81]">{walletSummary.available.toFixed(2)} USDT</strong>
-          </span>
-          <span className="text-[#5E6673]">
-            Locked:{' '}
-            <strong className="text-[#EAECEF]">{walletSummary.locked.toFixed(2)} USDT</strong>
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <Link
-            to="/wallet?tab=deposit"
-            className="inline-flex items-center gap-1 rounded border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[10px] text-[#EAECEF] transition-colors hover:border-[#5E6673]"
-          >
-            <ArrowDownToLine className="h-3 w-3" />
-            Deposit
-          </Link>
-          <Link
-            to="/wallet?tab=withdraw"
-            className="inline-flex items-center gap-1 rounded border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[10px] text-[#EAECEF] transition-colors hover:border-[#5E6673]"
-          >
-            <ArrowUpFromLine className="h-3 w-3" />
-            Withdraw
-          </Link>
-        </div>
-      </div>
-
-      {/* Main Centered Trading Grid */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <div className="space-y-4 xl:col-span-8">
+      {/* Main Edge-to-Edge Dual Exchange Layout */}
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
+        <div className="space-y-3 xl:col-span-8">
           <CandlestickChart
             symbol={activeSymbol}
             interval={interval}
