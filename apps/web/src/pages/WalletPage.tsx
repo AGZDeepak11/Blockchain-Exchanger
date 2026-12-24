@@ -309,7 +309,7 @@ export function WalletPage() {
                         <div className="flex items-center gap-2">
                           <span className="font-semibold text-[#EAECEF]">{w.assetSymbol}</span>
                           {selected && (
-                            <span className="rounded bg-blue-100 px-1.5 py-0.2 text-[9px] font-bold text-[#EAECEF]">
+                            <span className="rounded bg-[#F0B90B]/15 px-1.5 py-0.5 text-[9px] font-bold text-[#F0B90B]">
                               ACTIVE
                             </span>
                           )}
@@ -342,13 +342,13 @@ export function WalletPage() {
                               setAssetSymbol(w.assetSymbol);
                               setAmount('');
                             }}
-                            className="rounded-lg border border-[#5E6673]/40 bg-[#2B3139] px-2 py-1 text-[11px] font-semibold text-[#EAECEF] transition hover:bg-blue-100"
+                            className="rounded-lg border border-[#5E6673]/40 bg-[#2B3139] px-2 py-1 text-[11px] font-semibold text-[#EAECEF] transition hover:border-[#F0B90B] hover:text-[#F0B90B]"
                           >
                             + Fund
                           </button>
                           <Link
                             to="/convert"
-                            className="rounded-lg border border-[#2B3139] bg-[#161A1E] px-2 py-1 text-[11px] font-semibold text-[#D1D5DB] transition hover:border-blue-400 hover:text-[#EAECEF]"
+                            className="rounded-lg border border-[#2B3139] bg-[#161A1E] px-2 py-1 text-[11px] font-semibold text-[#EAECEF] transition hover:border-[#F0B90B] hover:text-[#F0B90B]"
                           >
                             Swap
                           </Link>
@@ -425,7 +425,7 @@ export function WalletPage() {
                     type="button"
                     onClick={() => void handleCopyAddress()}
                     title="Copy simulated custody address"
-                    className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-900/[0.1] bg-[#2B3139] px-2 py-0.5 text-[10px] font-semibold text-[#D1D5DB] transition hover:text-[#EAECEF]"
+                    className="inline-flex shrink-0 items-center gap-1 rounded border border-[#2B3139] bg-[#2B3139] px-2 py-0.5 text-[10px] font-semibold text-[#EAECEF] transition hover:border-[#F0B90B] hover:text-[#F0B90B]"
                   >
                     {copiedAddr ? <Check className="h-3 w-3 text-[#0ECB81]" /> : <Copy className="h-3 w-3" />}
                     {copiedAddr ? 'Copied' : 'Copy'}

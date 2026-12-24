@@ -547,7 +547,7 @@ export function SecurityKycPage() {
             type="submit"
             form="vx-change-pw-form"
             disabled={changePasswordMutation.isPending}
-            className="mt-4 h-9 w-full rounded-xl border border-[#2B3139] bg-[#161A1E]/85 text-xs font-semibold text-[#EAECEF] transition hover:border-blue-500/45 hover:bg-[#2B3139]/50"
+            className="mt-4 h-9 w-full rounded-lg border border-[#2B3139] bg-[#0B0E11] text-xs font-semibold text-[#EAECEF] transition hover:border-[#F0B90B] hover:text-[#F0B90B]"
           >
             Update Password
           </button>

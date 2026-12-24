@@ -202,7 +202,7 @@ export function PortfolioPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/wallet"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#2B3139] bg-[#161A1E]/85 px-3.5 text-xs font-semibold text-[#EAECEF] transition hover:border-blue-500/45 hover:bg-[#2B3139]/50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3.5 text-xs font-semibold text-[#EAECEF] transition hover:border-[#F0B90B] hover:text-[#F0B90B]"
           >
             <Vault className="h-3.5 w-3.5 text-[#EAECEF]" />
             Hot Wallet
@@ -500,8 +500,8 @@ export function PortfolioPage() {
                       }
                       className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left font-mono text-xs transition ${
                         isSelected
-                          ? 'border-blue-500/45 bg-[#2B3139]/90'
-                          : 'border-[#2B3139] bg-[#161A1E]/75 hover:border-slate-900/[0.16]'
+                          ? 'border-[#F0B90B] bg-[#2B3139]'
+                          : 'border-[#2B3139] bg-[#161A1E]/75 hover:border-[#5E6673]'
                       }`}
                     >
                       <span className="flex items-center gap-2">
@@ -547,13 +547,13 @@ export function PortfolioPage() {
               </span>
             </span>
           </div>
-          <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
+          <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#2B3139]">
             <div
-              className="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-500"
+              className="h-full bg-[#0ECB81] transition-all duration-500"
               style={{ width: `${availRatio}%` }}
             />
             <div
-              className="h-full bg-gradient-to-r from-amber-500 to-amber-400 transition-all duration-500"
+              className="h-full bg-[#F0B90B] transition-all duration-500"
               style={{ width: `${lockedRatio}%` }}
             />
           </div>
@@ -595,9 +595,9 @@ export function PortfolioPage() {
                 <div className="mt-2 grid gap-3 sm:grid-cols-2">
                   <div>
                     <div className="mb-1 font-mono text-[10px] text-[#848E9C]">Available Share</div>
-                    <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
+                    <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#2B3139]">
                       <div
-                        className="h-full bg-blue-600 transition-all duration-500"
+                        className="h-full bg-[#F0B90B] transition-all duration-500"
                         style={{ width: `${assetAvailPct}%` }}
                       />
                     </div>
@@ -606,10 +606,10 @@ export function PortfolioPage() {
                     <div className="mb-1 font-mono text-[10px] text-[#848E9C]">
                       Relative P&amp;L Magnitude
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#2B3139]">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
-                          pnlPos ? 'bg-[#0ECB81]/120' : 'bg-[#F6465D]/120'
+                          pnlPos ? 'bg-[#0ECB81]' : 'bg-[#F6465D]'
                         }`}
                         style={{ width: `${pnl !== 0 ? Math.max(4, pnlWidthPct) : 0}%` }}
                       />
@@ -666,9 +666,9 @@ export function PortfolioPage() {
                   </td>
                   <td className="px-4 py-3.5 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <div className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-900/[0.09]">
+                      <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[#2B3139]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 transition-all duration-500"
+                          className="h-full rounded-full bg-[#F0B90B] transition-all duration-500"
                           style={{ width: `${Math.min(100, a.liveAllocationPercent)}%` }}
                         />
                       </div>

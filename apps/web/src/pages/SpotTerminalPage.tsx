@@ -317,7 +317,7 @@ export function SpotTerminalPage() {
                     </tr>
                   ) : (
                     openOrders.map((o) => (
-                      <tr key={o.id} className="transition-colors hover:bg-[#0B0E11] dark:hover:bg-white/[0.03]">
+                      <tr key={o.id} className="transition-colors hover:bg-[#1E2329]">
                         <td className="px-4 py-2 text-[#848E9C]">
                           {new Date(o.placedAt).toLocaleTimeString()}
                         </td>
@@ -378,7 +378,7 @@ export function SpotTerminalPage() {
                     </tr>
                   ) : (
                     historyOrders.map((o) => (
-                      <tr key={o.id} className="transition-colors hover:bg-[#0B0E11] dark:hover:bg-white/[0.03]">
+                      <tr key={o.id} className="transition-colors hover:bg-[#1E2329]">
                         <td className="px-4 py-2 text-[#848E9C]">
                           {new Date(o.placedAt).toLocaleString()}
                         </td>

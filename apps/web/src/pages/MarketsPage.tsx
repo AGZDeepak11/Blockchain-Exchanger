@@ -294,8 +294,8 @@ export function MarketsPage() {
                                 t.isStale
                                   ? 'bg-[#F59E0B]/100'
                                   : badge.isSynthetic
-                                    ? 'bg-[#2B3139]0'
-                                    : 'bg-[#0ECB81]/120'
+                                    ? 'bg-[#5E6673]'
+                                    : 'bg-[#0ECB81]'
                               }`}
                             />
                             {t.isStale

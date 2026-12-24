@@ -228,7 +228,7 @@ function CoinNetworkPicker({
                               className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-mono text-[10px] font-semibold transition ${
                                 active
                                   ? 'border-[#F0B90B] bg-[#F0B90B] text-[#181A20] shadow-xs'
-                                  : 'border-black/[0.09] bg-[#161A1E]/90 text-[#D1D5DB] hover:border-[#5E6673]/60 hover:text-[#EAECEF] dark:border-white/[0.09] dark:hover:border-[#5E6673]/60'
+                                  : 'border-[#2B3139] bg-[#161A1E] text-[#EAECEF] hover:border-[#F0B90B] hover:text-[#F0B90B]'
                               }`}
                             >
                               <span>{net.shortName}</span>
@@ -557,7 +557,7 @@ export function ExchangerPage() {
                 transition={{ duration: 0.2 }}
                 onClick={handleFlip}
                 aria-label="Flip conversion assets"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.12] bg-white text-[#EAECEF] shadow-sm transition hover:border-[#5E6673] hover:bg-[#F0B90B] hover:text-[#181A20] dark:border-white/[0.14] dark:hover:bg-[#F0B90B] dark:hover:text-[#181A20]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#2B3139] bg-[#1E2329] text-[#EAECEF] shadow-sm transition hover:border-[#F0B90B] hover:bg-[#F0B90B] hover:text-[#0B0E11]"
               >
                 <ArrowDownUp className="h-4 w-4" />
               </motion.button>
