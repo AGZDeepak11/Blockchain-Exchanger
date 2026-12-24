@@ -104,8 +104,8 @@ export function MarketsPage() {
       {tickers.length > 0 && (
         <div className="grid gap-3 md:grid-cols-3">
           {[
-            { label: 'Top Gainer', icon: TrendingUp, item: highlights.topGainer, accent: 'text-[#10B981]' },
-            { label: 'Top Loser', icon: TrendingDown, item: highlights.topLoser, accent: 'text-[#F43F5E]' },
+            { label: 'Top Gainer', icon: TrendingUp, item: highlights.topGainer, accent: 'text-[#0ECB81]' },
+            { label: 'Top Loser', icon: TrendingDown, item: highlights.topLoser, accent: 'text-[#F6465D]' },
             { label: 'Highest 24h Volume', icon: Flame, item: highlights.topVolume, accent: 'text-[#F0B90B]' },
           ].map(({ label, icon: Icon, item, accent }) => {
             if (!item) return null;
@@ -116,17 +116,17 @@ export function MarketsPage() {
               <Link key={label} to={`/exchange/${item.symbol.replace('/', '-')}`}>
                 <GlassPanel hoverable className="flex items-center justify-between p-4">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#6B7280]">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#5E6673]">
                       <Icon className={`h-3.5 w-3.5 ${accent}`} />
                       {label}
                     </div>
-                    <div className="font-mono text-sm font-bold text-[#F9FAFB]">{item.symbol}</div>
+                    <div className="font-mono text-sm font-bold text-[#EAECEF]">{item.symbol}</div>
                   </div>
                   <div className="text-right font-mono tabular-nums">
-                    <div className="text-sm font-bold text-[#F9FAFB]">
+                    <div className="text-sm font-bold text-[#EAECEF]">
                       ${formatPriceWithPrecision(item.lastPrice, precision)}
                     </div>
-                    <div className={`text-[11px] font-semibold ${pct >= 0 ? 'text-[#10B981]' : 'text-[#F43F5E]'}`}>
+                    <div className={`text-[11px] font-semibold ${pct >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>
                       {pct >= 0 ? '+' : ''}
                       {pct.toFixed(2)}%
                     </div>
@@ -141,39 +141,39 @@ export function MarketsPage() {
       <GlassPanel className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl font-bold text-[#F9FAFB]">Spot Markets &amp; Live Feeds</h1>
+            <h1 className="text-xl font-bold text-[#EAECEF]">Spot Markets &amp; Live Feeds</h1>
             <span
               className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
                 feedMode === 'SYNTHETIC'
-                  ? 'border-[#6B7280]/40 bg-[#1F2937] text-[#9CA3AF]'
-                  : 'border-[#10B981]/35 bg-[#10B981]/12 text-[#10B981]'
+                  ? 'border-[#5E6673]/40 bg-[#2B3139] text-[#848E9C]'
+                  : 'border-[#0ECB81]/35 bg-[#0ECB81]/12 text-[#0ECB81]'
               }`}
             >
               <Radio className="h-3 w-3" />
               {feedMode === 'SYNTHETIC' ? 'SYNTHETIC ENGINE' : `${activeProvider} · LIVE`}
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#9CA3AF]">
+          <p className="mt-1 text-xs text-[#848E9C]">
             Real-time reference market feeds displayed alongside Exchanger internal matching engine
             bid/ask spreads and execution prices.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="hidden rounded-xl border border-[#1F2937] bg-[#050814] px-3 py-1.5 font-mono text-[11px] xl:block">
-            <span className="text-[#9CA3AF]">24H Feed Vol: </span>
-            <span className="font-semibold text-[#F9FAFB]">
+          <div className="hidden rounded-xl border border-[#2B3139] bg-[#0B0E11] px-3 py-1.5 font-mono text-[11px] xl:block">
+            <span className="text-[#848E9C]">24H Feed Vol: </span>
+            <span className="font-semibold text-[#EAECEF]">
               ${totalQuoteVol.toLocaleString(undefined, { maximumFractionDigits: 0 })}
             </span>
           </div>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#6B7280]" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#5E6673]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search pair..."
-              className="glass-input h-9 rounded-xl pl-8 pr-3.5 text-xs text-[#F9FAFB] placeholder:text-[#6B7280]"
+              className="glass-input h-9 rounded-xl pl-8 pr-3.5 text-xs text-[#EAECEF] placeholder:text-[#5E6673]"
             />
           </div>
         </div>
@@ -193,8 +193,8 @@ export function MarketsPage() {
             onClick={() => setTab(item.id as MarketTab)}
             className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 font-mono text-[11px] font-semibold transition ${
               tab === item.id
-                ? 'border-[#F9FAFB] bg-[#1F2937] text-[#F9FAFB]'
-                : 'border-[#1F2937] bg-[#101522] text-[#9CA3AF] hover:text-[#F9FAFB]'
+                ? 'border-[#EAECEF] bg-[#2B3139] text-[#EAECEF]'
+                : 'border-[#2B3139] bg-[#161A1E] text-[#848E9C] hover:text-[#EAECEF]'
             }`}
           >
             {item.id === 'watchlist' && <Star className="h-3 w-3 fill-current" />}
@@ -206,26 +206,26 @@ export function MarketsPage() {
       <GlassPanel className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#1F2937] bg-[#050814] font-mono text-[10px] uppercase tracking-wider text-[#6B7280]">
+            <thead className="border-b border-[#2B3139] bg-[#0B0E11] font-mono text-[10px] uppercase tracking-wider text-[#5E6673]">
               <tr>
                 <th className="whitespace-nowrap px-4 py-3">
-                  <button type="button" onClick={() => handleSort('symbol')} className="hover:text-[#F9FAFB]">
+                  <button type="button" onClick={() => handleSort('symbol')} className="hover:text-[#EAECEF]">
                     Pair {sortBy === 'symbol' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
                   </button>
                 </th>
                 <th className="whitespace-nowrap px-3 py-3 text-right">
-                  <button type="button" onClick={() => handleSort('price')} className="hover:text-[#F9FAFB]">
+                  <button type="button" onClick={() => handleSort('price')} className="hover:text-[#EAECEF]">
                     Price {sortBy === 'price' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
                   </button>
                 </th>
                 <th className="whitespace-nowrap px-3 py-3 text-right">
-                  <button type="button" onClick={() => handleSort('change')} className="hover:text-[#F9FAFB]">
+                  <button type="button" onClick={() => handleSort('change')} className="hover:text-[#EAECEF]">
                     24h {sortBy === 'change' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
                   </button>
                 </th>
                 <th className="hidden whitespace-nowrap px-3 py-3 text-right xl:table-cell">24h High / Low</th>
                 <th className="whitespace-nowrap px-3 py-3 text-right">
-                  <button type="button" onClick={() => handleSort('volume')} className="hover:text-[#F9FAFB]">
+                  <button type="button" onClick={() => handleSort('volume')} className="hover:text-[#EAECEF]">
                     24h Vol {sortBy === 'volume' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
                   </button>
                 </th>
@@ -233,17 +233,17 @@ export function MarketsPage() {
                 <th className="whitespace-nowrap px-4 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1F2937]">
+            <tbody className="divide-y divide-[#2B3139]">
               {isLoading && (
                 <tr>
-                  <td colSpan={7} className="px-5 py-10 text-center font-mono text-[#6B7280]">
+                  <td colSpan={7} className="px-5 py-10 text-center font-mono text-[#5E6673]">
                     Loading market feeds...
                   </td>
                 </tr>
               )}
               {!isLoading && filtered.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-5 py-10 text-center font-mono text-[#6B7280]">
+                  <td colSpan={7} className="px-5 py-10 text-center font-mono text-[#5E6673]">
                     No matching markets found.
                   </td>
                 </tr>
@@ -258,7 +258,7 @@ export function MarketsPage() {
                 const hasPrice = Number(t.lastPrice) > 0;
 
                 return (
-                  <tr key={t.symbol} className="transition-colors hover:bg-[#1F2937]/60">
+                  <tr key={t.symbol} className="transition-colors hover:bg-[#2B3139]/60">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-2.5">
                         {isAuthenticated && (
@@ -266,7 +266,7 @@ export function MarketsPage() {
                             type="button"
                             onClick={() => toggleWatchlistMutation.mutate(t.symbol)}
                             className={`transition ${
-                              starred ? 'text-amber-500' : 'text-[#6B7280] hover:text-[#D1D5DB]'
+                              starred ? 'text-amber-500' : 'text-[#5E6673] hover:text-[#D1D5DB]'
                             }`}
                             aria-label={`Toggle ${t.symbol} watchlist`}
                           >
@@ -275,26 +275,26 @@ export function MarketsPage() {
                         )}
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-mono font-bold text-[#F9FAFB]">{t.symbol}</span>
+                            <span className="font-mono font-bold text-[#EAECEF]">{t.symbol}</span>
                             <span
                               title={badge.fullLabel}
                               className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-semibold ${
                                 badge.isSynthetic
-                                  ? 'border border-[#6B7280]/40 bg-[#1F2937] text-[#9CA3AF]'
-                                  : 'border border-[#6B7280]/40 bg-[#1F2937] text-[#F9FAFB]'
+                                  ? 'border border-[#5E6673]/40 bg-[#2B3139] text-[#848E9C]'
+                                  : 'border border-[#5E6673]/40 bg-[#2B3139] text-[#EAECEF]'
                               }`}
                             >
                               {badge.shortLabel}
                             </span>
                           </div>
-                          <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px] text-[#9CA3AF]">
+                          <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px] text-[#848E9C]">
                             <span
                               className={`h-1.5 w-1.5 rounded-full ${
                                 t.isStale
                                   ? 'bg-[#F59E0B]/100'
                                   : badge.isSynthetic
-                                    ? 'bg-[#1F2937]0'
-                                    : 'bg-[#10B981]/120'
+                                    ? 'bg-[#2B3139]0'
+                                    : 'bg-[#0ECB81]/120'
                               }`}
                             />
                             {t.isStale
@@ -306,14 +306,14 @@ export function MarketsPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono font-semibold tabular-nums text-[#F9FAFB]">
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono font-semibold tabular-nums text-[#EAECEF]">
                       {hasPrice ? `$${formatPriceWithPrecision(t.lastPrice, precision)}` : '—'}
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-right font-mono tabular-nums">
                       <span
                         className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold ${
                           pos
-                            ? 'bg-[#10B981]/15 text-[#10B981]'
+                            ? 'bg-[#0ECB81]/15 text-[#0ECB81]'
                             : 'bg-[#F6465D]/15 text-[#F6465D]'
                         }`}
                       >
@@ -321,11 +321,11 @@ export function MarketsPage() {
                         {Number(t.priceChangePercent24h).toFixed(2)}%
                       </span>
                     </td>
-                    <td className="hidden whitespace-nowrap px-3 py-3 text-right font-mono text-[11px] tabular-nums text-[#9CA3AF] xl:table-cell">
+                    <td className="hidden whitespace-nowrap px-3 py-3 text-right font-mono text-[11px] tabular-nums text-[#848E9C] xl:table-cell">
                       {Number(t.high24h) > 0 ? (
                         <div>
                           <div>${formatPriceWithPrecision(t.high24h, precision)}</div>
-                          <div className="text-[10px] text-[#6B7280]">
+                          <div className="text-[10px] text-[#5E6673]">
                             ${formatPriceWithPrecision(t.low24h, precision)}
                           </div>
                         </div>
@@ -333,7 +333,7 @@ export function MarketsPage() {
                         '—'
                       )}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono text-[11px] tabular-nums text-[#9CA3AF]">
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono text-[11px] tabular-nums text-[#848E9C]">
                       {Number(t.quoteVolume24h) > 0
                         ? `$${Number(t.quoteVolume24h).toLocaleString(undefined, {
                             maximumFractionDigits: 0,
@@ -346,7 +346,7 @@ export function MarketsPage() {
                         {t.bestAsk ? formatPriceWithPrecision(t.bestAsk, precision) : '—'}
                       </div>
                       {t.bestBid && t.bestAsk && Number(t.bestBid) > 0 && (
-                        <div className="text-[10px] text-[#6B7280]">
+                        <div className="text-[10px] text-[#5E6673]">
                           Spread{' '}
                           {(((Number(t.bestAsk) - Number(t.bestBid)) / Number(t.bestBid)) * 10000).toFixed(1)}{' '}
                           bps
@@ -357,14 +357,14 @@ export function MarketsPage() {
                       <div className="inline-flex items-center gap-1.5">
                         <Link
                           to="/exchanger"
-                          className="inline-flex h-7 items-center gap-1 rounded-md border border-[#1F2937] bg-[#050814] px-2.5 text-[11px] font-semibold text-[#F9FAFB] transition hover:border-[#6B7280]"
+                          className="inline-flex h-7 items-center gap-1 rounded-md border border-[#2B3139] bg-[#0B0E11] px-2.5 text-[11px] font-semibold text-[#EAECEF] transition hover:border-[#5E6673]"
                         >
                           <ArrowLeftRight className="h-3 w-3" />
                           Swap
                         </Link>
                         <Link
                           to={`/exchange/${t.symbol.replace('/', '-')}`}
-                          className="inline-flex h-7 items-center rounded-md bg-[#10B981] px-2.5 text-[11px] font-semibold text-[#050814] transition hover:bg-[#059669]"
+                          className="inline-flex h-7 items-center rounded-md bg-[#0ECB81] px-2.5 text-[11px] font-semibold text-[#0B0E11] transition hover:bg-[#059669]"
                         >
                           Trade
                         </Link>

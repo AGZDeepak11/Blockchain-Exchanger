@@ -306,9 +306,9 @@ export function DualBuySellPanel({
   };
 
   return (
-    <div className="rounded-lg border border-[#1F2937] bg-[#101522] p-4">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#1F2937] pb-3">
-        <div className="flex items-center gap-1 rounded-md border border-[#1F2937] bg-[#050814] p-0.5">
+    <div className="rounded-lg border border-[#2B3139] bg-[#161A1E] p-4">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#2B3139] pb-3">
+        <div className="flex items-center gap-1 rounded-md border border-[#2B3139] bg-[#0B0E11] p-0.5">
           {ORDER_TABS.map(({ type, label }) => (
             <button
               key={type}
@@ -320,27 +320,27 @@ export function DualBuySellPanel({
               }}
               className={`rounded px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
                 orderType === type
-                  ? 'bg-[#1F2937] text-[#F9FAFB]'
-                  : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                  ? 'bg-[#2B3139] text-[#EAECEF]'
+                  : 'text-[#5E6673] hover:text-[#EAECEF]'
               }`}
             >
               {label}
             </button>
           ))}
         </div>
-        <span className="font-mono text-[10px] text-[#6B7280]">
+        <span className="font-mono text-[10px] text-[#5E6673]">
           Fee ({orderType === OrderType.MARKET ? 'Taker' : 'Maker'}): {feeRateLabel}
         </span>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* BUY PANEL */}
-        <div className="space-y-3 rounded-lg border border-[#1F2937] bg-[#050814] p-3.5">
+        <div className="space-y-3 rounded-lg border border-[#2B3139] bg-[#0B0E11] p-3.5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-semibold text-[#10B981]">
+            <span className="font-mono text-xs font-semibold text-[#0ECB81]">
               Buy {pair.baseSymbol}
             </span>
-            <span className="font-mono text-[10px] text-[#6B7280]">
+            <span className="font-mono text-[10px] text-[#5E6673]">
               Avail: {availableQuote} {pair.quoteSymbol}
             </span>
           </div>
@@ -362,7 +362,7 @@ export function DualBuySellPanel({
               placeholder={referencePrice ?? '0.00'}
             />
           ) : (
-            <div className="rounded-md border border-[#1F2937] bg-[#101522] px-3 py-2 font-mono text-[11px] text-[#9CA3AF]">
+            <div className="rounded-md border border-[#2B3139] bg-[#161A1E] px-3 py-2 font-mono text-[11px] text-[#848E9C]">
               Market Price · Est. {referencePrice ? formatPriceWithPrecision(referencePrice, quotePrecision) : 'N/A'} {pair.quoteSymbol}
             </div>
           )}
@@ -380,14 +380,14 @@ export function DualBuySellPanel({
                 key={r}
                 type="button"
                 onClick={() => applyBuyPercent(r)}
-                className="rounded border border-[#1F2937] bg-[#101522] py-1 font-mono text-[10px] text-[#9CA3AF] transition-colors hover:border-[#6B7280] hover:text-[#F9FAFB]"
+                className="rounded border border-[#2B3139] bg-[#161A1E] py-1 font-mono text-[10px] text-[#848E9C] transition-colors hover:border-[#5E6673] hover:text-[#EAECEF]"
               >
                 {r * 100}%
               </button>
             ))}
           </div>
 
-          <div className="space-y-1 border-t border-[#1F2937] pt-2.5 font-mono text-[11px]">
+          <div className="space-y-1 border-t border-[#2B3139] pt-2.5 font-mono text-[11px]">
             <SummaryRow
               label="Est. Fee"
               value={`${formatPriceWithPrecision(buyEstimate.fee, quotePrecision)} ${pair.quoteSymbol}`}
@@ -409,14 +409,14 @@ export function DualBuySellPanel({
             <button
               type="button"
               onClick={() => prepareConfirmation(OrderSide.BUY)}
-              className="w-full rounded-md bg-[#10B981] py-2.5 font-mono text-xs font-bold text-[#050814] transition-colors hover:bg-[#059669]"
+              className="w-full rounded-md bg-[#0ECB81] py-2.5 font-mono text-xs font-bold text-[#0B0E11] transition-colors hover:bg-[#059669]"
             >
               Confirm Buy {pair.baseSymbol}
             </button>
           ) : (
             <Link
               to="/login"
-              className="block w-full rounded-md border border-[#1F2937] bg-[#101522] py-2.5 text-center font-mono text-xs font-semibold text-[#F9FAFB] transition-colors hover:border-[#6B7280]"
+              className="block w-full rounded-md border border-[#2B3139] bg-[#161A1E] py-2.5 text-center font-mono text-xs font-semibold text-[#EAECEF] transition-colors hover:border-[#5E6673]"
             >
               Sign in to Buy
             </Link>
@@ -424,12 +424,12 @@ export function DualBuySellPanel({
         </div>
 
         {/* SELL PANEL */}
-        <div className="space-y-3 rounded-lg border border-[#1F2937] bg-[#050814] p-3.5">
+        <div className="space-y-3 rounded-lg border border-[#2B3139] bg-[#0B0E11] p-3.5">
           <div className="flex items-center justify-between">
             <span className="font-mono text-xs font-semibold text-[#F6465D]">
               Sell {pair.baseSymbol}
             </span>
-            <span className="font-mono text-[10px] text-[#6B7280]">
+            <span className="font-mono text-[10px] text-[#5E6673]">
               Avail: {availableBase} {pair.baseSymbol}
             </span>
           </div>
@@ -451,7 +451,7 @@ export function DualBuySellPanel({
               placeholder={referencePrice ?? '0.00'}
             />
           ) : (
-            <div className="rounded-md border border-[#1F2937] bg-[#101522] px-3 py-2 font-mono text-[11px] text-[#9CA3AF]">
+            <div className="rounded-md border border-[#2B3139] bg-[#161A1E] px-3 py-2 font-mono text-[11px] text-[#848E9C]">
               Market Price · Est. {referencePrice ? formatPriceWithPrecision(referencePrice, quotePrecision) : 'N/A'} {pair.quoteSymbol}
             </div>
           )}
@@ -469,14 +469,14 @@ export function DualBuySellPanel({
                 key={r}
                 type="button"
                 onClick={() => applySellPercent(r)}
-                className="rounded border border-[#1F2937] bg-[#101522] py-1 font-mono text-[10px] text-[#9CA3AF] transition-colors hover:border-[#6B7280] hover:text-[#F9FAFB]"
+                className="rounded border border-[#2B3139] bg-[#161A1E] py-1 font-mono text-[10px] text-[#848E9C] transition-colors hover:border-[#5E6673] hover:text-[#EAECEF]"
               >
                 {r * 100}%
               </button>
             ))}
           </div>
 
-          <div className="space-y-1 border-t border-[#1F2937] pt-2.5 font-mono text-[11px]">
+          <div className="space-y-1 border-t border-[#2B3139] pt-2.5 font-mono text-[11px]">
             <SummaryRow
               label="Est. Fee"
               value={`${formatPriceWithPrecision(sellEstimate.fee, quotePrecision)} ${pair.quoteSymbol}`}
@@ -505,7 +505,7 @@ export function DualBuySellPanel({
           ) : (
             <Link
               to="/login"
-              className="block w-full rounded-md border border-[#1F2937] bg-[#101522] py-2.5 text-center font-mono text-xs font-semibold text-[#F9FAFB] transition-colors hover:border-[#6B7280]"
+              className="block w-full rounded-md border border-[#2B3139] bg-[#161A1E] py-2.5 text-center font-mono text-xs font-semibold text-[#EAECEF] transition-colors hover:border-[#5E6673]"
             >
               Sign in to Sell
             </Link>
@@ -540,14 +540,14 @@ function Field({
 }) {
   return (
     <label className="block space-y-1">
-      <span className="font-mono text-[10px] text-[#6B7280]">{label}</span>
+      <span className="font-mono text-[10px] text-[#5E6673]">{label}</span>
       <input
         type="text"
         inputMode="decimal"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-md border border-[#1F2937] bg-[#101522] px-3 py-2 font-mono text-xs text-[#F9FAFB] placeholder:text-[#6B7280]/70 focus:border-[#6B7280] focus:outline-none"
+        className="w-full rounded-md border border-[#2B3139] bg-[#161A1E] px-3 py-2 font-mono text-xs text-[#EAECEF] placeholder:text-[#5E6673]/70 focus:border-[#5E6673] focus:outline-none"
       />
     </label>
   );
@@ -556,8 +556,8 @@ function Field({
 function SummaryRow({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="text-[#6B7280]">{label}</span>
-      <span className={strong ? 'font-bold text-[#F9FAFB]' : 'text-[#9CA3AF]'}>{value}</span>
+      <span className="text-[#5E6673]">{label}</span>
+      <span className={strong ? 'font-bold text-[#EAECEF]' : 'text-[#848E9C]'}>{value}</span>
     </div>
   );
 }

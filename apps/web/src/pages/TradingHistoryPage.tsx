@@ -65,29 +65,29 @@ export function TradingHistoryPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1400px] space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1F2937] bg-[#101522] px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#2B3139] bg-[#161A1E] px-5 py-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[#1F2937] bg-[#050814]">
-            <History className="h-4 w-4 text-[#F9FAFB]" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[#2B3139] bg-[#0B0E11]">
+            <History className="h-4 w-4 text-[#EAECEF]" />
           </div>
           <div>
-            <h1 className="text-base font-bold text-[#F9FAFB]">Trading History</h1>
-            <p className="font-mono text-[11px] text-[#6B7280]">
+            <h1 className="text-base font-bold text-[#EAECEF]">Trading History</h1>
+            <p className="font-mono text-[11px] text-[#5E6673]">
               Orders, executed fills, and audited wallet ledger movements
             </p>
           </div>
         </div>
         <Link
           to="/exchange/BTC-USDT"
-          className="rounded-md border border-[#1F2937] bg-[#050814] px-3 py-1.5 font-mono text-xs text-[#F9FAFB] transition-colors hover:border-[#6B7280]"
+          className="rounded-md border border-[#2B3139] bg-[#0B0E11] px-3 py-1.5 font-mono text-xs text-[#EAECEF] transition-colors hover:border-[#5E6673]"
         >
           Open Exchange
         </Link>
       </div>
 
       {/* Tabs + Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1F2937] bg-[#101522] px-4 py-3">
-        <div className="flex items-center gap-1 rounded-md border border-[#1F2937] bg-[#050814] p-0.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#2B3139] bg-[#161A1E] px-4 py-3">
+        <div className="flex items-center gap-1 rounded-md border border-[#2B3139] bg-[#0B0E11] p-0.5">
           {(
             [
               ['orders', 'Order History'],
@@ -101,8 +101,8 @@ export function TradingHistoryPage() {
               onClick={() => setTab(key)}
               className={`rounded px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                 tab === key
-                  ? 'bg-[#1F2937] text-[#F9FAFB]'
-                  : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                  ? 'bg-[#2B3139] text-[#EAECEF]'
+                  : 'text-[#5E6673] hover:text-[#EAECEF]'
               }`}
             >
               {label}
@@ -111,19 +111,19 @@ export function TradingHistoryPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-          <Filter className="h-3.5 w-3.5 text-[#6B7280]" />
+          <Filter className="h-3.5 w-3.5 text-[#5E6673]" />
           <input
             type="text"
             value={symbolFilter}
             onChange={(e) => setSymbolFilter(e.target.value)}
             placeholder={tab === 'ledger' ? 'Filter asset/type...' : 'Filter pair (BTC)...'}
-            className="rounded-md border border-[#1F2937] bg-[#050814] px-2.5 py-1.5 text-[#F9FAFB] placeholder:text-[#6B7280] focus:border-[#6B7280] focus:outline-none"
+            className="rounded-md border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1.5 text-[#EAECEF] placeholder:text-[#5E6673] focus:border-[#5E6673] focus:outline-none"
           />
           {tab !== 'ledger' && (
             <select
               value={sideFilter}
               onChange={(e) => setSideFilter(e.target.value as 'ALL' | OrderSide)}
-              className="rounded-md border border-[#1F2937] bg-[#050814] px-2.5 py-1.5 text-[#F9FAFB] focus:border-[#6B7280] focus:outline-none"
+              className="rounded-md border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1.5 text-[#EAECEF] focus:border-[#5E6673] focus:outline-none"
             >
               <option value="ALL">All Sides</option>
               <option value={OrderSide.BUY}>BUY</option>
@@ -134,7 +134,7 @@ export function TradingHistoryPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'ALL' | OrderStatus)}
-              className="rounded-md border border-[#1F2937] bg-[#050814] px-2.5 py-1.5 text-[#F9FAFB] focus:border-[#6B7280] focus:outline-none"
+              className="rounded-md border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1.5 text-[#EAECEF] focus:border-[#5E6673] focus:outline-none"
             >
               <option value="ALL">All Statuses</option>
               <option value={OrderStatus.PENDING}>PENDING</option>
@@ -149,17 +149,17 @@ export function TradingHistoryPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-lg border border-[#1F2937] bg-[#101522]">
+      <div className="overflow-x-auto rounded-lg border border-[#2B3139] bg-[#161A1E]">
         {!isAuthenticated ? (
-          <div className="py-12 text-center font-mono text-xs text-[#6B7280]">
-            <Link to="/login" className="text-[#F9FAFB] underline underline-offset-4">
+          <div className="py-12 text-center font-mono text-xs text-[#5E6673]">
+            <Link to="/login" className="text-[#EAECEF] underline underline-offset-4">
               Sign in
             </Link>{' '}
             to view your trading and ledger history.
           </div>
         ) : tab === 'orders' ? (
           <table className="w-full text-left font-mono text-[11px]">
-            <thead className="border-b border-[#1F2937] text-[10px] text-[#6B7280]">
+            <thead className="border-b border-[#2B3139] text-[10px] text-[#5E6673]">
               <tr>
                 <th className="px-4 py-3">Placed</th>
                 <th className="px-4 py-3">Pair</th>
@@ -171,18 +171,18 @@ export function TradingHistoryPage() {
                 <th className="px-4 py-3">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1F2937]">
+            <tbody className="divide-y divide-[#2B3139]">
               {!ordersLoading &&
                 filteredOrders.map((o) => (
-                  <tr key={o.id} className="hover:bg-[#1F2937]/30">
-                    <td className="px-4 py-2.5 text-[#6B7280]">
+                  <tr key={o.id} className="hover:bg-[#2B3139]/30">
+                    <td className="px-4 py-2.5 text-[#5E6673]">
                       {new Date(o.placedAt).toLocaleString()}
                     </td>
-                    <td className="px-4 py-2.5 text-[#F9FAFB]">{o.symbol}</td>
-                    <td className="px-4 py-2.5 text-[#9CA3AF]">{o.type.replace('_', '-')}</td>
+                    <td className="px-4 py-2.5 text-[#EAECEF]">{o.symbol}</td>
+                    <td className="px-4 py-2.5 text-[#848E9C]">{o.type.replace('_', '-')}</td>
                     <td
                       className={`px-4 py-2.5 font-semibold ${
-                        o.side === OrderSide.BUY ? 'text-[#10B981]' : 'text-[#F6465D]'
+                        o.side === OrderSide.BUY ? 'text-[#0ECB81]' : 'text-[#F6465D]'
                       }`}
                     >
                       {o.side}
@@ -192,19 +192,19 @@ export function TradingHistoryPage() {
                     <td className="px-4 py-2.5 text-[#E5E7EB]">
                       {o.filledQuantity} / {o.quantity}
                     </td>
-                    <td className="px-4 py-2.5 text-[#F9FAFB]">{o.status}</td>
+                    <td className="px-4 py-2.5 text-[#EAECEF]">{o.status}</td>
                   </tr>
                 ))}
               {!ordersLoading && filteredOrders.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-[#6B7280]">
+                  <td colSpan={8} className="px-4 py-12 text-center text-[#5E6673]">
                     No orders match your filters.
                   </td>
                 </tr>
               )}
               {ordersLoading && (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-[#6B7280]">
+                  <td colSpan={8} className="px-4 py-10 text-center text-[#5E6673]">
                     Loading orders...
                   </td>
                 </tr>
@@ -213,7 +213,7 @@ export function TradingHistoryPage() {
           </table>
         ) : tab === 'trades' ? (
           <table className="w-full text-left font-mono text-[11px]">
-            <thead className="border-b border-[#1F2937] text-[10px] text-[#6B7280]">
+            <thead className="border-b border-[#2B3139] text-[10px] text-[#5E6673]">
               <tr>
                 <th className="px-4 py-3">Time</th>
                 <th className="px-4 py-3">Pair</th>
@@ -225,38 +225,38 @@ export function TradingHistoryPage() {
                 <th className="px-4 py-3">Fee</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1F2937]">
+            <tbody className="divide-y divide-[#2B3139]">
               {!tradesLoading &&
                 filteredTrades.map((t) => (
-                  <tr key={t.id} className="hover:bg-[#1F2937]/30">
-                    <td className="px-4 py-2.5 text-[#6B7280]">
+                  <tr key={t.id} className="hover:bg-[#2B3139]/30">
+                    <td className="px-4 py-2.5 text-[#5E6673]">
                       {new Date(t.executedAt).toLocaleString()}
                     </td>
-                    <td className="px-4 py-2.5 text-[#F9FAFB]">{t.symbol}</td>
+                    <td className="px-4 py-2.5 text-[#EAECEF]">{t.symbol}</td>
                     <td
                       className={`px-4 py-2.5 font-semibold ${
-                        t.side === OrderSide.BUY ? 'text-[#10B981]' : 'text-[#F6465D]'
+                        t.side === OrderSide.BUY ? 'text-[#0ECB81]' : 'text-[#F6465D]'
                       }`}
                     >
                       {t.side}
                     </td>
-                    <td className="px-4 py-2.5 text-[#9CA3AF]">{t.role}</td>
+                    <td className="px-4 py-2.5 text-[#848E9C]">{t.role}</td>
                     <td className="px-4 py-2.5 text-[#E5E7EB]">{t.price}</td>
                     <td className="px-4 py-2.5 text-[#E5E7EB]">{t.quantity}</td>
                     <td className="px-4 py-2.5 text-[#E5E7EB]">{t.quoteAmount}</td>
-                    <td className="px-4 py-2.5 text-[#9CA3AF]">{t.feeAmount}</td>
+                    <td className="px-4 py-2.5 text-[#848E9C]">{t.feeAmount}</td>
                   </tr>
                 ))}
               {!tradesLoading && filteredTrades.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-[#6B7280]">
+                  <td colSpan={8} className="px-4 py-12 text-center text-[#5E6673]">
                     No executed trades yet.
                   </td>
                 </tr>
               )}
               {tradesLoading && (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-[#6B7280]">
+                  <td colSpan={8} className="px-4 py-10 text-center text-[#5E6673]">
                     Loading trades...
                   </td>
                 </tr>
@@ -265,7 +265,7 @@ export function TradingHistoryPage() {
           </table>
         ) : (
           <table className="w-full text-left font-mono text-[11px]">
-            <thead className="border-b border-[#1F2937] text-[10px] text-[#6B7280]">
+            <thead className="border-b border-[#2B3139] text-[10px] text-[#5E6673]">
               <tr>
                 <th className="px-4 py-3">Time</th>
                 <th className="px-4 py-3">Asset</th>
@@ -275,36 +275,36 @@ export function TradingHistoryPage() {
                 <th className="px-4 py-3">Description</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1F2937]">
+            <tbody className="divide-y divide-[#2B3139]">
               {!ledgerLoading &&
                 filteredLedger.map((l) => (
-                  <tr key={l.id} className="hover:bg-[#1F2937]/30">
-                    <td className="px-4 py-2.5 text-[#6B7280]">
+                  <tr key={l.id} className="hover:bg-[#2B3139]/30">
+                    <td className="px-4 py-2.5 text-[#5E6673]">
                       {new Date(l.createdAt).toLocaleString()}
                     </td>
-                    <td className="px-4 py-2.5 text-[#F9FAFB]">{l.assetSymbol}</td>
-                    <td className="px-4 py-2.5 text-[#9CA3AF]">{l.txType}</td>
+                    <td className="px-4 py-2.5 text-[#EAECEF]">{l.assetSymbol}</td>
+                    <td className="px-4 py-2.5 text-[#848E9C]">{l.txType}</td>
                     <td
                       className={`px-4 py-2.5 font-semibold ${
-                        l.direction === 'CREDIT' ? 'text-[#10B981]' : 'text-[#F6465D]'
+                        l.direction === 'CREDIT' ? 'text-[#0ECB81]' : 'text-[#F6465D]'
                       }`}
                     >
                       {l.direction}
                     </td>
                     <td className="px-4 py-2.5 text-[#E5E7EB]">{l.amount}</td>
-                    <td className="px-4 py-2.5 text-[#6B7280]">{l.description ?? '—'}</td>
+                    <td className="px-4 py-2.5 text-[#5E6673]">{l.description ?? '—'}</td>
                   </tr>
                 ))}
               {!ledgerLoading && filteredLedger.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-[#6B7280]">
+                  <td colSpan={6} className="px-4 py-12 text-center text-[#5E6673]">
                     No ledger transactions yet.
                   </td>
                 </tr>
               )}
               {ledgerLoading && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-[#6B7280]">
+                  <td colSpan={6} className="px-4 py-10 text-center text-[#5E6673]">
                     Loading ledger...
                   </td>
                 </tr>

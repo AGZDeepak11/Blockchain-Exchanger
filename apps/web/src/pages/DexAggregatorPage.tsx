@@ -78,13 +78,13 @@ export function DexAggregatorPage() {
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Network className="h-5 w-5 text-[#F9FAFB]" />
-            <h1 className="text-xl font-bold text-[#F9FAFB]">DEX Aggregator</h1>
-            <span className="rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#10B981]">
+            <Network className="h-5 w-5 text-[#EAECEF]" />
+            <h1 className="text-xl font-bold text-[#EAECEF]">DEX Aggregator</h1>
+            <span className="rounded-full border border-[#0ECB81]/35 bg-[#0ECB81]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0ECB81]">
               {quoteResult?.quoteSource ?? 'Multi-Route Engine'}
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#9CA3AF]">
+          <p className="mt-1 text-xs text-[#848E9C]">
             Compare normalized multi-chain swap quotes across ParaSwap v5 live API and spot
             reference adapters with gas, slippage, and price impact checks.
           </p>
@@ -93,7 +93,7 @@ export function DexAggregatorPage() {
         <button
           type="button"
           onClick={() => void refetch()}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1F2937] bg-[#050814] px-3 font-mono text-xs text-[#F9FAFB] hover:border-[#6B7280]"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3 font-mono text-xs text-[#EAECEF] hover:border-[#5E6673]"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`} />
           Refresh Quotes
@@ -112,8 +112,8 @@ export function DexAggregatorPage() {
             }}
             className={`rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition ${
               chainId === c.id
-                ? 'border-[#F9FAFB] bg-[#1F2937] text-[#F9FAFB]'
-                : 'border-[#1F2937] bg-[#101522] text-[#9CA3AF] hover:border-[#6B7280] hover:text-[#F9FAFB]'
+                ? 'border-[#EAECEF] bg-[#2B3139] text-[#EAECEF]'
+                : 'border-[#2B3139] bg-[#161A1E] text-[#848E9C] hover:border-[#5E6673] hover:text-[#EAECEF]'
             }`}
           >
             {c.name}
@@ -125,9 +125,9 @@ export function DexAggregatorPage() {
         {/* Swap Card */}
         <GlassPanel className="space-y-4 p-5 lg:col-span-5">
           <div className="flex items-center justify-between font-mono text-xs">
-            <span className="font-semibold text-[#F9FAFB]">Swap Quote Input</span>
+            <span className="font-semibold text-[#EAECEF]">Swap Quote Input</span>
             <div className="flex items-center gap-1">
-              <span className="text-[#6B7280]">Slippage:</span>
+              <span className="text-[#5E6673]">Slippage:</span>
               {[0.1, 0.5, 1.0].map((s) => (
                 <button
                   key={s}
@@ -135,8 +135,8 @@ export function DexAggregatorPage() {
                   onClick={() => setSlippagePct(s)}
                   className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                     slippagePct === s
-                      ? 'bg-[#1F2937] text-[#F9FAFB]'
-                      : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                      ? 'bg-[#2B3139] text-[#EAECEF]'
+                      : 'text-[#5E6673] hover:text-[#EAECEF]'
                   }`}
                 >
                   {s}%
@@ -146,8 +146,8 @@ export function DexAggregatorPage() {
           </div>
 
           {/* From Box */}
-          <div className="space-y-2 rounded-xl border border-[#1F2937] bg-[#050814] p-3.5">
-            <div className="flex justify-between font-mono text-[10px] text-[#6B7280]">
+          <div className="space-y-2 rounded-xl border border-[#2B3139] bg-[#0B0E11] p-3.5">
+            <div className="flex justify-between font-mono text-[10px] text-[#5E6673]">
               <span>YOU PAY</span>
               <span>
                 {quoteResult?.fromPriceUsd
@@ -161,13 +161,13 @@ export function DexAggregatorPage() {
                 step="any"
                 value={amountInput}
                 onChange={(e) => setAmountInput(e.target.value)}
-                className="min-w-0 flex-1 bg-transparent font-mono text-xl font-bold text-[#F9FAFB] focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent font-mono text-xl font-bold text-[#EAECEF] focus:outline-none"
                 placeholder="0.00"
               />
               <select
                 value={fromSymbol}
                 onChange={(e) => setFromSymbol(e.target.value)}
-                className="rounded-lg border border-[#1F2937] bg-[#101522] px-3 py-2 font-mono text-xs font-bold text-[#F9FAFB]"
+                className="rounded-lg border border-[#2B3139] bg-[#161A1E] px-3 py-2 font-mono text-xs font-bold text-[#EAECEF]"
               >
                 {DEX_TOKENS.map((t) => (
                   <option key={t.symbol} value={t.symbol}>
@@ -182,7 +182,7 @@ export function DexAggregatorPage() {
             <button
               type="button"
               onClick={handleFlip}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#1F2937] bg-[#101522] text-[#F9FAFB] hover:border-[#6B7280]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#2B3139] bg-[#161A1E] text-[#EAECEF] hover:border-[#5E6673]"
               aria-label="Flip tokens"
             >
               <ArrowDownUp className="h-4 w-4" />
@@ -190,8 +190,8 @@ export function DexAggregatorPage() {
           </div>
 
           {/* To Box */}
-          <div className="space-y-2 rounded-xl border border-[#1F2937] bg-[#050814] p-3.5">
-            <div className="flex justify-between font-mono text-[10px] text-[#6B7280]">
+          <div className="space-y-2 rounded-xl border border-[#2B3139] bg-[#0B0E11] p-3.5">
+            <div className="flex justify-between font-mono text-[10px] text-[#5E6673]">
               <span>EST. RECEIVE</span>
               <span>
                 {activeRoute && quoteResult?.toPriceUsd
@@ -200,13 +200,13 @@ export function DexAggregatorPage() {
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <div className="min-w-0 flex-1 truncate font-mono text-xl font-bold text-[#10B981]">
+              <div className="min-w-0 flex-1 truncate font-mono text-xl font-bold text-[#0ECB81]">
                 {activeRoute ? activeRoute.outputAmount.toFixed(6) : isFetching ? '...' : '0.00'}
               </div>
               <select
                 value={toSymbol}
                 onChange={(e) => setToSymbol(e.target.value)}
-                className="rounded-lg border border-[#1F2937] bg-[#101522] px-3 py-2 font-mono text-xs font-bold text-[#F9FAFB]"
+                className="rounded-lg border border-[#2B3139] bg-[#161A1E] px-3 py-2 font-mono text-xs font-bold text-[#EAECEF]"
               >
                 {DEX_TOKENS.map((t) => (
                   <option key={t.symbol} value={t.symbol}>
@@ -218,26 +218,26 @@ export function DexAggregatorPage() {
           </div>
 
           {activeRoute && (
-            <div className="space-y-1.5 rounded-xl border border-[#1F2937] bg-[#050814] p-3 font-mono text-[11px]">
+            <div className="space-y-1.5 rounded-xl border border-[#2B3139] bg-[#0B0E11] p-3 font-mono text-[11px]">
               <div className="flex justify-between">
-                <span className="text-[#6B7280]">Selected Route</span>
-                <span className="text-[#F9FAFB]">{activeRoute.label}</span>
+                <span className="text-[#5E6673]">Selected Route</span>
+                <span className="text-[#EAECEF]">{activeRoute.label}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7280]">Min. Received ({slippagePct}% slip)</span>
-                <span className="text-[#F9FAFB]">
+                <span className="text-[#5E6673]">Min. Received ({slippagePct}% slip)</span>
+                <span className="text-[#EAECEF]">
                   {activeRoute.minReceived.toFixed(6)} {toToken.symbol}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7280]">Price Impact</span>
-                <span className={activeRoute.priceImpactPct > 1 ? 'text-[#F0B90B]' : 'text-[#10B981]'}>
+                <span className="text-[#5E6673]">Price Impact</span>
+                <span className={activeRoute.priceImpactPct > 1 ? 'text-[#F0B90B]' : 'text-[#0ECB81]'}>
                   {activeRoute.priceImpactPct.toFixed(3)}%
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7280]">Est. Network Gas</span>
-                <span className="text-[#F9FAFB]">~${activeRoute.estimatedGasUsd.toFixed(2)}</span>
+                <span className="text-[#5E6673]">Est. Network Gas</span>
+                <span className="text-[#EAECEF]">~${activeRoute.estimatedGasUsd.toFixed(2)}</span>
               </div>
             </div>
           )}
@@ -260,8 +260,8 @@ export function DexAggregatorPage() {
               : 'Connect Web3 Wallet to Preview'}
           </button>
 
-          <div className="flex items-start gap-2 rounded-lg border border-[#1F2937] bg-[#050814] p-2.5 text-[10px] leading-relaxed text-[#6B7280]">
-            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+          <div className="flex items-start gap-2 rounded-lg border border-[#2B3139] bg-[#0B0E11] p-2.5 text-[10px] leading-relaxed text-[#5E6673]">
+            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0ECB81]" />
             <span>
               Non-custodial quotes only. Private keys remain in your wallet; transactions are never
               broadcast without explicit approval and chain verification.
@@ -272,14 +272,14 @@ export function DexAggregatorPage() {
         {/* Route Comparison Table */}
         <GlassPanel className="space-y-3 p-5 lg:col-span-7">
           <div className="flex items-center justify-between">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#F9FAFB]">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#EAECEF]">
               Route Comparison ({chain.name})
             </h2>
-            <span className="font-mono text-[10px] text-[#6B7280]">Sorted by Net Value After Gas</span>
+            <span className="font-mono text-[10px] text-[#5E6673]">Sorted by Net Value After Gas</span>
           </div>
 
           {routes.length === 0 ? (
-            <div className="flex h-60 flex-col items-center justify-center gap-2 rounded-xl border border-[#1F2937] bg-[#050814] text-xs text-[#6B7280]">
+            <div className="flex h-60 flex-col items-center justify-center gap-2 rounded-xl border border-[#2B3139] bg-[#0B0E11] text-xs text-[#5E6673]">
               <Network className="h-6 w-6" />
               <span>Enter an amount above to compare live DEX routes.</span>
             </div>
@@ -295,44 +295,44 @@ export function DexAggregatorPage() {
                     onClick={() => setSelectedRouteId(route.id)}
                     className={`w-full rounded-xl border p-4 text-left transition ${
                       isSelected
-                        ? 'border-[#F9FAFB] bg-[#1F2937]/70'
-                        : 'border-[#1F2937] bg-[#050814] hover:border-[#6B7280]'
+                        ? 'border-[#EAECEF] bg-[#2B3139]/70'
+                        : 'border-[#2B3139] bg-[#0B0E11] hover:border-[#5E6673]'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-sm font-bold text-[#F9FAFB]">{route.label}</span>
+                        <span className="font-mono text-sm font-bold text-[#EAECEF]">{route.label}</span>
                         {isBest && (
-                          <span className="rounded bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#10B981]">
+                          <span className="rounded bg-[#0ECB81]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0ECB81]">
                             BEST NET
                           </span>
                         )}
                         <span
                           className={`rounded border px-2 py-0.5 font-mono text-[9px] font-semibold ${
                             route.sourceStatus === 'LIVE_API_QUOTE'
-                              ? 'border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]'
-                              : 'border-[#1F2937] bg-[#101522] text-[#9CA3AF]'
+                              ? 'border-[#0ECB81]/40 bg-[#0ECB81]/10 text-[#0ECB81]'
+                              : 'border-[#2B3139] bg-[#161A1E] text-[#848E9C]'
                           }`}
                         >
                           {route.sourceStatus === 'LIVE_API_QUOTE' ? 'LIVE QUOTE' : 'REF PREVIEW'}
                         </span>
                       </div>
-                      <div className="font-mono text-sm font-bold text-[#F9FAFB]">
+                      <div className="font-mono text-sm font-bold text-[#EAECEF]">
                         {route.outputAmount.toFixed(6)} {toToken.symbol}
                       </div>
                     </div>
 
-                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-[#9CA3AF]">
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-[#848E9C]">
                       <div className="flex flex-wrap items-center gap-3">
                         <span className="inline-flex items-center gap-1">
-                          <Fuel className="h-3 w-3 text-[#6B7280]" />
+                          <Fuel className="h-3 w-3 text-[#5E6673]" />
                           Gas: ~${route.estimatedGasUsd.toFixed(2)}
                         </span>
                         <span>Impact: {route.priceImpactPct.toFixed(3)}%</span>
                         <span>Net: ${route.netValueUsd.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
                       </div>
-                      <div className="flex items-center gap-1 text-[10px] text-[#6B7280]">
-                        {isSelected && <CheckCircle2 className="h-3 w-3 text-[#10B981]" />}
+                      <div className="flex items-center gap-1 text-[10px] text-[#5E6673]">
+                        {isSelected && <CheckCircle2 className="h-3 w-3 text-[#0ECB81]" />}
                         <span>{route.routePath.join(' → ')}</span>
                       </div>
                     </div>

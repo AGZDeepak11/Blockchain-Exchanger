@@ -169,15 +169,15 @@ export function SecurityKycPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
       <GlassPanel className="p-5">
-        <h1 className="text-xl font-semibold text-[#F9FAFB]">Account Security, 2FA &amp; KYC</h1>
-        <p className="mt-1 text-xs text-[#9CA3AF]">
+        <h1 className="text-xl font-semibold text-[#EAECEF]">Account Security, 2FA &amp; KYC</h1>
+        <p className="mt-1 text-xs text-[#848E9C]">
           Manage account verification, TOTP two-factor authentication, password security, and active
           sessions.
         </p>
       </GlassPanel>
 
       {feedback && (
-        <div className="vx-blur-in rounded-xl border border-[#6B7280]/40 bg-[#1F2937]/90 px-4 py-3 text-xs font-medium text-blue-900 backdrop-blur-md">
+        <div className="vx-blur-in rounded-xl border border-[#5E6673]/40 bg-[#2B3139]/90 px-4 py-3 text-xs font-medium text-blue-900 backdrop-blur-md">
           {feedback}
         </div>
       )}
@@ -186,36 +186,36 @@ export function SecurityKycPage() {
         {/* Profile & Email Verification */}
         <GlassPanel className="flex flex-col justify-between p-5">
           <div>
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#F9FAFB]">
-              <ShieldCheck className="h-4 w-4 text-[#F9FAFB]" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#EAECEF]">
+              <ShieldCheck className="h-4 w-4 text-[#EAECEF]" />
               Profile &amp; Verification Status
             </div>
             <div className="glass-inset mt-4 space-y-2.5 rounded-xl p-3.5 font-mono text-xs">
               <div className="flex justify-between">
-                <span className="text-[#9CA3AF]">Email</span>
-                <span className="font-medium text-[#F9FAFB]">{user?.email}</span>
+                <span className="text-[#848E9C]">Email</span>
+                <span className="font-medium text-[#EAECEF]">{user?.email}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9CA3AF]">Username</span>
-                <span className="font-medium text-[#F9FAFB]">{user?.username}</span>
+                <span className="text-[#848E9C]">Username</span>
+                <span className="font-medium text-[#EAECEF]">{user?.username}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9CA3AF]">Email Verified</span>
+                <span className="text-[#848E9C]">Email Verified</span>
                 <span
                   className={`font-semibold ${
-                    user?.emailVerifiedAt ? 'text-[#10B981]' : 'text-[#F59E0B]'
+                    user?.emailVerifiedAt ? 'text-[#0ECB81]' : 'text-[#F59E0B]'
                   }`}
                 >
                   {user?.emailVerifiedAt ? 'VERIFIED' : 'PENDING'}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9CA3AF]">KYC Status</span>
-                <span className="font-semibold text-[#F9FAFB]">{user?.kycStatus}</span>
+                <span className="text-[#848E9C]">KYC Status</span>
+                <span className="font-semibold text-[#EAECEF]">{user?.kycStatus}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9CA3AF]">Fee Tier</span>
-                <span className="font-medium text-[#F9FAFB]">
+                <span className="text-[#848E9C]">Fee Tier</span>
+                <span className="font-medium text-[#EAECEF]">
                   {user?.feeTier?.name ?? 'VIP_0_STANDARD'}
                 </span>
               </div>
@@ -223,9 +223,9 @@ export function SecurityKycPage() {
           </div>
 
           {!user?.emailVerifiedAt && (
-            <div className="mt-4 space-y-2.5 border-t border-[#1F2937] pt-4">
+            <div className="mt-4 space-y-2.5 border-t border-[#2B3139] pt-4">
               <div className="flex items-center justify-between text-[11px] font-medium">
-                <span className="inline-flex items-center gap-1.5 text-[#9CA3AF]">
+                <span className="inline-flex items-center gap-1.5 text-[#848E9C]">
                   <Mail className="h-3.5 w-3.5 text-[#F0B90B]" />
                   Mail OTP Verification
                 </span>
@@ -233,20 +233,20 @@ export function SecurityKycPage() {
                   type="button"
                   onClick={() => requestVerifyMutation.mutate()}
                   disabled={requestVerifyMutation.isPending}
-                  className="font-mono text-[11px] font-semibold text-[#F9FAFB] hover:underline"
+                  className="font-mono text-[11px] font-semibold text-[#EAECEF] hover:underline"
                 >
                   {requestVerifyMutation.isPending ? 'Sending...' : 'Send 6-Digit Mail Code'}
                 </button>
               </div>
               {devEmailCodePreview && (
                 <div className="glass-inset flex items-center justify-between rounded-lg px-3 py-1.5 font-mono text-[10px]">
-                  <span className="text-[#9CA3AF]">
-                    Local Mail Code: <strong className="text-[#F9FAFB]">{devEmailCodePreview}</strong>
+                  <span className="text-[#848E9C]">
+                    Local Mail Code: <strong className="text-[#EAECEF]">{devEmailCodePreview}</strong>
                   </span>
                   <button
                     type="button"
                     onClick={() => setVerifyToken(devEmailCodePreview)}
-                    className="font-semibold text-[#F9FAFB] underline"
+                    className="font-semibold text-[#EAECEF] underline"
                   >
                     Fill
                   </button>
@@ -277,15 +277,15 @@ export function SecurityKycPage() {
         <GlassPanel className="flex flex-col justify-between p-5">
           <div>
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-semibold text-[#F9FAFB]">
-                <Smartphone className="h-4 w-4 text-[#F9FAFB]" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#EAECEF]">
+                <Smartphone className="h-4 w-4 text-[#EAECEF]" />
                 Two-Factor Authentication (TOTP)
               </div>
               <span
                 className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${
                   user?.twoFactorEnabled
-                    ? 'border border-[#10B981]/35 bg-[#10B981]/12 text-[#10B981]'
-                    : 'border border-[#1F2937] bg-[#101522] text-[#9CA3AF]'
+                    ? 'border border-[#0ECB81]/35 bg-[#0ECB81]/12 text-[#0ECB81]'
+                    : 'border border-[#2B3139] bg-[#161A1E] text-[#848E9C]'
                 }`}
               >
                 {user?.twoFactorEnabled ? 'ENABLED' : 'DISABLED'}
@@ -307,10 +307,10 @@ export function SecurityKycPage() {
                     <img
                       src={totpSetup.qrCodeDataUrl}
                       alt="2FA QR Code"
-                      className="h-32 w-32 rounded-xl border border-[#1F2937] bg-[#050814] p-1.5"
+                      className="h-32 w-32 rounded-xl border border-[#2B3139] bg-[#0B0E11] p-1.5"
                     />
-                    <div className="font-mono text-[11px] text-[#9CA3AF]">
-                      Manual secret: <span className="font-semibold text-[#F9FAFB]">{totpSetup.secret}</span>
+                    <div className="font-mono text-[11px] text-[#848E9C]">
+                      Manual secret: <span className="font-semibold text-[#EAECEF]">{totpSetup.secret}</span>
                     </div>
                     <div className="flex gap-2">
                       <input
@@ -319,7 +319,7 @@ export function SecurityKycPage() {
                         value={totpCode}
                         onChange={(e) => setTotpCode(e.target.value)}
                         placeholder="6-digit code"
-                        className="glass-input flex-1 rounded-xl px-3 py-2 font-mono text-xs text-[#F9FAFB]"
+                        className="glass-input flex-1 rounded-xl px-3 py-2 font-mono text-xs text-[#EAECEF]"
                       />
                       <button
                         type="button"
@@ -340,7 +340,7 @@ export function SecurityKycPage() {
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value)}
                   placeholder="Enter 6-digit code to disable"
-                  className="glass-input flex-1 rounded-xl px-3 py-2 font-mono text-xs text-[#F9FAFB]"
+                  className="glass-input flex-1 rounded-xl px-3 py-2 font-mono text-xs text-[#EAECEF]"
                 />
                 <button
                   type="button"
@@ -366,26 +366,26 @@ export function SecurityKycPage() {
                 className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${
                   passkeys.length > 0
                     ? 'border border-[#0ECB81]/30 bg-[#0ECB81]/10 text-[#0ECB81]'
-                    : 'border border-[#1F2937] bg-[#050814] text-[#9CA3AF] dark:border-white/[0.10]'
+                    : 'border border-[#2B3139] bg-[#0B0E11] text-[#848E9C] dark:border-white/[0.10]'
                 }`}
               >
                 {passkeys.length} ENROLLED
               </span>
             </div>
-            <p className="mt-1 text-xs text-[#9CA3AF]">
+            <p className="mt-1 text-xs text-[#848E9C]">
               Register Windows Hello, Touch ID, Face ID, or a FIDO2 security key for instant
               passwordless sign-in.
             </p>
 
             {isIpHostnameForWebAuthn() && (
               <div className="glass-inset mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border-[#F0B90B]/40 px-3.5 py-2.5 text-xs">
-                <span className="text-[#9CA3AF]">
+                <span className="text-[#848E9C]">
                   WebAuthn requires <span className="font-mono font-semibold">http://localhost</span>{' '}
                   instead of an IP address.
                 </span>
                 <a
                   href={getLocalhostOriginUrl()}
-                  className="font-mono text-[11px] font-semibold text-[#F9FAFB] underline"
+                  className="font-mono text-[11px] font-semibold text-[#EAECEF] underline"
                 >
                   Open on localhost →
                 </a>
@@ -415,12 +415,12 @@ export function SecurityKycPage() {
             </div>
 
             {passkeys.length > 0 && (
-              <div className="mt-4 divide-y divide-black/[0.06] rounded-xl border border-[#1F2937] dark:divide-white/[0.06]">
+              <div className="mt-4 divide-y divide-black/[0.06] rounded-xl border border-[#2B3139] dark:divide-white/[0.06]">
                 {passkeys.map((pk) => (
                   <div key={pk.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
                     <div>
                       <div className="font-semibold">{pk.label}</div>
-                      <div className="font-mono text-[10px] text-[#9CA3AF]">
+                      <div className="font-mono text-[10px] text-[#848E9C]">
                         Added {new Date(pk.createdAt).toLocaleDateString()}
                         {pk.lastUsedAt
                           ? ` · Last used ${new Date(pk.lastUsedAt).toLocaleDateString()}`
@@ -444,7 +444,7 @@ export function SecurityKycPage() {
 
         {/* KYC Verification */}
         <GlassPanel className="p-5">
-          <h2 className="text-sm font-semibold text-[#F9FAFB]">Identity Verification (Simulated KYC)</h2>
+          <h2 className="text-sm font-semibold text-[#EAECEF]">Identity Verification (Simulated KYC)</h2>
           <form
             className="mt-4 space-y-3"
             onSubmit={(e) => {
@@ -458,7 +458,7 @@ export function SecurityKycPage() {
               placeholder="Full Legal Name"
               value={kycForm.fullName}
               onChange={(e) => setKycForm((f) => ({ ...f, fullName: e.target.value }))}
-              className="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs text-[#F9FAFB]"
+              className="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs text-[#EAECEF]"
             />
             <div className="grid grid-cols-2 gap-2.5">
               <input
@@ -468,7 +468,7 @@ export function SecurityKycPage() {
                 placeholder="Country (e.g. US)"
                 value={kycForm.countryCode}
                 onChange={(e) => setKycForm((f) => ({ ...f, countryCode: e.target.value }))}
-                className="glass-input rounded-xl px-3.5 py-2.5 text-xs text-[#F9FAFB]"
+                className="glass-input rounded-xl px-3.5 py-2.5 text-xs text-[#EAECEF]"
               />
               <select
                 value={kycForm.documentType}
@@ -478,15 +478,15 @@ export function SecurityKycPage() {
                     documentType: e.target.value as typeof kycForm.documentType,
                   }))
                 }
-                className="glass-input rounded-xl px-3.5 py-2.5 text-xs text-[#F9FAFB]"
+                className="glass-input rounded-xl px-3.5 py-2.5 text-xs text-[#EAECEF]"
               >
-                <option value="PASSPORT" className="bg-[#101522] text-[#F9FAFB]">
+                <option value="PASSPORT" className="bg-[#161A1E] text-[#EAECEF]">
                   Passport
                 </option>
-                <option value="NATIONAL_ID" className="bg-[#101522] text-[#F9FAFB]">
+                <option value="NATIONAL_ID" className="bg-[#161A1E] text-[#EAECEF]">
                   National ID
                 </option>
-                <option value="DRIVERS_LICENSE" className="bg-[#101522] text-[#F9FAFB]">
+                <option value="DRIVERS_LICENSE" className="bg-[#161A1E] text-[#EAECEF]">
                   Driver License
                 </option>
               </select>
@@ -497,7 +497,7 @@ export function SecurityKycPage() {
               placeholder="Simulated Document Reference"
               value={kycForm.documentRef}
               onChange={(e) => setKycForm((f) => ({ ...f, documentRef: e.target.value }))}
-              className="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs text-[#F9FAFB]"
+              className="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs text-[#EAECEF]"
             />
             <button
               type="submit"
@@ -512,8 +512,8 @@ export function SecurityKycPage() {
         {/* Change Password */}
         <GlassPanel className="flex flex-col justify-between p-5">
           <div>
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#F9FAFB]">
-              <KeyRound className="h-4 w-4 text-[#F9FAFB]" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#EAECEF]">
+              <KeyRound className="h-4 w-4 text-[#EAECEF]" />
               Change Password
             </div>
             <form
@@ -530,7 +530,7 @@ export function SecurityKycPage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Current password"
-                className="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs text-[#F9FAFB]"
+                className="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs text-[#EAECEF]"
               />
               <input
                 type="password"
@@ -539,7 +539,7 @@ export function SecurityKycPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="New password (min 10 chars)"
-                className="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs text-[#F9FAFB]"
+                className="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs text-[#EAECEF]"
               />
             </form>
           </div>
@@ -547,7 +547,7 @@ export function SecurityKycPage() {
             type="submit"
             form="vx-change-pw-form"
             disabled={changePasswordMutation.isPending}
-            className="mt-4 h-9 w-full rounded-xl border border-[#1F2937] bg-[#101522]/85 text-xs font-semibold text-[#F9FAFB] transition hover:border-blue-500/45 hover:bg-[#1F2937]/50"
+            className="mt-4 h-9 w-full rounded-xl border border-[#2B3139] bg-[#161A1E]/85 text-xs font-semibold text-[#EAECEF] transition hover:border-blue-500/45 hover:bg-[#2B3139]/50"
           >
             Update Password
           </button>
@@ -556,22 +556,22 @@ export function SecurityKycPage() {
 
       {/* Active Sessions */}
       <GlassPanel className="overflow-hidden">
-        <div className="border-b border-[#1F2937] px-5 py-3.5">
-          <h2 className="text-sm font-semibold text-[#F9FAFB]">Active Sessions</h2>
+        <div className="border-b border-[#2B3139] px-5 py-3.5">
+          <h2 className="text-sm font-semibold text-[#EAECEF]">Active Sessions</h2>
         </div>
-        <div className="divide-y divide-[#1F2937]">
+        <div className="divide-y divide-[#2B3139]">
           {sessions.map((s) => (
             <div key={s.id} className="flex items-center justify-between gap-4 px-5 py-3.5 text-xs">
               <div>
-                <div className="font-mono font-medium text-[#F9FAFB]">
+                <div className="font-mono font-medium text-[#EAECEF]">
                   {s.ipAddress ?? '127.0.0.1'}{' '}
                   {s.isCurrent && (
-                    <span className="ml-2 rounded-md border border-[#10B981]/35 bg-[#10B981]/12 px-1.5 py-0.5 text-[10px] font-semibold text-[#10B981]">
+                    <span className="ml-2 rounded-md border border-[#0ECB81]/35 bg-[#0ECB81]/12 px-1.5 py-0.5 text-[10px] font-semibold text-[#0ECB81]">
                       CURRENT
                     </span>
                   )}
                 </div>
-                <div className="mt-0.5 truncate font-mono text-[11px] text-[#9CA3AF]">
+                <div className="mt-0.5 truncate font-mono text-[11px] text-[#848E9C]">
                   {s.userAgent ?? 'Browser session'} · Expires{' '}
                   {new Date(s.expiresAt).toLocaleDateString()}
                 </div>

@@ -268,8 +268,8 @@ export const OrderTicket = memo(function OrderTicket({
     >
       {/* Header */}
       <div className="mb-2 flex shrink-0 items-center justify-between">
-        <span className="text-xs font-bold text-[#F9FAFB]">Spot Order</span>
-        <span className="font-mono text-[10px] font-medium text-[#9CA3AF]">{pair.symbol}</span>
+        <span className="text-xs font-bold text-[#EAECEF]">Spot Order</span>
+        <span className="font-mono text-[10px] font-medium text-[#848E9C]">{pair.symbol}</span>
       </div>
 
       {/* Scrollable Inner Body */}
@@ -285,7 +285,7 @@ export const OrderTicket = memo(function OrderTicket({
                 type="button"
                 onClick={() => setSide(s)}
                 className={`relative rounded-lg py-1.5 text-xs font-bold transition-colors ${
-                  active ? 'text-white' : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
+                  active ? 'text-white' : 'text-[#848E9C] hover:text-[#EAECEF]'
                 }`}
               >
                 {active && (
@@ -306,7 +306,7 @@ export const OrderTicket = memo(function OrderTicket({
         </div>
 
         {/* Order Type */}
-        <div className="flex items-center border-b border-[#1F2937] pb-2">
+        <div className="flex items-center border-b border-[#2B3139] pb-2">
           <div className="flex gap-2">
             {[OrderType.LIMIT, OrderType.MARKET].map((t) => {
               const active = type === t;
@@ -316,7 +316,7 @@ export const OrderTicket = memo(function OrderTicket({
                   type="button"
                   onClick={() => setType(t)}
                   className={`relative px-2 py-1 font-mono text-[11px] font-bold transition-colors ${
-                    active ? 'text-[#F9FAFB]' : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
+                    active ? 'text-[#EAECEF]' : 'text-[#848E9C] hover:text-[#EAECEF]'
                   }`}
                 >
                   {active && (
@@ -335,8 +335,8 @@ export const OrderTicket = memo(function OrderTicket({
 
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-[#9CA3AF]">Avbl</span>
-            <span className="font-mono font-semibold tabular-nums text-[#F9FAFB]">
+            <span className="text-[#848E9C]">Avbl</span>
+            <span className="font-mono font-semibold tabular-nums text-[#EAECEF]">
               {availableDisplay}
             </span>
           </div>
@@ -344,7 +344,7 @@ export const OrderTicket = memo(function OrderTicket({
           {type === OrderType.LIMIT ? (
             <div>
               <div className="mb-1 flex items-center justify-between">
-                <label className="font-mono text-[10px] font-medium text-[#9CA3AF]">
+                <label className="font-mono text-[10px] font-medium text-[#848E9C]">
                   Price ({pair.quoteSymbol})
                 </label>
                 {(bbo.bidStr || bbo.midStr || bbo.askStr) && (
@@ -353,7 +353,7 @@ export const OrderTicket = memo(function OrderTicket({
                       <button
                         type="button"
                         onClick={() => setPrice(quantizeDown(bbo.bidStr!, pair.tickSize))}
-                        className="rounded border border-[#10B981]/35 bg-[#10B981]/10 px-1.5 py-0.5 text-[#10B981] transition hover:bg-[#10B981]/20"
+                        className="rounded border border-[#0ECB81]/35 bg-[#0ECB81]/10 px-1.5 py-0.5 text-[#0ECB81] transition hover:bg-[#0ECB81]/20"
                       >
                         Bid
                       </button>
@@ -362,7 +362,7 @@ export const OrderTicket = memo(function OrderTicket({
                       <button
                         type="button"
                         onClick={() => setPrice(bbo.midStr!)}
-                        className="rounded border border-[#6B7280]/40 bg-[#1F2937] px-1.5 py-0.5 text-[#F9FAFB] transition hover:border-[#F9FAFB]"
+                        className="rounded border border-[#5E6673]/40 bg-[#2B3139] px-1.5 py-0.5 text-[#EAECEF] transition hover:border-[#EAECEF]"
                       >
                         Mid
                       </button>
@@ -389,13 +389,13 @@ export const OrderTicket = memo(function OrderTicket({
               />
             </div>
           ) : (
-            <div className="glass-inset space-y-1 rounded-md px-3 py-2 font-mono text-[10px] leading-snug text-[#9CA3AF]">
+            <div className="glass-inset space-y-1 rounded-md px-3 py-2 font-mono text-[10px] leading-snug text-[#848E9C]">
               <div>
                 Market price · IOC against best resting{' '}
                 {side === OrderSide.BUY ? 'asks' : 'bids'}.
               </div>
               {marketExecutionEstimate?.ok && marketExecutionEstimate.avgFillPrice !== null && (
-                <div className="flex items-center justify-between border-t border-[#1F2937] pt-1">
+                <div className="flex items-center justify-between border-t border-[#2B3139] pt-1">
                   <span>
                     Est. Avg: ${formatPriceWithPrecision(marketExecutionEstimate.avgFillPrice, quotePrecision)}
                   </span>
@@ -403,7 +403,7 @@ export const OrderTicket = memo(function OrderTicket({
                     className={`font-semibold ${
                       marketExecutionEstimate.priceImpactPct > 1
                         ? 'text-[#F59E0B]'
-                        : 'text-[#10B981]'
+                        : 'text-[#0ECB81]'
                     }`}
                   >
                     Impact {marketExecutionEstimate.priceImpactPct.toFixed(2)}%
@@ -419,7 +419,7 @@ export const OrderTicket = memo(function OrderTicket({
           )}
 
           <div>
-            <label className="mb-1 block font-mono text-[10px] font-medium text-[#9CA3AF]">
+            <label className="mb-1 block font-mono text-[10px] font-medium text-[#848E9C]">
               Amount ({pair.baseSymbol})
             </label>
             <input
@@ -439,7 +439,7 @@ export const OrderTicket = memo(function OrderTicket({
                 type="button"
                 onClick={() => handlePercentClick(pct)}
                 disabled={!isAuthenticated}
-                className="min-h-[34px] rounded-md border border-[#1F2937] bg-[#050814] py-1 font-mono text-[10px] font-semibold text-[#9CA3AF] transition hover:border-[#6B7280] hover:text-[#F9FAFB] disabled:opacity-40"
+                className="min-h-[34px] rounded-md border border-[#2B3139] bg-[#0B0E11] py-1 font-mono text-[10px] font-semibold text-[#848E9C] transition hover:border-[#5E6673] hover:text-[#EAECEF] disabled:opacity-40"
               >
                 {pct}%
               </button>
@@ -448,8 +448,8 @@ export const OrderTicket = memo(function OrderTicket({
 
           <div className="glass-inset rounded-md px-3 py-2 font-mono text-[10px]">
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">Total</span>
-              <span className="font-semibold tabular-nums text-[#F9FAFB]">
+              <span className="text-[#848E9C]">Total</span>
+              <span className="font-semibold tabular-nums text-[#EAECEF]">
                 {estimatedNotional} {pair.quoteSymbol}
               </span>
             </div>
@@ -459,7 +459,7 @@ export const OrderTicket = memo(function OrderTicket({
             <div
               className={`rounded-md border px-3 py-2 text-xs ${
                 feedback.kind === 'ok'
-                  ? 'border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]'
+                  ? 'border-[#0ECB81]/35 bg-[#0ECB81]/10 text-[#0ECB81]'
                   : 'border-[#F6465D]/35 bg-[#F6465D]/10 text-[#F6465D]'
               }`}
             >
@@ -470,7 +470,7 @@ export const OrderTicket = memo(function OrderTicket({
       </div>
 
       {/* Pinned Bottom Action Area */}
-      <div className="mt-3 shrink-0 space-y-2 border-t border-[#1F2937] pt-3">
+      <div className="mt-3 shrink-0 space-y-2 border-t border-[#2B3139] pt-3">
         {isAuthenticated ? (
           <button
             type="button"
@@ -497,7 +497,7 @@ export const OrderTicket = memo(function OrderTicket({
             </Link>
             <Link
               to="/register"
-              className="flex min-h-[42px] items-center justify-center rounded-md border border-[#1F2937] bg-[#050814] text-xs font-semibold text-[#F9FAFB] transition hover:border-[#6B7280]"
+              className="flex min-h-[42px] items-center justify-center rounded-md border border-[#2B3139] bg-[#0B0E11] text-xs font-semibold text-[#EAECEF] transition hover:border-[#5E6673]"
             >
               Create Account
             </Link>

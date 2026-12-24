@@ -76,14 +76,14 @@ export function LiquidityPoolsPage() {
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Droplets className="h-5 w-5 text-[#F9FAFB]" />
-            <h1 className="text-xl font-bold text-[#F9FAFB]">Earn &amp; Liquidity Pools</h1>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#10B981]">
+            <Droplets className="h-5 w-5 text-[#EAECEF]" />
+            <h1 className="text-xl font-bold text-[#EAECEF]">Earn &amp; Liquidity Pools</h1>
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#0ECB81]/35 bg-[#0ECB81]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0ECB81]">
               <ShieldCheck className="h-3 w-3" />
               DeFiLlama Verified On-Chain Feed
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#9CA3AF]">
+          <p className="mt-1 text-xs text-[#848E9C]">
             Live multi-chain pool reserves, base vs. reward APY breakdowns, and impermanent loss
             risk indicators. Read-only analytics — zero fabricated TVL or yield estimates.
           </p>
@@ -92,7 +92,7 @@ export function LiquidityPoolsPage() {
         <button
           type="button"
           onClick={() => void refetch()}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1F2937] bg-[#050814] px-3 font-mono text-xs text-[#F9FAFB] hover:border-[#6B7280]"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3 font-mono text-xs text-[#EAECEF] hover:border-[#5E6673]"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`} />
           Refresh Pools
@@ -102,25 +102,25 @@ export function LiquidityPoolsPage() {
       {/* Summary KPI Strip */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <GlassPanel className="p-4">
-          <div className="font-mono text-[10px] uppercase text-[#6B7280]">Filtered TVL</div>
-          <div className="mt-1 font-mono text-xl font-bold text-[#F9FAFB]">
+          <div className="font-mono text-[10px] uppercase text-[#5E6673]">Filtered TVL</div>
+          <div className="mt-1 font-mono text-xl font-bold text-[#EAECEF]">
             {formatUsdCompact(totalTvl)}
           </div>
         </GlassPanel>
         <GlassPanel className="p-4">
-          <div className="font-mono text-[10px] uppercase text-[#6B7280]">Mean Total APY</div>
-          <div className="mt-1 flex items-center gap-1.5 font-mono text-xl font-bold text-[#10B981]">
+          <div className="font-mono text-[10px] uppercase text-[#5E6673]">Mean Total APY</div>
+          <div className="mt-1 flex items-center gap-1.5 font-mono text-xl font-bold text-[#0ECB81]">
             <TrendingUp className="h-4 w-4" />
             {avgApy.toFixed(2)}%
           </div>
         </GlassPanel>
         <GlassPanel className="p-4">
-          <div className="font-mono text-[10px] uppercase text-[#6B7280]">Active Protocols</div>
-          <div className="mt-1 font-mono text-xl font-bold text-[#F9FAFB]">{protocolCount}</div>
+          <div className="font-mono text-[10px] uppercase text-[#5E6673]">Active Protocols</div>
+          <div className="mt-1 font-mono text-xl font-bold text-[#EAECEF]">{protocolCount}</div>
         </GlassPanel>
         <GlassPanel className="p-4">
-          <div className="font-mono text-[10px] uppercase text-[#6B7280]">Matching Pools</div>
-          <div className="mt-1 font-mono text-xl font-bold text-[#F9FAFB]">{filtered.length}</div>
+          <div className="font-mono text-[10px] uppercase text-[#5E6673]">Matching Pools</div>
+          <div className="mt-1 font-mono text-xl font-bold text-[#EAECEF]">{filtered.length}</div>
         </GlassPanel>
       </div>
 
@@ -139,8 +139,8 @@ export function LiquidityPoolsPage() {
               onClick={() => setCategory(tab.id as PoolCategory)}
               className={`rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
                 category === tab.id
-                  ? 'border-[#F9FAFB] bg-[#1F2937] text-[#F9FAFB]'
-                  : 'border-[#1F2937] bg-[#050814] text-[#9CA3AF] hover:text-[#F9FAFB]'
+                  ? 'border-[#EAECEF] bg-[#2B3139] text-[#EAECEF]'
+                  : 'border-[#2B3139] bg-[#0B0E11] text-[#848E9C] hover:text-[#EAECEF]'
               }`}
             >
               {tab.label}
@@ -150,19 +150,19 @@ export function LiquidityPoolsPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#6B7280]" />
+            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#5E6673]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search pool or protocol..."
-              className="glass-input h-8 rounded-lg pl-8 pr-3 text-xs text-[#F9FAFB]"
+              className="glass-input h-8 rounded-lg pl-8 pr-3 text-xs text-[#EAECEF]"
             />
           </div>
           <select
             value={chainFilter}
             onChange={(e) => setChainFilter(e.target.value)}
-            className="glass-input h-8 rounded-lg px-2.5 font-mono text-xs text-[#F9FAFB]"
+            className="glass-input h-8 rounded-lg px-2.5 font-mono text-xs text-[#EAECEF]"
           >
             {chains.map((c) => (
               <option key={c} value={c}>
@@ -173,7 +173,7 @@ export function LiquidityPoolsPage() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="glass-input h-8 rounded-lg px-2.5 font-mono text-xs text-[#F9FAFB]"
+            className="glass-input h-8 rounded-lg px-2.5 font-mono text-xs text-[#EAECEF]"
           >
             <option value="tvl">Sort: TVL</option>
             <option value="apy">Sort: Total APY</option>
@@ -186,27 +186,27 @@ export function LiquidityPoolsPage() {
       <GlassPanel className="overflow-hidden">
         <div className="overflow-x-auto">
           {isLoading ? (
-            <div className="py-12 text-center font-mono text-xs text-[#6B7280]">
+            <div className="py-12 text-center font-mono text-xs text-[#5E6673]">
               Loading verified on-chain pools from DeFiLlama...
             </div>
           ) : isError ? (
-            <div className="space-y-2 py-12 text-center text-xs text-[#9CA3AF]">
+            <div className="space-y-2 py-12 text-center text-xs text-[#848E9C]">
               <div>Unable to reach DeFiLlama public yields API right now.</div>
               <button
                 type="button"
                 onClick={() => void refetch()}
-                className="rounded border border-[#6B7280]/50 bg-[#1F2937] px-3 py-1 font-mono text-[11px] text-[#F9FAFB]"
+                className="rounded border border-[#5E6673]/50 bg-[#2B3139] px-3 py-1 font-mono text-[11px] text-[#EAECEF]"
               >
                 Retry Feed
               </button>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="py-12 text-center text-xs text-[#6B7280]">
+            <div className="py-12 text-center text-xs text-[#5E6673]">
               No verified pools match the selected filters.
             </div>
           ) : (
             <table className="w-full text-left font-mono text-xs">
-              <thead className="border-b border-[#1F2937] bg-[#050814] text-[10px] uppercase text-[#6B7280]">
+              <thead className="border-b border-[#2B3139] bg-[#0B0E11] text-[10px] uppercase text-[#5E6673]">
                 <tr>
                   <th className="px-4 py-3">Pool</th>
                   <th className="px-4 py-3">Protocol</th>
@@ -219,40 +219,40 @@ export function LiquidityPoolsPage() {
                   <th className="px-4 py-3 text-center">IL Risk</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1F2937]/70">
+              <tbody className="divide-y divide-[#2B3139]/70">
                 {filtered.slice(0, 60).map((pool) => (
-                  <tr key={pool.pool} className="hover:bg-[#1F2937]/30">
-                    <td className="whitespace-nowrap px-4 py-3 font-bold text-[#F9FAFB]">
+                  <tr key={pool.pool} className="hover:bg-[#2B3139]/30">
+                    <td className="whitespace-nowrap px-4 py-3 font-bold text-[#EAECEF]">
                       {pool.symbol}
                     </td>
-                    <td className="px-4 py-3 text-[#9CA3AF]">{pool.project}</td>
+                    <td className="px-4 py-3 text-[#848E9C]">{pool.project}</td>
                     <td className="px-4 py-3">
-                      <span className="rounded border border-[#1F2937] bg-[#050814] px-2 py-0.5 text-[10px] text-[#F9FAFB]">
+                      <span className="rounded border border-[#2B3139] bg-[#0B0E11] px-2 py-0.5 text-[10px] text-[#EAECEF]">
                         {pool.chain}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right text-[#F9FAFB]">
+                    <td className="px-4 py-3 text-right text-[#EAECEF]">
                       {formatUsdCompact(pool.tvlUsd)}
                     </td>
-                    <td className="px-4 py-3 text-right text-[#9CA3AF]">
+                    <td className="px-4 py-3 text-right text-[#848E9C]">
                       {pool.apyBase != null ? `${pool.apyBase.toFixed(2)}%` : 'N/A'}
                     </td>
-                    <td className="px-4 py-3 text-right text-[#9CA3AF]">
+                    <td className="px-4 py-3 text-right text-[#848E9C]">
                       {pool.apyReward != null && pool.apyReward > 0
                         ? `${pool.apyReward.toFixed(2)}%`
                         : '—'}
                     </td>
-                    <td className="px-4 py-3 text-right font-bold text-[#10B981]">
+                    <td className="px-4 py-3 text-right font-bold text-[#0ECB81]">
                       {pool.apy.toFixed(2)}%
                     </td>
-                    <td className="px-4 py-3 text-right text-[#6B7280]">
+                    <td className="px-4 py-3 text-right text-[#5E6673]">
                       {pool.apyMean30d != null ? `${pool.apyMean30d.toFixed(2)}%` : 'N/A'}
                     </td>
                     <td className="px-4 py-3 text-center">
                       <span
                         className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                           pool.ilRisk === 'no'
-                            ? 'bg-[#10B981]/15 text-[#10B981]'
+                            ? 'bg-[#0ECB81]/15 text-[#0ECB81]'
                             : 'bg-[#F0B90B]/15 text-[#F0B90B]'
                         }`}
                       >

@@ -25,12 +25,12 @@ export const OrderBookPanel = memo(function OrderBookPanel({
   const maxBidTotal = bids.reduce((m, l) => Math.max(m, Number(l.total)), 0.000001);
 
   return (
-    <GlassPanel className="vx-contain flex min-h-[360px] flex-col overflow-hidden rounded-lg border border-[#1F2937] bg-[#101522]">
-      <div className="flex items-center justify-between border-b border-[#1F2937] px-3 py-2">
-        <span className="text-xs font-bold text-[#F9FAFB]">Order Book</span>
+    <GlassPanel className="vx-contain flex min-h-[360px] flex-col overflow-hidden rounded-lg border border-[#2B3139] bg-[#161A1E]">
+      <div className="flex items-center justify-between border-b border-[#2B3139] px-3 py-2">
+        <span className="text-xs font-bold text-[#EAECEF]">Order Book</span>
       </div>
 
-      <div className="grid grid-cols-3 border-b border-[#1F2937] bg-[#050814] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#6B7280]">
+      <div className="grid grid-cols-3 border-b border-[#2B3139] bg-[#0B0E11] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#5E6673]">
             <span>Price ({quoteSymbol})</span>
             <span className="text-right">Size ({baseSymbol})</span>
             <span className="text-right">Total</span>
@@ -39,7 +39,7 @@ export const OrderBookPanel = memo(function OrderBookPanel({
           {/* Asks */}
           <div className="flex flex-1 flex-col justify-end overflow-y-auto py-0.5">
             {asks.length === 0 ? (
-              <div className="my-auto px-3 py-4 text-center font-mono text-[11px] text-[#6B7280]">
+              <div className="my-auto px-3 py-4 text-center font-mono text-[11px] text-[#5E6673]">
                 No resting asks
               </div>
             ) : (
@@ -50,7 +50,7 @@ export const OrderBookPanel = memo(function OrderBookPanel({
                     key={`ask-${level.price}`}
                     type="button"
                     onClick={() => onSelectPrice(level.price)}
-                    className="relative grid w-full grid-cols-3 px-3 py-[3px] text-left font-mono text-[11px] tabular-nums transition-colors hover:bg-[#1F2937]/60"
+                    className="relative grid w-full grid-cols-3 px-3 py-[3px] text-left font-mono text-[11px] tabular-nums transition-colors hover:bg-[#2B3139]/60"
                   >
                     <span
                       className="pointer-events-none absolute inset-y-0 right-0 origin-right bg-[#F6465D]/15 transition-transform duration-150"
@@ -59,8 +59,8 @@ export const OrderBookPanel = memo(function OrderBookPanel({
                     <span className="relative font-semibold text-[#F6465D]">
                       {formatPriceWithPrecision(level.price, quotePrecision)}
                     </span>
-                    <span className="relative text-right text-[#F9FAFB]">{level.quantity}</span>
-                    <span className="relative text-right text-[#9CA3AF]">{level.total}</span>
+                    <span className="relative text-right text-[#EAECEF]">{level.quantity}</span>
+                    <span className="relative text-right text-[#848E9C]">{level.total}</span>
                   </button>
                 );
               })
@@ -68,7 +68,7 @@ export const OrderBookPanel = memo(function OrderBookPanel({
           </div>
 
           {/* Spread & Clickable Mid Price */}
-          <div className="mx-2 my-1 flex items-center justify-between rounded-md border border-[#1F2937] bg-[#050814] px-2.5 py-1 font-mono text-[11px]">
+          <div className="mx-2 my-1 flex items-center justify-between rounded-md border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[11px]">
             {(() => {
               const bestBid = Number(bids[0]?.price ?? 0);
               const bestAsk = Number(book?.asks?.[0]?.price ?? 0);
@@ -86,13 +86,13 @@ export const OrderBookPanel = memo(function OrderBookPanel({
                       if (mid !== null) onSelectPrice(mid.toFixed(quotePrecision));
                     }}
                     title="Click to populate Limit price with book Mid price"
-                    className="font-semibold tabular-nums text-[#F9FAFB] transition hover:underline disabled:text-[#6B7280] disabled:no-underline"
+                    className="font-semibold tabular-nums text-[#EAECEF] transition hover:underline disabled:text-[#5E6673] disabled:no-underline"
                   >
                     {mid !== null
                       ? `Mid $${formatPriceWithPrecision(mid, quotePrecision)}`
                       : 'Spread'}
                   </button>
-                  <span className="tabular-nums text-[#9CA3AF]">
+                  <span className="tabular-nums text-[#848E9C]">
                     {book?.spread
                       ? `${formatPriceWithPrecision(book.spread, quotePrecision)}${
                           spreadPct !== null ? ` (${spreadPct.toFixed(2)}%)` : ''
@@ -107,7 +107,7 @@ export const OrderBookPanel = memo(function OrderBookPanel({
           {/* Bids */}
           <div className="flex flex-1 flex-col justify-start overflow-y-auto py-0.5">
             {bids.length === 0 ? (
-              <div className="my-auto px-3 py-4 text-center font-mono text-[11px] text-[#6B7280]">
+              <div className="my-auto px-3 py-4 text-center font-mono text-[11px] text-[#5E6673]">
                 No resting bids
               </div>
             ) : (
@@ -118,17 +118,17 @@ export const OrderBookPanel = memo(function OrderBookPanel({
                     key={`bid-${level.price}`}
                     type="button"
                     onClick={() => onSelectPrice(level.price)}
-                    className="relative grid w-full grid-cols-3 px-3 py-[3px] text-left font-mono text-[11px] tabular-nums transition-colors hover:bg-[#1F2937]/60"
+                    className="relative grid w-full grid-cols-3 px-3 py-[3px] text-left font-mono text-[11px] tabular-nums transition-colors hover:bg-[#2B3139]/60"
                   >
                     <span
-                      className="pointer-events-none absolute inset-y-0 right-0 origin-right bg-[#10B981]/15 transition-transform duration-150"
+                      className="pointer-events-none absolute inset-y-0 right-0 origin-right bg-[#0ECB81]/15 transition-transform duration-150"
                       style={{ width: '100%', transform: `scaleX(${ratio})` }}
                     />
-                    <span className="relative font-semibold text-[#10B981]">
+                    <span className="relative font-semibold text-[#0ECB81]">
                       {formatPriceWithPrecision(level.price, quotePrecision)}
                     </span>
-                    <span className="relative text-right text-[#F9FAFB]">{level.quantity}</span>
-                    <span className="relative text-right text-[#9CA3AF]">{level.total}</span>
+                    <span className="relative text-right text-[#EAECEF]">{level.quantity}</span>
+                    <span className="relative text-right text-[#848E9C]">{level.total}</span>
                   </button>
                 );
               })

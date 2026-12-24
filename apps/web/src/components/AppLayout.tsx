@@ -8,11 +8,11 @@ import {
   Bell,
   Briefcase,
   CandlestickChart as ChartIcon,
+  ChevronDown,
   Droplets,
   Globe,
   History,
   KeyRound,
-  LayoutDashboard,
   LogOut,
   Menu,
   Network,
@@ -22,10 +22,15 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ExchangerLogo } from './ExchangerLogo';
-import { exchangeApi, getWsBaseUrl } from '../lib/exchange-api';
+import {
+  exchangeApi,
+  formatPriceWithPrecision,
+  getWsBaseUrl,
+  resolveQuotePrecision,
+} from '../lib/exchange-api';
 import { useAuth } from '../lib/auth-context';
 import { useExchangeSocket } from '../lib/realtime-socket';
 import { shortenWalletAddress, useWeb3Wallet } from '../lib/web3-wallet-context';
@@ -34,17 +39,20 @@ export interface ExchangeOutletContext {
   wsConnected: boolean;
 }
 
-interface NavItem {
+interface SubMenuItem {
   to: string;
   label: string;
+  desc: string;
   icon: typeof Globe;
-  match?: (pathname: string, search: string) => boolean;
   badge?: string;
 }
 
-interface NavGroup {
-  title: string;
-  items: NavItem[];
+interface TopNavMenu {
+  key: string;
+  label: string;
+  to?: string;
+  items?: SubMenuItem[];
+  match: (pathname: string) => boolean;
 }
 
 const ADMIN_CONSOLE_URL =
@@ -54,127 +62,65 @@ const ADMIN_CONSOLE_URL =
     ? 'http://127.0.0.1:5174'
     : '');
 
-const NAV_GROUPS: NavGroup[] = [
+const TOP_MENUS: TopNavMenu[] = [
   {
-    title: 'TRADE',
+    key: 'markets',
+    label: 'Markets',
+    to: '/markets',
+    match: (p) => p.startsWith('/markets'),
+  },
+  {
+    key: 'trade',
+    label: 'Trade',
+    match: (p) => p.startsWith('/trade') || p.startsWith('/exchange') || p === '/exchanger' || p === '/convert' || p === '/trading-history',
     items: [
-      { to: '/', label: 'Overview', icon: LayoutDashboard, match: (p) => p === '/' },
-      { to: '/exchange/BTC-USDT', label: 'Exchange', icon: ArrowLeftRight, match: (p) => p.startsWith('/exchange') },
-      { to: '/trade/BTC-USDT', label: 'Spot', icon: ChartIcon, match: (p) => p.startsWith('/trade') },
-      { to: '/margin', label: 'Margin', icon: Activity, badge: 'SIM', match: (p) => p === '/margin' },
-      { to: '/markets', label: 'Markets', icon: Globe, match: (p) => p.startsWith('/markets') },
+      { to: '/exchange/BTC-USDT', label: 'Dual Exchange', desc: 'Binance/Bybit buy & sell spot view', icon: ArrowLeftRight },
+      { to: '/trade/BTC-USDT', label: 'Spot Terminal', desc: 'Pro order book, chart & limit orders', icon: ChartIcon },
+      { to: '/exchanger', label: 'Convert', desc: 'Instant pair swap with live quotes', icon: ArrowLeftRight },
+      { to: '/trading-history', label: 'Order & Trade History', desc: 'Executed fills and historical orders', icon: History },
     ],
   },
   {
-    title: 'WEB3',
+    key: 'futures',
+    label: 'Derivatives',
+    match: (p) => p.startsWith('/margin'),
     items: [
-      { to: '/wallet', label: 'Wallet', icon: Wallet, match: (p, s) => p === '/wallet' && !s.includes('tab=') },
-      { to: '/exchanger', label: 'Swap', icon: ArrowLeftRight, match: (p) => p === '/exchanger' || p === '/convert' },
-      { to: '/dex', label: 'DEX Aggregator', icon: Network, match: (p) => p === '/dex' },
-      { to: '/liquidity', label: 'Earn & Pools', icon: Droplets, match: (p) => p === '/liquidity' },
+      { to: '/margin', label: 'USDT-M Perpetuals', desc: 'Isolated / Cross simulator up to 25x', icon: Activity, badge: 'SIM' },
     ],
   },
   {
-    title: 'ASSETS',
+    key: 'earn',
+    label: 'Earn',
+    to: '/liquidity',
+    match: (p) => p.startsWith('/liquidity'),
+  },
+  {
+    key: 'web3',
+    label: 'Web3',
+    match: (p) => p.startsWith('/dex'),
     items: [
-      { to: '/portfolio', label: 'Portfolio', icon: Briefcase, match: (p) => p.startsWith('/portfolio') },
-      { to: '/wallet?tab=deposit', label: 'Deposit', icon: ArrowDownToLine, match: (p, s) => p === '/wallet' && s.includes('tab=deposit') },
-      { to: '/wallet?tab=withdraw', label: 'Withdraw', icon: ArrowUpFromLine, match: (p, s) => p === '/wallet' && s.includes('tab=withdraw') },
-      { to: '/wallet?tab=history', label: 'Transaction History', icon: History, match: (p, s) => p === '/wallet' && s.includes('tab=history') },
-      { to: '/trading-history', label: 'Trading History', icon: History, match: (p) => p === '/trading-history' },
+      { to: '/dex', label: 'DEX Aggregator', desc: 'Live ParaSwap v5 multi-chain quotes', icon: Network, badge: 'LIVE' },
+      { to: '/liquidity', label: 'Liquidity Pools', desc: 'DeFiLlama verified on-chain APY', icon: Droplets },
     ],
   },
   {
-    title: 'ACCOUNT',
+    key: 'assets',
+    label: 'Assets',
+    match: (p) => p.startsWith('/portfolio') || p.startsWith('/wallet'),
     items: [
-      { to: '/api-management', label: 'API Management', icon: KeyRound, match: (p) => p === '/api-management' },
-      { to: '/settings', label: 'Security', icon: Shield, match: (p) => p === '/settings' },
-      { to: '/settings#profile', label: 'Profile', icon: User, match: () => false },
+      { to: '/portfolio', label: 'Portfolio Overview', desc: 'Balances, allocation & P&L', icon: Briefcase },
+      { to: '/wallet?tab=deposit', label: 'Deposit', desc: 'Simulated fiat/crypto funding', icon: ArrowDownToLine },
+      { to: '/wallet?tab=withdraw', label: 'Withdraw', desc: 'Validated withdrawal requests', icon: ArrowUpFromLine },
+      { to: '/wallet?tab=history', label: 'Transaction History', desc: 'Auditable ledger activity', icon: History },
     ],
+  },
+  {
+    key: 'api',
+    label: 'API',
+    to: '/api-management',
+    match: (p) => p.startsWith('/api-management'),
   },
 ];
-
-function SidebarContent({
-  isAdmin,
-  onNavigate,
-}: {
-  isAdmin: boolean;
-  onNavigate?: () => void;
-}) {
-  const location = useLocation();
-
-  return (
-    <div className="flex h-full flex-col justify-between overflow-y-auto px-3 py-4">
-      <div className="space-y-5">
-        {NAV_GROUPS.map((group) => (
-          <div key={group.title}>
-            <div className="mb-1.5 px-2.5 font-mono text-[10px] font-semibold tracking-wider text-[#6B7280]">
-              {group.title}
-            </div>
-            <div className="space-y-0.5">
-              {group.items.map(({ to, label, icon: Icon, match, badge }) => {
-                const active = match ? match(location.pathname, location.search) : location.pathname === to;
-                return (
-                  <NavLink
-                    key={to}
-                    to={to}
-                    onClick={onNavigate}
-                    className={`flex min-h-[44px] items-center justify-between rounded-md px-2.5 py-2 text-xs font-medium transition-colors lg:min-h-0 ${
-                      active
-                        ? 'bg-[#1F2937] text-[#F9FAFB]'
-                        : 'text-[#9CA3AF] hover:bg-[#1F2937]/60 hover:text-[#F9FAFB]'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5 truncate">
-                      <Icon className="h-3.5 w-3.5 shrink-0" />
-                      <span className="truncate">{label}</span>
-                    </span>
-                    {badge && (
-                      <span
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[9px] font-semibold ${
-                          active
-                            ? 'border-[#6B7280]/50 bg-[#101522] text-[#F9FAFB]'
-                            : 'border-[#1F2937] bg-[#050814] text-[#6B7280]'
-                        }`}
-                      >
-                        {badge}
-                      </span>
-                    )}
-                  </NavLink>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-
-        {isAdmin && ADMIN_CONSOLE_URL && (
-          <div>
-            <div className="mb-1.5 px-2.5 font-mono text-[10px] font-semibold tracking-wider text-[#F9FAFB]">
-              ADMIN
-            </div>
-            <a
-              href={ADMIN_CONSOLE_URL}
-              target="_blank"
-              rel="noreferrer"
-              onClick={onNavigate}
-              className="flex items-center gap-2.5 rounded-md border border-[#6B7280]/40 bg-[#1F2937] px-2.5 py-2 text-xs font-semibold text-[#F9FAFB] transition-colors hover:border-[#F9FAFB]"
-            >
-              <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
-              <span>Admin Dashboard</span>
-            </a>
-          </div>
-        )}
-      </div>
-
-      <div className="mt-6 rounded-md border border-[#1F2937] bg-[#050814] p-3 text-[10px] leading-relaxed text-[#6B7280]">
-        <div className="font-mono font-semibold text-[#F9FAFB]">PAPER / TESTNET MODE</div>
-        <div className="mt-1">
-          Simulated trading and read-only market feeds only. No real funds or custody.
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function AppLayout() {
   const { user, isAuthenticated, logout } = useAuth();
@@ -182,7 +128,11 @@ export function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const navRef = useRef<HTMLDivElement | null>(null);
 
   const isAdmin = Boolean(
     user?.roles?.some((r) => r === RoleType.ADMIN || r === RoleType.SUPER_ADMIN),
@@ -193,16 +143,39 @@ export function AppLayout() {
   const { connected: wsConnected } = useExchangeSocket(activeTradeSymbol, isAuthenticated);
 
   useEffect(() => {
+    setOpenDropdown(null);
+    setUserMenuOpen(false);
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+        setUserMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setUserMenuOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!mobileMenuOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileMenuOpen]);
 
@@ -213,6 +186,17 @@ export function AppLayout() {
     refetchInterval: 20000,
   });
 
+  const { data: pairs = [] } = useQuery({
+    queryKey: ['trading-pairs'],
+    queryFn: exchangeApi.getTradingPairs,
+  });
+
+  const { data: tickers = [] } = useQuery({
+    queryKey: ['tickers'],
+    queryFn: exchangeApi.getTickers,
+    refetchInterval: 15000,
+  });
+
   const handleLogout = async () => {
     await logout();
     queryClient.clear();
@@ -220,66 +204,129 @@ export function AppLayout() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#050814] text-[#F9FAFB]">
-      {/* Top Header */}
-      <header className="glass-header sticky top-0 z-30 h-14">
-        <div className="flex h-full items-center justify-between gap-3 px-4 sm:px-5">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center rounded-md border border-[#1F2937] bg-[#050814] text-[#F9FAFB] transition-colors hover:border-[#6B7280] lg:hidden"
-              aria-label="Toggle navigation"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
+    <div className="flex min-h-screen flex-col bg-[#0B0E11] text-[#EAECEF]">
+      {/* Authentic Binance / Bybit Full-Width Horizontal Topbar */}
+      <header
+        ref={navRef}
+        className="sticky top-0 z-40 h-14 border-b border-[#2B3139] bg-[#181A20]/95 backdrop-blur"
+      >
+        <div className="flex h-full items-center justify-between gap-3 px-3 sm:px-5">
+          {/* Left: Logo + Horizontal Mega Nav */}
+          <div className="flex min-w-0 items-center gap-5">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                className="flex h-9 w-9 items-center justify-center rounded-md border border-[#2B3139] bg-[#0B0E11] text-[#EAECEF] hover:border-[#F0B90B] lg:hidden"
+                aria-label="Toggle navigation"
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </button>
 
-            <Link to="/" className="flex items-center gap-2">
-              <ExchangerLogo size="md" />
-              <span className="hidden rounded border border-[#1F2937] bg-[#050814] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#6B7280] sm:inline-block">
-                DEV
-              </span>
-            </Link>
+              <Link to="/" className="flex shrink-0 items-center gap-2">
+                <ExchangerLogo size="md" />
+              </Link>
+            </div>
+
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+              {TOP_MENUS.map((menu) => {
+                const active = menu.match(location.pathname);
+                if (menu.to && !menu.items) {
+                  return (
+                    <NavLink
+                      key={menu.key}
+                      to={menu.to}
+                      className={`rounded-md px-3 py-2 text-[13px] font-medium transition-colors ${
+                        active
+                          ? 'text-[#F0B90B]'
+                          : 'text-[#EAECEF] hover:text-[#F0B90B]'
+                      }`}
+                    >
+                      {menu.label}
+                    </NavLink>
+                  );
+                }
+
+                const isOpen = openDropdown === menu.key;
+                return (
+                  <div
+                    key={menu.key}
+                    className="relative"
+                    onMouseEnter={() => setOpenDropdown(menu.key)}
+                    onMouseLeave={() => setOpenDropdown((cur) => (cur === menu.key ? null : cur))}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenDropdown((cur) => (cur === menu.key ? null : menu.key))}
+                      className={`inline-flex items-center gap-1 rounded-md px-3 py-2 text-[13px] font-medium transition-colors ${
+                        active || isOpen
+                          ? 'text-[#F0B90B]'
+                          : 'text-[#EAECEF] hover:text-[#F0B90B]'
+                      }`}
+                    >
+                      <span>{menu.label}</span>
+                      <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    </button>
+
+                    {isOpen && menu.items && (
+                      <div className="absolute left-0 top-full z-50 w-72 pt-1.5">
+                        <div className="rounded-xl border border-[#2B3139] bg-[#1E2329] p-2 shadow-2xl">
+                          {menu.items.map(({ to, label, desc, icon: Icon, badge }) => (
+                            <Link
+                              key={to}
+                              to={to}
+                              onClick={() => setOpenDropdown(null)}
+                              className="flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[#2B3139]/70"
+                            >
+                              <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#0B0E11] text-[#F0B90B]">
+                                <Icon className="h-3.5 w-3.5" />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center gap-2 text-[13px] font-semibold text-[#EAECEF]">
+                                  <span>{label}</span>
+                                  {badge && (
+                                    <span className="rounded bg-[#F0B90B]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#F0B90B]">
+                                      {badge}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="mt-0.5 text-[11px] text-[#848E9C]">{desc}</div>
+                              </div>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div
-              className={`hidden items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[10px] sm:inline-flex ${
-                wsConnected
-                  ? 'border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]'
-                  : !getWsBaseUrl()
-                    ? 'border-[#6B7280]/40 bg-[#050814] text-[#9CA3AF]'
-                    : 'border-[#1F2937] bg-[#050814] text-[#6B7280]'
-              }`}
+          {/* Right: Deposit CTA, Wallet, Notifications, Profile */}
+          <div className="flex shrink-0 items-center gap-2">
+            <Link
+              to="/wallet?tab=deposit"
+              className="hidden h-8 items-center gap-1.5 rounded-md bg-[#F0B90B] px-3.5 text-xs font-bold text-[#0B0E11] transition-colors hover:bg-[#FCD535] sm:inline-flex"
             >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  wsConnected ? 'bg-[#10B981]' : !getWsBaseUrl() ? 'bg-[#10B981]/70' : 'bg-[#6B7280]'
-                }`}
-              />
-              <span>
-                {wsConnected
-                  ? 'Stream Connected'
-                  : !getWsBaseUrl()
-                    ? 'Public Feed'
-                    : 'Disconnected'}
-              </span>
-            </div>
+              <ArrowDownToLine className="h-3.5 w-3.5" />
+              Deposit
+            </Link>
 
             <button
               type="button"
               onClick={openWalletModal}
               className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 font-mono text-[11px] font-semibold transition-colors ${
                 web3Wallet
-                  ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#10B981] hover:border-[#10B981]'
-                  : 'border-[#6B7280]/40 bg-[#050814] text-[#F9FAFB] hover:border-[#F9FAFB]'
+                  ? 'border-[#0ECB81]/50 bg-[#0ECB81]/10 text-[#0ECB81] hover:border-[#0ECB81]'
+                  : 'border-[#2B3139] bg-[#0B0E11] text-[#EAECEF] hover:border-[#F0B90B]'
               }`}
-              title={web3Wallet ? `Connected: ${web3Wallet.walletName} (${web3Wallet.chainName})` : 'Connect EVM, Solana, or Bitcoin wallet'}
+              title={web3Wallet ? `Connected: ${web3Wallet.walletName}` : 'Connect Web3 Wallet'}
             >
               <Wallet className="h-3.5 w-3.5 shrink-0" />
-              <span className="hidden sm:inline">
-                {web3Wallet ? shortenWalletAddress(web3Wallet.address) : 'Connect Wallet'}
+              <span className="hidden md:inline">
+                {web3Wallet ? shortenWalletAddress(web3Wallet.address) : 'Wallet'}
               </span>
             </button>
 
@@ -287,48 +334,91 @@ export function AppLayout() {
               <>
                 <Link
                   to="/notifications"
-                  className="relative flex h-8 w-8 items-center justify-center rounded-md border border-[#1F2937] bg-[#050814] text-[#F9FAFB] transition-colors hover:border-[#6B7280]"
-                  title="Notifications"
+                  className="relative flex h-8 w-8 items-center justify-center rounded-md border border-[#2B3139] bg-[#0B0E11] text-[#EAECEF] transition-colors hover:border-[#F0B90B]"
                   aria-label="Notifications"
                 >
                   <Bell className="h-3.5 w-3.5" />
                   {(notifData?.unreadCount ?? 0) > 0 && (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F9FAFB] px-1 font-mono text-[10px] font-bold text-[#050814]">
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F6465D] px-1 font-mono text-[10px] font-bold text-white">
                       {notifData!.unreadCount}
                     </span>
                   )}
                 </Link>
 
-                <Link
-                  to="/settings"
-                  className="hidden h-8 items-center gap-2 rounded-md border border-[#1F2937] bg-[#050814] px-2.5 font-mono text-xs text-[#F9FAFB] transition-colors hover:border-[#6B7280] sm:flex"
-                >
-                  <User className="h-3.5 w-3.5 text-[#9CA3AF]" />
-                  <span className="max-w-[120px] truncate">{user?.username}</span>
-                </Link>
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setUserMenuOpen((v) => !v)}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#2B3139] bg-[#0B0E11] px-2.5 text-xs font-medium text-[#EAECEF] transition-colors hover:border-[#F0B90B]"
+                  >
+                    <User className="h-3.5 w-3.5 text-[#F0B90B]" />
+                    <span className="hidden max-w-[100px] truncate sm:inline">{user?.username}</span>
+                    <ChevronDown className="h-3 w-3 text-[#848E9C]" />
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => void handleLogout()}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#1F2937] bg-[#050814] px-2.5 text-xs font-medium text-[#9CA3AF] transition-colors hover:border-[#6B7280] hover:text-[#F9FAFB]"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Sign Out</span>
-                </button>
+                  {userMenuOpen && (
+                    <div className="absolute right-0 top-full z-50 mt-1.5 w-52 rounded-xl border border-[#2B3139] bg-[#1E2329] p-1.5 shadow-2xl">
+                      <div className="border-b border-[#2B3139] px-3 py-2">
+                        <div className="truncate text-xs font-bold text-[#EAECEF]">{user?.username}</div>
+                        <div className="truncate font-mono text-[10px] text-[#848E9C]">{user?.email}</div>
+                      </div>
+                      <Link
+                        to="/portfolio"
+                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-[#EAECEF] hover:bg-[#2B3139]"
+                      >
+                        <Briefcase className="h-3.5 w-3.5 text-[#848E9C]" />
+                        Assets &amp; Portfolio
+                      </Link>
+                      <Link
+                        to="/settings"
+                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-[#EAECEF] hover:bg-[#2B3139]"
+                      >
+                        <Shield className="h-3.5 w-3.5 text-[#848E9C]" />
+                        Security &amp; 2FA
+                      </Link>
+                      <Link
+                        to="/api-management"
+                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-[#EAECEF] hover:bg-[#2B3139]"
+                      >
+                        <KeyRound className="h-3.5 w-3.5 text-[#848E9C]" />
+                        API Management
+                      </Link>
+                      {isAdmin && ADMIN_CONSOLE_URL && (
+                        <a
+                          href={ADMIN_CONSOLE_URL}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-[#F0B90B] hover:bg-[#2B3139]"
+                        >
+                          <ShieldAlert className="h-3.5 w-3.5" />
+                          Admin Console
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => void handleLogout()}
+                        className="mt-1 flex w-full items-center gap-2 rounded-lg border-t border-[#2B3139] px-3 py-2 text-left text-xs text-[#F6465D] hover:bg-[#2B3139]"
+                      >
+                        <LogOut className="h-3.5 w-3.5" />
+                        Log Out
+                      </button>
+                    </div>
+                  )}
+                </div>
               </>
             ) : (
               <>
                 <Link
                   to="/login"
-                  className="inline-flex h-8 items-center rounded-md border border-[#6B7280]/40 bg-[#101522] px-3 text-xs font-semibold text-[#F9FAFB] transition-colors hover:border-[#F9FAFB]"
+                  className="inline-flex h-8 items-center rounded-md px-3 text-xs font-semibold text-[#EAECEF] hover:text-[#F0B90B]"
                 >
                   Log In
                 </Link>
                 <Link
                   to="/register"
-                  className="vx-btn-gold inline-flex h-8 items-center rounded-md px-3.5 text-xs"
+                  className="inline-flex h-8 items-center rounded-md bg-[#F0B90B] px-3.5 text-xs font-bold text-[#0B0E11] hover:bg-[#FCD535]"
                 >
-                  Register
+                  Sign Up
                 </Link>
               </>
             )}
@@ -336,35 +426,102 @@ export function AppLayout() {
         </div>
       </header>
 
-      <div className="flex flex-1">
-        {/* Desktop 224px Sidebar */}
-        <aside className="hidden w-56 shrink-0 border-r border-[#1F2937] bg-[#101522] lg:block">
-          <div className="sticky top-14 h-[calc(100vh-3.5rem)]">
-            <SidebarContent isAdmin={isAdmin} />
-          </div>
-        </aside>
+      {/* Mobile Drawer Navigation */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-x-0 bottom-0 top-14 z-50 lg:hidden">
+          <div
+            className="absolute inset-0 bg-black/70"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+          <aside className="absolute bottom-0 left-0 top-0 w-72 max-w-[85vw] overflow-y-auto border-r border-[#2B3139] bg-[#181A20] p-4">
+            <div className="space-y-4">
+              {TOP_MENUS.map((menu) => (
+                <div key={menu.key} className="space-y-1">
+                  {menu.to && !menu.items ? (
+                    <Link
+                      to={menu.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#EAECEF] hover:bg-[#2B3139] hover:text-[#F0B90B]"
+                    >
+                      {menu.label}
+                    </Link>
+                  ) : (
+                    <>
+                      <div className="px-3 pt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#848E9C]">
+                        {menu.label}
+                      </div>
+                      {menu.items?.map(({ to, label, icon: Icon }) => (
+                        <Link
+                          key={to}
+                          to={to}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-[#EAECEF] hover:bg-[#2B3139] hover:text-[#F0B90B]"
+                        >
+                          <Icon className="h-4 w-4 text-[#F0B90B]" />
+                          {label}
+                        </Link>
+                      ))}
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
+          </aside>
+        </div>
+      )}
 
-        {/* Mobile Drawer Sidebar */}
-        {mobileMenuOpen && (
-          <div className="fixed inset-x-0 bottom-0 top-14 z-40 lg:hidden">
-            <div
-              className="absolute inset-0 bg-[#050814]/75"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-hidden="true"
-            />
-            <aside className="absolute bottom-0 left-0 top-0 w-64 max-w-[85vw] border-r border-[#1F2937] bg-[#101522]">
-              <SidebarContent isAdmin={isAdmin} onNavigate={() => setMobileMenuOpen(false)} />
-            </aside>
-          </div>
-        )}
+      {/* Edge-to-Edge Main Workspace (Zero wasted left sidebar!) */}
+      <main className="min-w-0 flex-1 bg-[#0B0E11] pb-9">
+        <div className={`ex-container ${isWideWorkspace ? 'ex-container-wide' : ''}`}>
+          <Outlet context={{ wsConnected } satisfies ExchangeOutletContext} />
+        </div>
+      </main>
 
-        {/* Centered Workspace */}
-        <main className="min-w-0 flex-1 bg-[#050814]">
-          <div className={`ex-container ${isWideWorkspace ? 'ex-container-wide' : ''}`}>
-            <Outlet context={{ wsConnected } satisfies ExchangeOutletContext} />
-          </div>
-        </main>
-      </div>
+      {/* Binance-Style Sticky Bottom Live Ticker Status Bar */}
+      <footer className="fixed bottom-0 left-0 right-0 z-30 flex h-8 items-center justify-between gap-4 border-t border-[#2B3139] bg-[#161A1E] px-3 font-mono text-[10px]">
+        <div className="flex shrink-0 items-center gap-2">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              wsConnected ? 'bg-[#0ECB81]' : !getWsBaseUrl() ? 'bg-[#0ECB81]' : 'bg-[#F0B90B]'
+            }`}
+          />
+          <span className={wsConnected ? 'text-[#0ECB81]' : 'text-[#848E9C]'}>
+            {wsConnected
+              ? 'Stable Connection'
+              : !getWsBaseUrl()
+                ? 'Public Live Feed'
+                : 'Reconnecting...'}
+          </span>
+          <span className="hidden text-[#5E6673] sm:inline">|</span>
+          <span className="hidden text-[#848E9C] sm:inline">Paper Trading Simulation</span>
+        </div>
+
+        <div className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap">
+          {tickers.slice(0, 5).map((t) => {
+            const pair = pairs.find((p) => p.symbol === t.symbol);
+            const precision = resolveQuotePrecision(pair);
+            const pct = Number(t.priceChangePercent24h);
+            const up = pct >= 0;
+            return (
+              <Link
+                key={t.symbol}
+                to={`/exchange/${t.symbol.replace('/', '-')}`}
+                className="inline-flex shrink-0 items-center gap-1.5 hover:opacity-80"
+              >
+                <span className="font-semibold text-[#EAECEF]">{t.symbol}</span>
+                <span className={up ? 'text-[#0ECB81]' : 'text-[#F6465D]'}>
+                  {up ? '+' : ''}
+                  {pct.toFixed(2)}%
+                </span>
+                <span className="tabular-nums text-[#848E9C]">
+                  {Number(t.lastPrice) > 0 ? `$${formatPriceWithPrecision(t.lastPrice, precision)}` : '—'}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </footer>
     </div>
   );
 }

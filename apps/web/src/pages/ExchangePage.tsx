@@ -234,34 +234,34 @@ export function ExchangePage() {
   return (
     <div className="mx-auto w-full space-y-4">
       {/* Market Header + Pair Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#1F2937] bg-[#101522] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#2B3139] bg-[#161A1E] px-4 py-3">
         <div className="flex flex-wrap items-center gap-4">
           <div ref={menuRef} className="relative">
             <button
               type="button"
               onClick={() => setPairMenuOpen((v) => !v)}
-              className="flex items-center gap-2 rounded-md border border-[#1F2937] bg-[#050814] px-3 py-2 text-left transition-colors hover:border-[#6B7280]"
+              className="flex items-center gap-2 rounded-md border border-[#2B3139] bg-[#0B0E11] px-3 py-2 text-left transition-colors hover:border-[#5E6673]"
               aria-expanded={pairMenuOpen}
             >
               <div>
-                <div className="font-mono text-sm font-bold text-[#F9FAFB]">{activeSymbol}</div>
-                <div className="font-mono text-[10px] text-[#6B7280]">Spot Exchange</div>
+                <div className="font-mono text-sm font-bold text-[#EAECEF]">{activeSymbol}</div>
+                <div className="font-mono text-[10px] text-[#5E6673]">Spot Exchange</div>
               </div>
               <ChevronDown
-                className={`h-4 w-4 text-[#6B7280] transition-transform ${pairMenuOpen ? 'rotate-180' : ''}`}
+                className={`h-4 w-4 text-[#5E6673] transition-transform ${pairMenuOpen ? 'rotate-180' : ''}`}
               />
             </button>
 
             {pairMenuOpen && (
-              <div className="absolute left-0 top-full z-40 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-lg border border-[#1F2937] bg-[#101522] p-2 shadow-xl">
+              <div className="absolute left-0 top-full z-40 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-lg border border-[#2B3139] bg-[#161A1E] p-2 shadow-xl">
                 <div className="relative mb-2">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]" />
+                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5E6673]" />
                   <input
                     type="text"
                     value={pairSearch}
                     onChange={(e) => setPairSearch(e.target.value)}
                     placeholder="Search pair (e.g. BTC, ETH)..."
-                    className="w-full rounded-md border border-[#1F2937] bg-[#050814] py-1.5 pl-8 pr-2.5 font-mono text-xs text-[#F9FAFB] placeholder:text-[#6B7280] focus:border-[#6B7280] focus:outline-none"
+                    className="w-full rounded-md border border-[#2B3139] bg-[#0B0E11] py-1.5 pl-8 pr-2.5 font-mono text-xs text-[#EAECEF] placeholder:text-[#5E6673] focus:border-[#5E6673] focus:outline-none"
                     autoFocus
                   />
                 </div>
@@ -276,18 +276,18 @@ export function ExchangePage() {
                         onClick={() => handleSelectPair(p.symbol)}
                         className={`flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left font-mono text-xs transition-colors ${
                           p.symbol === activeSymbol
-                            ? 'bg-[#1F2937] text-[#F9FAFB]'
-                            : 'text-[#9CA3AF] hover:bg-[#1F2937]/60 hover:text-[#F9FAFB]'
+                            ? 'bg-[#2B3139] text-[#EAECEF]'
+                            : 'text-[#848E9C] hover:bg-[#2B3139]/60 hover:text-[#EAECEF]'
                         }`}
                       >
-                        <span className="font-semibold text-[#F9FAFB]">{p.symbol}</span>
+                        <span className="font-semibold text-[#EAECEF]">{p.symbol}</span>
                         <span className="flex items-center gap-2.5">
                           <span className="text-[#E5E7EB]">
                             {t?.lastPrice && Number(t.lastPrice) > 0
                               ? formatPriceWithPrecision(t.lastPrice, resolveQuotePrecision(p))
                               : 'N/A'}
                           </span>
-                          <span className={chg >= 0 ? 'text-[#10B981]' : 'text-[#F6465D]'}>
+                          <span className={chg >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}>
                             {chg >= 0 ? '+' : ''}
                             {chg.toFixed(2)}%
                           </span>
@@ -296,7 +296,7 @@ export function ExchangePage() {
                     );
                   })}
                   {filteredPairs.length === 0 && (
-                    <div className="px-2 py-4 text-center font-mono text-[11px] text-[#6B7280]">
+                    <div className="px-2 py-4 text-center font-mono text-[11px] text-[#5E6673]">
                       No trading pairs match &ldquo;{pairSearch}&rdquo;
                     </div>
                   )}
@@ -307,19 +307,19 @@ export function ExchangePage() {
 
           <div className="grid grid-cols-2 gap-3 font-mono sm:flex sm:flex-wrap sm:items-center sm:gap-5">
             <div>
-              <div className={`text-lg font-bold ${isPos ? 'text-[#10B981]' : 'text-[#F6465D]'}`}>
+              <div className={`text-lg font-bold ${isPos ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>
                 {hasRefPrice
                   ? formatPriceWithPrecision(activeTicker!.lastPrice, quotePrecision)
                   : 'N/A'}
               </div>
-              <div className="text-[10px] text-[#6B7280]">
+              <div className="text-[10px] text-[#5E6673]">
                 {hasRefPrice ? `≈ $${formatPriceWithPrecision(activeTicker!.lastPrice, quotePrecision)}` : 'Waiting for feed'}
               </div>
             </div>
             <Stat
               label="24h Change"
               value={`${isPos ? '+' : ''}${pct.toFixed(2)}%`}
-              valueClass={isPos ? 'text-[#10B981]' : 'text-[#F6465D]'}
+              valueClass={isPos ? 'text-[#0ECB81]' : 'text-[#F6465D]'}
             />
             <Stat
               label="24h High"
@@ -353,48 +353,48 @@ export function ExchangePage() {
             className={`rounded border px-2 py-1 font-mono text-[10px] font-semibold ${
               isSyntheticFeed
                 ? 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]'
-                : 'border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]'
+                : 'border-[#0ECB81]/35 bg-[#0ECB81]/10 text-[#0ECB81]'
             }`}
           >
             {isSyntheticFeed ? 'DEMO / SYNTHETIC FEED' : 'LIVE MARKET DATA'}
           </span>
-          <span className="rounded border border-[#1F2937] bg-[#050814] px-2 py-1 font-mono text-[10px] text-[#6B7280]">
+          <span className="rounded border border-[#2B3139] bg-[#0B0E11] px-2 py-1 font-mono text-[10px] text-[#5E6673]">
             PAPER TRADING
           </span>
         </div>
       </div>
 
       {/* Inline Wallet Summary Strip (zero-balance default) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1F2937] bg-[#101522] px-4 py-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#2B3139] bg-[#161A1E] px-4 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-5 font-mono">
-          <span className="inline-flex items-center gap-1.5 text-[#9CA3AF]">
-            <Wallet className="h-3.5 w-3.5 text-[#6B7280]" />
+          <span className="inline-flex items-center gap-1.5 text-[#848E9C]">
+            <Wallet className="h-3.5 w-3.5 text-[#5E6673]" />
             <span>Wallet Summary</span>
           </span>
-          <span className="text-[#6B7280]">
+          <span className="text-[#5E6673]">
             Total:{' '}
-            <strong className="text-[#F9FAFB]">{walletSummary.total.toFixed(2)} USDT</strong>
+            <strong className="text-[#EAECEF]">{walletSummary.total.toFixed(2)} USDT</strong>
           </span>
-          <span className="text-[#6B7280]">
+          <span className="text-[#5E6673]">
             Available:{' '}
-            <strong className="text-[#10B981]">{walletSummary.available.toFixed(2)} USDT</strong>
+            <strong className="text-[#0ECB81]">{walletSummary.available.toFixed(2)} USDT</strong>
           </span>
-          <span className="text-[#6B7280]">
+          <span className="text-[#5E6673]">
             Locked:{' '}
-            <strong className="text-[#F9FAFB]">{walletSummary.locked.toFixed(2)} USDT</strong>
+            <strong className="text-[#EAECEF]">{walletSummary.locked.toFixed(2)} USDT</strong>
           </span>
         </div>
         <div className="flex items-center gap-2">
           <Link
             to="/wallet?tab=deposit"
-            className="inline-flex items-center gap-1 rounded border border-[#1F2937] bg-[#050814] px-2.5 py-1 font-mono text-[10px] text-[#F9FAFB] transition-colors hover:border-[#6B7280]"
+            className="inline-flex items-center gap-1 rounded border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[10px] text-[#EAECEF] transition-colors hover:border-[#5E6673]"
           >
             <ArrowDownToLine className="h-3 w-3" />
             Deposit
           </Link>
           <Link
             to="/wallet?tab=withdraw"
-            className="inline-flex items-center gap-1 rounded border border-[#1F2937] bg-[#050814] px-2.5 py-1 font-mono text-[10px] text-[#F9FAFB] transition-colors hover:border-[#6B7280]"
+            className="inline-flex items-center gap-1 rounded border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[10px] text-[#EAECEF] transition-colors hover:border-[#5E6673]"
           >
             <ArrowUpFromLine className="h-3 w-3" />
             Withdraw
@@ -425,14 +425,14 @@ export function ExchangePage() {
         </div>
 
         <div className="flex flex-col gap-3 xl:col-span-4">
-          <div className="flex items-center gap-1 rounded-lg border border-[#1F2937] bg-[#101522] p-1">
+          <div className="flex items-center gap-1 rounded-lg border border-[#2B3139] bg-[#161A1E] p-1">
             <button
               type="button"
               onClick={() => setRightTab('book')}
               className={`flex-1 rounded py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                 rightTab === 'book'
-                  ? 'bg-[#1F2937] text-[#F9FAFB]'
-                  : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                  ? 'bg-[#2B3139] text-[#EAECEF]'
+                  : 'text-[#5E6673] hover:text-[#EAECEF]'
               }`}
             >
               Order Book
@@ -442,8 +442,8 @@ export function ExchangePage() {
               onClick={() => setRightTab('trades')}
               className={`flex-1 rounded py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                 rightTab === 'trades'
-                  ? 'bg-[#1F2937] text-[#F9FAFB]'
-                  : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                  ? 'bg-[#2B3139] text-[#EAECEF]'
+                  : 'text-[#5E6673] hover:text-[#EAECEF]'
               }`}
             >
               Recent Trades
@@ -459,8 +459,8 @@ export function ExchangePage() {
               onSelectPrice={handleSelectPrice}
             />
           ) : (
-            <div className="rounded-lg border border-[#1F2937] bg-[#101522] p-3">
-              <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-[#6B7280]">
+            <div className="rounded-lg border border-[#2B3139] bg-[#161A1E] p-3">
+              <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-[#5E6673]">
                 <span>Price ({quoteSymbol})</span>
                 <span>Qty ({baseSymbol})</span>
                 <span>Time</span>
@@ -469,23 +469,23 @@ export function ExchangePage() {
                 {publicTrades.map((t) => (
                   <div
                     key={t.id}
-                    className="flex items-center justify-between rounded px-1 py-0.5 hover:bg-[#1F2937]/40"
+                    className="flex items-center justify-between rounded px-1 py-0.5 hover:bg-[#2B3139]/40"
                   >
                     <span
                       className={
-                        t.takerSide === OrderSide.BUY ? 'text-[#10B981]' : 'text-[#F6465D]'
+                        t.takerSide === OrderSide.BUY ? 'text-[#0ECB81]' : 'text-[#F6465D]'
                       }
                     >
                       {formatPriceWithPrecision(t.price, quotePrecision)}
                     </span>
                     <span className="text-[#E5E7EB]">{Number(t.quantity).toFixed(4)}</span>
-                    <span className="text-[#6B7280]">
+                    <span className="text-[#5E6673]">
                       {new Date(t.executedAt).toLocaleTimeString()}
                     </span>
                   </div>
                 ))}
                 {publicTrades.length === 0 && (
-                  <div className="py-10 text-center text-[#6B7280]">
+                  <div className="py-10 text-center text-[#5E6673]">
                     No recent executed trades yet.
                   </div>
                 )}
@@ -496,8 +496,8 @@ export function ExchangePage() {
       </div>
 
       {/* Bottom Orders & Activity Section */}
-      <div className="rounded-lg border border-[#1F2937] bg-[#101522]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1F2937] px-4 py-2.5">
+      <div className="rounded-lg border border-[#2B3139] bg-[#161A1E]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2B3139] px-4 py-2.5">
           <div className="flex items-center gap-1">
             {(
               [
@@ -512,8 +512,8 @@ export function ExchangePage() {
                 onClick={() => setBottomTab(key)}
                 className={`rounded-md px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                   bottomTab === key
-                    ? 'bg-[#1F2937] text-[#F9FAFB]'
-                    : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                    ? 'bg-[#2B3139] text-[#EAECEF]'
+                    : 'text-[#5E6673] hover:text-[#EAECEF]'
                 }`}
               >
                 {label}
@@ -534,7 +534,7 @@ export function ExchangePage() {
             )}
             <Link
               to="/trading-history"
-              className="rounded border border-[#1F2937] bg-[#050814] px-2.5 py-1 font-mono text-[10px] text-[#9CA3AF] hover:border-[#6B7280] hover:text-[#F9FAFB]"
+              className="rounded border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[10px] text-[#848E9C] hover:border-[#5E6673] hover:text-[#EAECEF]"
             >
               Full History
             </Link>
@@ -543,15 +543,15 @@ export function ExchangePage() {
 
         <div className="overflow-x-auto">
           {!isAuthenticated ? (
-            <div className="py-10 text-center font-mono text-xs text-[#6B7280]">
-              <Link to="/login" className="text-[#F9FAFB] underline underline-offset-4">
+            <div className="py-10 text-center font-mono text-xs text-[#5E6673]">
+              <Link to="/login" className="text-[#EAECEF] underline underline-offset-4">
                 Sign in
               </Link>{' '}
               to view your open orders, order history, and executed fills.
             </div>
           ) : bottomTab === 'open' ? (
             <table className="w-full text-left font-mono text-[11px]">
-              <thead className="border-b border-[#1F2937] text-[10px] text-[#6B7280]">
+              <thead className="border-b border-[#2B3139] text-[10px] text-[#5E6673]">
                 <tr>
                   <th className="px-4 py-2.5">Pair</th>
                   <th className="px-4 py-2.5">Type</th>
@@ -563,14 +563,14 @@ export function ExchangePage() {
                   <th className="px-4 py-2.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1F2937]">
+              <tbody className="divide-y divide-[#2B3139]">
                 {openOrders.map((o) => (
-                  <tr key={o.id} className="hover:bg-[#1F2937]/30">
-                    <td className="px-4 py-2.5 text-[#F9FAFB]">{o.symbol}</td>
-                    <td className="px-4 py-2.5 text-[#9CA3AF]">{o.type.replace('_', '-')}</td>
+                  <tr key={o.id} className="hover:bg-[#2B3139]/30">
+                    <td className="px-4 py-2.5 text-[#EAECEF]">{o.symbol}</td>
+                    <td className="px-4 py-2.5 text-[#848E9C]">{o.type.replace('_', '-')}</td>
                     <td
                       className={`px-4 py-2.5 font-semibold ${
-                        o.side === OrderSide.BUY ? 'text-[#10B981]' : 'text-[#F6465D]'
+                        o.side === OrderSide.BUY ? 'text-[#0ECB81]' : 'text-[#F6465D]'
                       }`}
                     >
                       {o.side}
@@ -592,7 +592,7 @@ export function ExchangePage() {
                         type="button"
                         disabled={cancelMutation.isPending}
                         onClick={() => cancelMutation.mutate(o.id)}
-                        className="rounded border border-[#1F2937] bg-[#050814] px-2 py-1 text-[10px] text-[#F6465D] hover:border-[#F6465D]/60 disabled:opacity-50"
+                        className="rounded border border-[#2B3139] bg-[#0B0E11] px-2 py-1 text-[10px] text-[#F6465D] hover:border-[#F6465D]/60 disabled:opacity-50"
                       >
                         Cancel
                       </button>
@@ -601,7 +601,7 @@ export function ExchangePage() {
                 ))}
                 {openOrders.length === 0 && (
                   <tr>
-                    <td colSpan={8} className="px-4 py-10 text-center text-[#6B7280]">
+                    <td colSpan={8} className="px-4 py-10 text-center text-[#5E6673]">
                       No open orders for {activeSymbol}.
                     </td>
                   </tr>
@@ -610,7 +610,7 @@ export function ExchangePage() {
             </table>
           ) : bottomTab === 'history' ? (
             <table className="w-full text-left font-mono text-[11px]">
-              <thead className="border-b border-[#1F2937] text-[10px] text-[#6B7280]">
+              <thead className="border-b border-[#2B3139] text-[10px] text-[#5E6673]">
                 <tr>
                   <th className="px-4 py-2.5">Time</th>
                   <th className="px-4 py-2.5">Pair</th>
@@ -621,17 +621,17 @@ export function ExchangePage() {
                   <th className="px-4 py-2.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1F2937]">
+              <tbody className="divide-y divide-[#2B3139]">
                 {historyOrders.map((o) => (
-                  <tr key={o.id} className="hover:bg-[#1F2937]/30">
-                    <td className="px-4 py-2.5 text-[#6B7280]">
+                  <tr key={o.id} className="hover:bg-[#2B3139]/30">
+                    <td className="px-4 py-2.5 text-[#5E6673]">
                       {new Date(o.placedAt).toLocaleString()}
                     </td>
-                    <td className="px-4 py-2.5 text-[#F9FAFB]">{o.symbol}</td>
-                    <td className="px-4 py-2.5 text-[#9CA3AF]">{o.type.replace('_', '-')}</td>
+                    <td className="px-4 py-2.5 text-[#EAECEF]">{o.symbol}</td>
+                    <td className="px-4 py-2.5 text-[#848E9C]">{o.type.replace('_', '-')}</td>
                     <td
                       className={`px-4 py-2.5 font-semibold ${
-                        o.side === OrderSide.BUY ? 'text-[#10B981]' : 'text-[#F6465D]'
+                        o.side === OrderSide.BUY ? 'text-[#0ECB81]' : 'text-[#F6465D]'
                       }`}
                     >
                       {o.side}
@@ -649,7 +649,7 @@ export function ExchangePage() {
                 ))}
                 {historyOrders.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-4 py-10 text-center text-[#6B7280]">
+                    <td colSpan={7} className="px-4 py-10 text-center text-[#5E6673]">
                       No historical orders yet.
                     </td>
                   </tr>
@@ -658,7 +658,7 @@ export function ExchangePage() {
             </table>
           ) : (
             <table className="w-full text-left font-mono text-[11px]">
-              <thead className="border-b border-[#1F2937] text-[10px] text-[#6B7280]">
+              <thead className="border-b border-[#2B3139] text-[10px] text-[#5E6673]">
                 <tr>
                   <th className="px-4 py-2.5">Time</th>
                   <th className="px-4 py-2.5">Pair</th>
@@ -669,31 +669,31 @@ export function ExchangePage() {
                   <th className="px-4 py-2.5">Fee</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1F2937]">
+              <tbody className="divide-y divide-[#2B3139]">
                 {myTrades.map((t) => (
-                  <tr key={t.id} className="hover:bg-[#1F2937]/30">
-                    <td className="px-4 py-2.5 text-[#6B7280]">
+                  <tr key={t.id} className="hover:bg-[#2B3139]/30">
+                    <td className="px-4 py-2.5 text-[#5E6673]">
                       {new Date(t.executedAt).toLocaleString()}
                     </td>
-                    <td className="px-4 py-2.5 text-[#F9FAFB]">{t.symbol}</td>
+                    <td className="px-4 py-2.5 text-[#EAECEF]">{t.symbol}</td>
                     <td
                       className={`px-4 py-2.5 font-semibold ${
-                        t.side === OrderSide.BUY ? 'text-[#10B981]' : 'text-[#F6465D]'
+                        t.side === OrderSide.BUY ? 'text-[#0ECB81]' : 'text-[#F6465D]'
                       }`}
                     >
                       {t.side}
                     </td>
-                    <td className="px-4 py-2.5 text-[#9CA3AF]">{t.role}</td>
+                    <td className="px-4 py-2.5 text-[#848E9C]">{t.role}</td>
                     <td className="px-4 py-2.5 text-[#E5E7EB]">
                       {formatPriceWithPrecision(t.price, quotePrecision)}
                     </td>
                     <td className="px-4 py-2.5 text-[#E5E7EB]">{t.quantity}</td>
-                    <td className="px-4 py-2.5 text-[#9CA3AF]">{t.feeAmount}</td>
+                    <td className="px-4 py-2.5 text-[#848E9C]">{t.feeAmount}</td>
                   </tr>
                 ))}
                 {myTrades.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-4 py-10 text-center text-[#6B7280]">
+                    <td colSpan={7} className="px-4 py-10 text-center text-[#5E6673]">
                       No completed trades yet.
                     </td>
                   </tr>
@@ -710,7 +710,7 @@ export function ExchangePage() {
 function Stat({
   label,
   value,
-  valueClass = 'text-[#F9FAFB]',
+  valueClass = 'text-[#EAECEF]',
 }: {
   label: string;
   value: string;
@@ -718,7 +718,7 @@ function Stat({
 }) {
   return (
     <div>
-      <div className="text-[10px] text-[#6B7280]">{label}</div>
+      <div className="text-[10px] text-[#5E6673]">{label}</div>
       <div className={`text-xs font-semibold ${valueClass}`}>{value}</div>
     </div>
   );
@@ -727,12 +727,12 @@ function Stat({
 function StatusBadge({ status, type }: { status: OrderStatus; type: OrderType }) {
   const cls =
     status === OrderStatus.FILLED
-      ? 'border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]'
+      ? 'border-[#0ECB81]/40 bg-[#0ECB81]/10 text-[#0ECB81]'
       : status === OrderStatus.CANCELLED || status === OrderStatus.REJECTED
         ? 'border-[#F6465D]/40 bg-[#F6465D]/10 text-[#F6465D]'
         : status === OrderStatus.PENDING
           ? 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]'
-          : 'border-[#6B7280]/40 bg-[#050814] text-[#F9FAFB]';
+          : 'border-[#5E6673]/40 bg-[#0B0E11] text-[#EAECEF]';
 
   const label =
     status === OrderStatus.PENDING && type === OrderType.STOP_LIMIT ? 'AWAITING STOP' : status;

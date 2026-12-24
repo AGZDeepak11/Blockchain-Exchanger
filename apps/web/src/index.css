@@ -11,32 +11,32 @@
 :root[data-theme="dark"],
 :root[data-theme="light"] {
   color-scheme: dark;
-  /* Midnight Slate palette: #050814 · #101522 · #1F2937 · #6B7280 · #F9FAFB */
-  --ex-bg: #050814;
-  --ex-secondary: #101522;
-  --ex-card: #1F2937;
-  --ex-border: rgba(107, 114, 128, 0.30);
-  --ex-border-subtle: #1F2937;
-  --ex-text: #F9FAFB;
-  --ex-muted: #9CA3AF;
-  --ex-subtle: #6B7280;
-  --ex-accent: #F9FAFB;
-  --ex-accent-hover: #E5E7EB;
-  --ex-accent-ink: #050814;
+  /* Binance / Bybit Exchange Dark Palette */
+  --ex-bg: #0B0E11;
+  --ex-secondary: #161A1E;
+  --ex-card: #1E2329;
+  --ex-border: #2B3139;
+  --ex-border-subtle: #232830;
+  --ex-text: #EAECEF;
+  --ex-muted: #848E9C;
+  --ex-subtle: #5E6673;
+  --ex-accent: #F0B90B;
+  --ex-accent-hover: #FCD535;
+  --ex-accent-ink: #0B0E11;
   /* Semantic trading indicators */
-  --ex-buy: #10B981;
-  --ex-sell: #EF4444;
+  --ex-buy: #0ECB81;
+  --ex-sell: #F6465D;
 
   /* Compatibility aliases */
   --vx-bg: var(--ex-bg);
   --vx-surface: var(--ex-secondary);
   --vx-surface-elevated: var(--ex-card);
-  --vx-header: var(--ex-secondary);
-  --vx-inset: var(--ex-secondary);
-  --vx-input: var(--ex-bg);
-  --vx-input-focus: var(--ex-secondary);
+  --vx-header: #181A20;
+  --vx-inset: #12161C;
+  --vx-input: #0B0E11;
+  --vx-input-focus: #1E2329;
   --vx-border: var(--ex-border);
-  --vx-border-elevated: var(--ex-border);
+  --vx-border-elevated: #3A424D;
   --vx-text: var(--ex-text);
   --vx-muted: var(--ex-muted);
   --vx-gold: var(--ex-accent);
@@ -44,7 +44,7 @@
   --vx-gold-ink: var(--ex-accent-ink);
   --vx-buy: var(--ex-buy);
   --vx-sell: var(--ex-sell);
-  --vx-scroll-thumb: #6B7280;
+  --vx-scroll-thumb: #474D57;
 }
 
 html {
@@ -63,7 +63,7 @@ body {
 
 /* Consistent keyboard focus indicator */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid rgba(249, 250, 251, 0.72);
+  outline: 2px solid rgba(240, 185, 11, 0.72);
   outline-offset: 2px;
 }
 
@@ -100,19 +100,23 @@ body {
 
 .ex-container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1400px;
   margin-left: auto;
   margin-right: auto;
-  padding: 0.875rem 0.75rem;
+  padding: 1rem 0.75rem;
 }
 
 .ex-container-wide {
-  max-width: 1680px;
+  max-width: none;
+  padding: 0.5rem 0.5rem 1.25rem;
 }
 
 @media (min-width: 640px) {
   .ex-container {
-    padding: 1.25rem;
+    padding: 1.25rem 1.25rem;
+  }
+  .ex-container-wide {
+    padding: 0.5rem 0.75rem 1.25rem;
   }
 }
 
@@ -127,7 +131,7 @@ body {
 }
 
 .glass-header {
-  background-color: #101522;
+  background-color: #181A20;
   border-bottom: 1px solid var(--ex-border-subtle);
 }
 
@@ -164,7 +168,7 @@ body {
 }
 
 .glass-card-hover:hover {
-  border-color: var(--ex-subtle);
+  border-color: var(--ex-accent);
 }
 
 .vx-btn-gold {
@@ -180,7 +184,7 @@ body {
 
 .vx-btn-buy {
   background-color: var(--ex-buy);
-  color: #050814;
+  color: #0B0E11;
   font-weight: 600;
   transition: opacity 120ms ease;
 }
@@ -228,7 +232,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1F2937;
+  background: #2B3139;
   border-radius: 3px;
 }
 

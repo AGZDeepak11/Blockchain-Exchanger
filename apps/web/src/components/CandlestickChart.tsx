@@ -71,20 +71,20 @@ export const CandlestickChart = memo(function CandlestickChart({
         fontSize: 11,
       },
       grid: {
-        vertLines: { color: 'rgba(107, 114, 128, 0.14)' },
-        horzLines: { color: 'rgba(107, 114, 128, 0.14)' },
+        vertLines: { color: 'rgba(132, 142, 156, 0.10)' },
+        horzLines: { color: 'rgba(132, 142, 156, 0.10)' },
       },
       crosshair: {
-        vertLine: { color: 'rgba(249, 250, 251, 0.35)', labelBackgroundColor: '#1F2937' },
-        horzLine: { color: 'rgba(249, 250, 251, 0.35)', labelBackgroundColor: '#1F2937' },
+        vertLine: { color: 'rgba(240, 185, 11, 0.35)', labelBackgroundColor: '#2B3139' },
+        horzLine: { color: 'rgba(240, 185, 11, 0.35)', labelBackgroundColor: '#2B3139' },
       },
       rightPriceScale: {
-        borderColor: '#1F2937',
+        borderColor: '#2B3139',
         autoScale: true,
         minimumWidth: 68,
       },
       timeScale: {
-        borderColor: '#1F2937',
+        borderColor: '#2B3139',
         timeVisible: true,
         secondsVisible: false,
         rightOffset: 2,
@@ -94,10 +94,10 @@ export const CandlestickChart = memo(function CandlestickChart({
     });
 
     const candleSeries = chart.addCandlestickSeries({
-      upColor: '#10B981',
+      upColor: '#0ECB81',
       downColor: '#F6465D',
       borderVisible: false,
-      wickUpColor: '#10B981',
+      wickUpColor: '#0ECB81',
       wickDownColor: '#F6465D',
     });
 

@@ -110,64 +110,64 @@ export function ApiManagementPage() {
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <KeyRound className="h-5 w-5 text-[#F9FAFB]" />
-            <h1 className="text-xl font-bold text-[#F9FAFB]">API Key Management</h1>
+            <KeyRound className="h-5 w-5 text-[#EAECEF]" />
+            <h1 className="text-xl font-bold text-[#EAECEF]">API Key Management</h1>
             <span className="rounded-full border border-[#F0B90B]/35 bg-[#F0B90B]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#F0B90B]">
               LOCAL DEV SANDBOX
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#9CA3AF]">
+          <p className="mt-1 text-xs text-[#848E9C]">
             Generate scoped API credentials with read-only or spot-trade permissions and optional
             IP allowlisting. Withdrawal permissions remain permanently disabled in MVP mode.
           </p>
         </div>
       </GlassPanel>
 
-      <div className="flex items-start gap-2 rounded-xl border border-[#1F2937] bg-[#101522] px-4 py-3 text-xs text-[#9CA3AF]">
+      <div className="flex items-start gap-2 rounded-xl border border-[#2B3139] bg-[#161A1E] px-4 py-3 text-xs text-[#848E9C]">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#F0B90B]" />
         <span>
-          <strong className="text-[#F9FAFB]">Browser-Scoped Sandbox:</strong> Keys created here are
+          <strong className="text-[#EAECEF]">Browser-Scoped Sandbox:</strong> Keys created here are
           stored locally in your browser session for integration prototyping. Production KMS vault
           storage &amp; HMAC enforcement are scheduled for backend production rollout.
         </span>
       </div>
 
       {revealedSecret && (
-        <GlassPanel className="space-y-3 border-[#10B981]/50 p-5">
+        <GlassPanel className="space-y-3 border-[#0ECB81]/50 p-5">
           <div className="flex items-center justify-between">
-            <div className="font-mono text-xs font-bold text-[#10B981]">
+            <div className="font-mono text-xs font-bold text-[#0ECB81]">
               ONE-TIME CREDENTIAL DISPLAY — {revealedSecret.label}
             </div>
             <button
               type="button"
               onClick={() => setRevealedSecret(null)}
-              className="font-mono text-[11px] text-[#9CA3AF] hover:text-[#F9FAFB]"
+              className="font-mono text-[11px] text-[#848E9C] hover:text-[#EAECEF]"
             >
               I saved it · Dismiss
             </button>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-lg border border-[#1F2937] bg-[#050814] p-3">
-              <div className="mb-1 font-mono text-[10px] text-[#6B7280]">API KEY</div>
-              <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#F9FAFB]">
+            <div className="rounded-lg border border-[#2B3139] bg-[#0B0E11] p-3">
+              <div className="mb-1 font-mono text-[10px] text-[#5E6673]">API KEY</div>
+              <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#EAECEF]">
                 <span className="truncate">{revealedSecret.apiKey}</span>
                 <button
                   type="button"
                   onClick={() => void handleCopy(revealedSecret.apiKey, 'API Key')}
-                  className="shrink-0 text-[#9CA3AF] hover:text-[#F9FAFB]"
+                  className="shrink-0 text-[#848E9C] hover:text-[#EAECEF]"
                 >
                   <Copy className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
-            <div className="rounded-lg border border-[#1F2937] bg-[#050814] p-3">
-              <div className="mb-1 font-mono text-[10px] text-[#6B7280]">SECRET KEY (SHOWN ONCE)</div>
+            <div className="rounded-lg border border-[#2B3139] bg-[#0B0E11] p-3">
+              <div className="mb-1 font-mono text-[10px] text-[#5E6673]">SECRET KEY (SHOWN ONCE)</div>
               <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#F0B90B]">
                 <span className="truncate">{revealedSecret.secretKey}</span>
                 <button
                   type="button"
                   onClick={() => void handleCopy(revealedSecret.secretKey, 'Secret Key')}
-                  className="shrink-0 text-[#9CA3AF] hover:text-[#F9FAFB]"
+                  className="shrink-0 text-[#848E9C] hover:text-[#EAECEF]"
                 >
                   <Copy className="h-3.5 w-3.5" />
                 </button>
@@ -179,7 +179,7 @@ export function ApiManagementPage() {
 
       {/* Create Key Form */}
       <GlassPanel className="p-5">
-        <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-[#F9FAFB]">
+        <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-[#EAECEF]">
           Create New API Key
         </h2>
         <form onSubmit={handleCreate} className="grid gap-3 md:grid-cols-12">
@@ -188,21 +188,21 @@ export function ApiManagementPage() {
             value={label}
             onChange={(e) => setLabel(e.target.value)}
             placeholder="Key label (e.g. Portfolio Bot)"
-            className="glass-input h-10 rounded-lg px-3 text-xs text-[#F9FAFB] md:col-span-4"
+            className="glass-input h-10 rounded-lg px-3 text-xs text-[#EAECEF] md:col-span-4"
           />
           <input
             type="text"
             value={ipAllowlist}
             onChange={(e) => setIpAllowlist(e.target.value)}
             placeholder="IP allowlist (optional, comma-separated)"
-            className="glass-input h-10 rounded-lg px-3 font-mono text-xs text-[#F9FAFB] md:col-span-4"
+            className="glass-input h-10 rounded-lg px-3 font-mono text-xs text-[#EAECEF] md:col-span-4"
           />
-          <label className="flex h-10 items-center gap-2 rounded-lg border border-[#1F2937] bg-[#050814] px-3 text-xs text-[#9CA3AF] md:col-span-2">
+          <label className="flex h-10 items-center gap-2 rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3 text-xs text-[#848E9C] md:col-span-2">
             <input
               type="checkbox"
               checked={canTrade}
               onChange={(e) => setCanTrade(e.target.checked)}
-              className="accent-[#10B981]"
+              className="accent-[#0ECB81]"
             />
             Spot Trade
           </label>
@@ -218,17 +218,17 @@ export function ApiManagementPage() {
 
       {/* Active Keys Table */}
       <GlassPanel className="overflow-hidden">
-        <div className="border-b border-[#1F2937] px-5 py-3 font-mono text-xs font-semibold text-[#F9FAFB]">
+        <div className="border-b border-[#2B3139] px-5 py-3 font-mono text-xs font-semibold text-[#EAECEF]">
           Active API Keys ({keys.length})
         </div>
         {keys.length === 0 ? (
-          <div className="py-10 text-center text-xs text-[#6B7280]">
+          <div className="py-10 text-center text-xs text-[#5E6673]">
             No API keys created yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left font-mono text-xs">
-              <thead className="border-b border-[#1F2937] bg-[#050814] text-[10px] uppercase text-[#6B7280]">
+              <thead className="border-b border-[#2B3139] bg-[#0B0E11] text-[10px] uppercase text-[#5E6673]">
                 <tr>
                   <th className="px-4 py-2.5">Label</th>
                   <th className="px-4 py-2.5">Key Prefix</th>
@@ -238,32 +238,32 @@ export function ApiManagementPage() {
                   <th className="px-4 py-2.5 text-right">Revoke</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1F2937]/70">
+              <tbody className="divide-y divide-[#2B3139]/70">
                 {keys.map((k) => (
                   <tr key={k.id}>
-                    <td className="px-4 py-3 font-bold text-[#F9FAFB]">{k.label}</td>
-                    <td className="px-4 py-3 text-[#9CA3AF]">{k.apiKeyPrefix}</td>
+                    <td className="px-4 py-3 font-bold text-[#EAECEF]">{k.label}</td>
+                    <td className="px-4 py-3 text-[#848E9C]">{k.apiKeyPrefix}</td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-1">
                         {k.permissions.map((perm) => (
                           <span
                             key={perm}
-                            className="rounded border border-[#1F2937] bg-[#050814] px-1.5 py-0.5 text-[10px] text-[#10B981]"
+                            className="rounded border border-[#2B3139] bg-[#0B0E11] px-1.5 py-0.5 text-[10px] text-[#0ECB81]"
                           >
                             {perm}
                           </span>
                         ))}
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-[#9CA3AF]">{k.ipAllowlist}</td>
-                    <td className="px-4 py-3 text-[#6B7280]">
+                    <td className="px-4 py-3 text-[#848E9C]">{k.ipAllowlist}</td>
+                    <td className="px-4 py-3 text-[#5E6673]">
                       {new Date(k.createdAt).toLocaleDateString()}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <button
                         type="button"
                         onClick={() => handleRevoke(k.id)}
-                        className="inline-flex items-center gap-1 rounded border border-[#1F2937] px-2.5 py-1 text-[10px] text-[#9CA3AF] hover:border-[#F43F5E] hover:text-[#F43F5E]"
+                        className="inline-flex items-center gap-1 rounded border border-[#2B3139] px-2.5 py-1 text-[10px] text-[#848E9C] hover:border-[#F6465D] hover:text-[#F6465D]"
                       >
                         <Trash2 className="h-3 w-3" />
                         Revoke

@@ -371,11 +371,11 @@ export function MarginTerminalPage() {
   return (
     <div className="space-y-4">
       {/* Honest Simulation Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1F2937] bg-[#101522] px-4 py-2.5 text-xs">
-        <div className="flex items-center gap-2 text-[#9CA3AF]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#2B3139] bg-[#161A1E] px-4 py-2.5 text-xs">
+        <div className="flex items-center gap-2 text-[#848E9C]">
           <ShieldAlert className="h-4 w-4 shrink-0 text-[#F0B90B]" />
           <span>
-            <strong className="font-mono text-[#F9FAFB]">PERPETUALS &amp; MARGIN SIMULATOR</strong> — Real
+            <strong className="font-mono text-[#EAECEF]">PERPETUALS &amp; MARGIN SIMULATOR</strong> — Real
             market mark prices &amp; funding rates. No real borrowing, lending, or custody.
           </span>
         </div>
@@ -383,14 +383,14 @@ export function MarginTerminalPage() {
           <button
             type="button"
             onClick={handleEnableSandbox}
-            className="rounded-md border border-[#6B7280]/50 bg-[#1F2937] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F9FAFB] hover:border-[#F9FAFB]"
+            className="rounded-md border border-[#5E6673]/50 bg-[#2B3139] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#EAECEF] hover:border-[#EAECEF]"
           >
             + Load $10k Paper Margin
           </button>
           <button
             type="button"
             onClick={handleResetSandbox}
-            className="inline-flex items-center gap-1 rounded-md border border-[#1F2937] bg-[#050814] px-2.5 py-1 font-mono text-[11px] text-[#9CA3AF] hover:text-[#F9FAFB]"
+            className="inline-flex items-center gap-1 rounded-md border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[11px] text-[#848E9C] hover:text-[#EAECEF]"
           >
             <RefreshCw className="h-3 w-3" />
             Reset to $0
@@ -401,7 +401,7 @@ export function MarginTerminalPage() {
       {/* Contract Ticker Bar (Bybit / Binance Futures Style) */}
       <GlassPanel className="flex flex-wrap items-center justify-between gap-4 px-4 py-3">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 rounded-lg border border-[#1F2937] bg-[#050814] p-1">
+          <div className="flex items-center gap-1 rounded-lg border border-[#2B3139] bg-[#0B0E11] p-1">
             {PERP_SYMBOLS.map((s) => (
               <button
                 key={s}
@@ -412,8 +412,8 @@ export function MarginTerminalPage() {
                 }}
                 className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition ${
                   symbol === s
-                    ? 'bg-[#1F2937] text-[#F9FAFB]'
-                    : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                    ? 'bg-[#2B3139] text-[#EAECEF]'
+                    : 'text-[#5E6673] hover:text-[#EAECEF]'
                 }`}
               >
                 {s.replace('/', '')}
@@ -423,43 +423,43 @@ export function MarginTerminalPage() {
 
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-sm font-bold text-[#F9FAFB]">
+              <span className="font-mono text-sm font-bold text-[#EAECEF]">
                 {symbol.replace('/', '')} PERP
               </span>
-              <span className="rounded border border-[#1F2937] bg-[#050814] px-1.5 py-0.5 font-mono text-[10px] text-[#9CA3AF]">
+              <span className="rounded border border-[#2B3139] bg-[#0B0E11] px-1.5 py-0.5 font-mono text-[10px] text-[#848E9C]">
                 USDT-M
               </span>
             </div>
-            <div className="font-mono text-[10px] text-[#6B7280]">Up to {MAX_LEVERAGE}x · Isolated / Cross</div>
+            <div className="font-mono text-[10px] text-[#5E6673]">Up to {MAX_LEVERAGE}x · Isolated / Cross</div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-5 font-mono text-xs">
           <div>
-            <div className="text-[10px] text-[#6B7280]">Mark Price</div>
-            <div className={`font-semibold ${changePct >= 0 ? 'text-[#10B981]' : 'text-[#F43F5E]'}`}>
+            <div className="text-[10px] text-[#5E6673]">Mark Price</div>
+            <div className={`font-semibold ${changePct >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>
               {markPrice > 0 ? `$${markPrice.toLocaleString(undefined, { maximumFractionDigits: 4 })}` : 'N/A'}
             </div>
           </div>
           <div>
-            <div className="text-[10px] text-[#6B7280]">24h Change</div>
-            <div className={`font-semibold ${changePct >= 0 ? 'text-[#10B981]' : 'text-[#F43F5E]'}`}>
+            <div className="text-[10px] text-[#5E6673]">24h Change</div>
+            <div className={`font-semibold ${changePct >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>
               {activeTicker ? `${changePct >= 0 ? '+' : ''}${changePct.toFixed(2)}%` : 'N/A'}
             </div>
           </div>
           <div>
-            <div className="text-[10px] text-[#6B7280]">Funding Rate (8h)</div>
-            <div className="font-semibold text-[#F9FAFB]">
+            <div className="text-[10px] text-[#5E6673]">Funding Rate (8h)</div>
+            <div className="font-semibold text-[#EAECEF]">
               {fundingData ? `${(fundingData.rate * 100).toFixed(4)}%` : 'N/A'}
             </div>
           </div>
           <div>
-            <div className="text-[10px] text-[#6B7280]">Sim Equity</div>
-            <div className="font-semibold text-[#F9FAFB]">${totalEquity.toFixed(2)}</div>
+            <div className="text-[10px] text-[#5E6673]">Sim Equity</div>
+            <div className="font-semibold text-[#EAECEF]">${totalEquity.toFixed(2)}</div>
           </div>
           <div>
-            <div className="text-[10px] text-[#6B7280]">Unrealized PnL</div>
-            <div className={`font-semibold ${totalUnrealizedPnl >= 0 ? 'text-[#10B981]' : 'text-[#F43F5E]'}`}>
+            <div className="text-[10px] text-[#5E6673]">Unrealized PnL</div>
+            <div className={`font-semibold ${totalUnrealizedPnl >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>
               {totalUnrealizedPnl >= 0 ? '+' : ''}
               {totalUnrealizedPnl.toFixed(2)} USDT
             </div>
@@ -482,21 +482,21 @@ export function MarginTerminalPage() {
         {/* Bybit / Binance Futures Order Ticket */}
         <GlassPanel className="flex flex-col gap-3.5 p-4 xl:col-span-4">
           <div className="flex items-center justify-between gap-2">
-            <div className="grid flex-1 grid-cols-2 gap-1 rounded-lg border border-[#1F2937] bg-[#050814] p-1">
+            <div className="grid flex-1 grid-cols-2 gap-1 rounded-lg border border-[#2B3139] bg-[#0B0E11] p-1">
               {(['ISOLATED', 'CROSS'] as const).map((m) => (
                 <button
                   key={m}
                   type="button"
                   onClick={() => setMode(m)}
                   className={`rounded py-1 font-mono text-[10px] font-semibold transition ${
-                    mode === m ? 'bg-[#1F2937] text-[#F9FAFB]' : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                    mode === m ? 'bg-[#2B3139] text-[#EAECEF]' : 'text-[#5E6673] hover:text-[#EAECEF]'
                   }`}
                 >
                   {m}
                 </button>
               ))}
             </div>
-            <div className="rounded-lg border border-[#1F2937] bg-[#050814] px-2.5 py-1.5 font-mono text-xs font-bold text-[#F9FAFB]">
+            <div className="rounded-lg border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1.5 font-mono text-xs font-bold text-[#EAECEF]">
               {leverage}x
             </div>
           </div>
@@ -510,16 +510,16 @@ export function MarginTerminalPage() {
               step={1}
               value={leverage}
               onChange={(e) => setLeverage(Number(e.target.value))}
-              className="w-full accent-[#F9FAFB]"
+              className="w-full accent-[#EAECEF]"
               aria-label="Leverage"
             />
-            <div className="flex justify-between font-mono text-[10px] text-[#6B7280]">
+            <div className="flex justify-between font-mono text-[10px] text-[#5E6673]">
               {[1, 5, 10, 15, 20, 25].map((lev) => (
                 <button
                   key={lev}
                   type="button"
                   onClick={() => setLeverage(lev)}
-                  className={leverage === lev ? 'font-bold text-[#F9FAFB]' : 'hover:text-[#F9FAFB]'}
+                  className={leverage === lev ? 'font-bold text-[#EAECEF]' : 'hover:text-[#EAECEF]'}
                 >
                   {lev}x
                 </button>
@@ -534,8 +534,8 @@ export function MarginTerminalPage() {
               onClick={() => setSide('LONG')}
               className={`flex h-9 items-center justify-center gap-1.5 rounded-lg border font-mono text-xs font-bold transition ${
                 side === 'LONG'
-                  ? 'border-[#10B981]/60 bg-[#10B981]/15 text-[#10B981]'
-                  : 'border-[#1F2937] bg-[#050814] text-[#6B7280] hover:text-[#F9FAFB]'
+                  ? 'border-[#0ECB81]/60 bg-[#0ECB81]/15 text-[#0ECB81]'
+                  : 'border-[#2B3139] bg-[#0B0E11] text-[#5E6673] hover:text-[#EAECEF]'
               }`}
             >
               <TrendingUp className="h-3.5 w-3.5" />
@@ -546,8 +546,8 @@ export function MarginTerminalPage() {
               onClick={() => setSide('SHORT')}
               className={`flex h-9 items-center justify-center gap-1.5 rounded-lg border font-mono text-xs font-bold transition ${
                 side === 'SHORT'
-                  ? 'border-[#F43F5E]/60 bg-[#F43F5E]/15 text-[#F43F5E]'
-                  : 'border-[#1F2937] bg-[#050814] text-[#6B7280] hover:text-[#F9FAFB]'
+                  ? 'border-[#F6465D]/60 bg-[#F6465D]/15 text-[#F6465D]'
+                  : 'border-[#2B3139] bg-[#0B0E11] text-[#5E6673] hover:text-[#EAECEF]'
               }`}
             >
               <TrendingDown className="h-3.5 w-3.5" />
@@ -556,7 +556,7 @@ export function MarginTerminalPage() {
           </div>
 
           {/* Order Type */}
-          <div className="flex gap-3 border-b border-[#1F2937] pb-2 font-mono text-xs">
+          <div className="flex gap-3 border-b border-[#2B3139] pb-2 font-mono text-xs">
             {(['MARKET', 'LIMIT'] as const).map((t) => (
               <button
                 key={t}
@@ -569,8 +569,8 @@ export function MarginTerminalPage() {
                 }}
                 className={`font-semibold transition ${
                   orderType === t
-                    ? 'text-[#F9FAFB] underline underline-offset-8'
-                    : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                    ? 'text-[#EAECEF] underline underline-offset-8'
+                    : 'text-[#5E6673] hover:text-[#EAECEF]'
                 }`}
               >
                 {t}
@@ -579,33 +579,33 @@ export function MarginTerminalPage() {
           </div>
 
           <div className="flex items-center justify-between font-mono text-[11px]">
-            <span className="text-[#6B7280]">Available Margin</span>
-            <span className="font-semibold text-[#F9FAFB]">{state.walletBalance.toFixed(2)} USDT</span>
+            <span className="text-[#5E6673]">Available Margin</span>
+            <span className="font-semibold text-[#EAECEF]">{state.walletBalance.toFixed(2)} USDT</span>
           </div>
 
           {orderType === 'LIMIT' && (
             <label className="space-y-1">
-              <span className="font-mono text-[10px] uppercase text-[#6B7280]">Limit Price (USDT)</span>
+              <span className="font-mono text-[10px] uppercase text-[#5E6673]">Limit Price (USDT)</span>
               <input
                 type="number"
                 step="any"
                 value={limitPriceInput}
                 onChange={(e) => setLimitPriceInput(e.target.value)}
                 placeholder={markPrice > 0 ? markPrice.toFixed(2) : '0.00'}
-                className="glass-input h-9 w-full rounded-lg px-3 font-mono text-xs text-[#F9FAFB]"
+                className="glass-input h-9 w-full rounded-lg px-3 font-mono text-xs text-[#EAECEF]"
               />
             </label>
           )}
 
           <label className="space-y-1">
-            <span className="font-mono text-[10px] uppercase text-[#6B7280]">Collateral Margin (USDT)</span>
+            <span className="font-mono text-[10px] uppercase text-[#5E6673]">Collateral Margin (USDT)</span>
             <input
               type="number"
               step="any"
               value={collateralInput}
               onChange={(e) => setCollateralInput(e.target.value)}
               placeholder="0.00"
-              className="glass-input h-9 w-full rounded-lg px-3 font-mono text-xs text-[#F9FAFB]"
+              className="glass-input h-9 w-full rounded-lg px-3 font-mono text-xs text-[#EAECEF]"
             />
           </label>
 
@@ -621,7 +621,7 @@ export function MarginTerminalPage() {
                   const maxCol = state.walletBalance / feeFactor;
                   setCollateralInput(((maxCol * pct) / 100).toFixed(2));
                 }}
-                className="rounded border border-[#1F2937] bg-[#050814] py-1 font-mono text-[10px] text-[#9CA3AF] hover:border-[#6B7280] hover:text-[#F9FAFB]"
+                className="rounded border border-[#2B3139] bg-[#0B0E11] py-1 font-mono text-[10px] text-[#848E9C] hover:border-[#5E6673] hover:text-[#EAECEF]"
               >
                 {pct}%
               </button>
@@ -631,48 +631,48 @@ export function MarginTerminalPage() {
           {/* Optional TP / SL */}
           <div className="grid grid-cols-2 gap-2">
             <label className="space-y-1">
-              <span className="font-mono text-[10px] text-[#10B981]">Take Profit (opt)</span>
+              <span className="font-mono text-[10px] text-[#0ECB81]">Take Profit (opt)</span>
               <input
                 type="number"
                 step="any"
                 value={tpInput}
                 onChange={(e) => setTpInput(e.target.value)}
                 placeholder="Price"
-                className="glass-input h-8 w-full rounded-lg px-2.5 font-mono text-[11px] text-[#F9FAFB]"
+                className="glass-input h-8 w-full rounded-lg px-2.5 font-mono text-[11px] text-[#EAECEF]"
               />
             </label>
             <label className="space-y-1">
-              <span className="font-mono text-[10px] text-[#F43F5E]">Stop Loss (opt)</span>
+              <span className="font-mono text-[10px] text-[#F6465D]">Stop Loss (opt)</span>
               <input
                 type="number"
                 step="any"
                 value={slInput}
                 onChange={(e) => setSlInput(e.target.value)}
                 placeholder="Price"
-                className="glass-input h-8 w-full rounded-lg px-2.5 font-mono text-[11px] text-[#F9FAFB]"
+                className="glass-input h-8 w-full rounded-lg px-2.5 font-mono text-[11px] text-[#EAECEF]"
               />
             </label>
           </div>
 
           {/* Preview Breakdown */}
-          <div className="space-y-1.5 rounded-lg border border-[#1F2937] bg-[#050814] p-3 font-mono text-[11px]">
+          <div className="space-y-1.5 rounded-lg border border-[#2B3139] bg-[#0B0E11] p-3 font-mono text-[11px]">
             <div className="flex justify-between">
-              <span className="text-[#6B7280]">Position Size</span>
-              <span className="text-[#F9FAFB]">{preview.notional.toFixed(2)} USDT</span>
+              <span className="text-[#5E6673]">Position Size</span>
+              <span className="text-[#EAECEF]">{preview.notional.toFixed(2)} USDT</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#6B7280]">Est. Liquidation</span>
+              <span className="text-[#5E6673]">Est. Liquidation</span>
               <span className="text-[#F0B90B]">
                 {preview.liquidationPrice > 0 ? `$${preview.liquidationPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '--'}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#6B7280]">Est. Fee ({orderType === 'MARKET' ? '0.05%' : '0.02%'})</span>
-              <span className="text-[#F9FAFB]">{preview.estimatedFee.toFixed(2)} USDT</span>
+              <span className="text-[#5E6673]">Est. Fee ({orderType === 'MARKET' ? '0.05%' : '0.02%'})</span>
+              <span className="text-[#EAECEF]">{preview.estimatedFee.toFixed(2)} USDT</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#6B7280]">Maint. Margin</span>
-              <span className="text-[#F9FAFB]">{preview.maintenanceMargin.toFixed(2)} USDT</span>
+              <span className="text-[#5E6673]">Maint. Margin</span>
+              <span className="text-[#EAECEF]">{preview.maintenanceMargin.toFixed(2)} USDT</span>
             </div>
           </div>
 
@@ -681,15 +681,15 @@ export function MarginTerminalPage() {
             onClick={handlePlaceOrder}
             className={`h-10 w-full rounded-lg font-mono text-xs font-bold transition ${
               side === 'LONG'
-                ? 'bg-[#10B981] text-[#050814] hover:bg-[#10B981]/90'
-                : 'bg-[#F43F5E] text-[#F9FAFB] hover:bg-[#F43F5E]/90'
+                ? 'bg-[#0ECB81] text-[#0B0E11] hover:bg-[#0ECB81]/90'
+                : 'bg-[#F6465D] text-[#EAECEF] hover:bg-[#F6465D]/90'
             }`}
           >
             Open {side === 'LONG' ? 'Long' : 'Short'} {symbol.split('/')[0]} ({leverage}x)
           </button>
 
           {!preview.valid && collateralInput && (
-            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#F43F5E]">
+            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#F6465D]">
               <AlertTriangle className="h-3 w-3 shrink-0" />
               <span>{preview.error}</span>
             </div>
@@ -699,7 +699,7 @@ export function MarginTerminalPage() {
 
       {/* Positions / Orders / History Panel */}
       <GlassPanel className="overflow-hidden">
-        <div className="flex flex-wrap items-center gap-4 border-b border-[#1F2937] px-4 py-2.5 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-4 border-b border-[#2B3139] px-4 py-2.5 font-mono text-xs">
           {[
             { id: 'positions', label: `Positions (${state.positions.length})` },
             { id: 'orders', label: `Open Limit Orders (${state.pendingOrders.length})` },
@@ -711,8 +711,8 @@ export function MarginTerminalPage() {
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
               className={`py-1 font-semibold transition ${
                 activeTab === tab.id
-                  ? 'text-[#F9FAFB] underline underline-offset-8'
-                  : 'text-[#6B7280] hover:text-[#F9FAFB]'
+                  ? 'text-[#EAECEF] underline underline-offset-8'
+                  : 'text-[#5E6673] hover:text-[#EAECEF]'
               }`}
             >
               {tab.label}
@@ -723,13 +723,13 @@ export function MarginTerminalPage() {
         <div className="overflow-x-auto">
           {activeTab === 'positions' && (
             state.positions.length === 0 ? (
-              <div className="flex flex-col items-center justify-center gap-1 py-10 text-xs text-[#6B7280]">
+              <div className="flex flex-col items-center justify-center gap-1 py-10 text-xs text-[#5E6673]">
                 <Activity className="h-5 w-5" />
                 <span>No open margin positions.</span>
               </div>
             ) : (
               <table className="w-full text-left font-mono text-xs">
-                <thead className="border-b border-[#1F2937] bg-[#050814] text-[10px] uppercase text-[#6B7280]">
+                <thead className="border-b border-[#2B3139] bg-[#0B0E11] text-[10px] uppercase text-[#5E6673]">
                   <tr>
                     <th className="px-4 py-2.5">Contract</th>
                     <th className="px-4 py-2.5">Size</th>
@@ -741,7 +741,7 @@ export function MarginTerminalPage() {
                     <th className="px-4 py-2.5 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1F2937]/70">
+                <tbody className="divide-y divide-[#2B3139]/70">
                   {state.positions.map((pos) => {
                     const mp = priceBySymbol[pos.symbol] ?? pos.entryPrice;
                     const pnl = calculateUnrealizedPnl(pos.side, pos.entryPrice, mp, pos.quantity);
@@ -757,25 +757,25 @@ export function MarginTerminalPage() {
                     );
                     const ratio = calculateMarginRatio(pos.collateral, pnl, mp, pos.quantity);
                     return (
-                      <tr key={pos.id} className="hover:bg-[#1F2937]/30">
+                      <tr key={pos.id} className="hover:bg-[#2B3139]/30">
                         <td className="whitespace-nowrap px-4 py-3">
-                          <span className="font-bold text-[#F9FAFB]">{pos.symbol}</span>
+                          <span className="font-bold text-[#EAECEF]">{pos.symbol}</span>
                           <span
                             className={`ml-2 rounded px-1.5 py-0.5 text-[10px] font-bold ${
                               pos.side === 'LONG'
-                                ? 'bg-[#10B981]/15 text-[#10B981]'
-                                : 'bg-[#F43F5E]/15 text-[#F43F5E]'
+                                ? 'bg-[#0ECB81]/15 text-[#0ECB81]'
+                                : 'bg-[#F6465D]/15 text-[#F6465D]'
                             }`}
                           >
                             {pos.side} {pos.leverage}x
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-[#F9FAFB]">{pos.quantity.toFixed(4)}</td>
-                        <td className="px-4 py-3 text-[#9CA3AF]">${pos.entryPrice.toLocaleString()}</td>
-                        <td className="px-4 py-3 text-[#F9FAFB]">${mp.toLocaleString()}</td>
+                        <td className="px-4 py-3 text-[#EAECEF]">{pos.quantity.toFixed(4)}</td>
+                        <td className="px-4 py-3 text-[#848E9C]">${pos.entryPrice.toLocaleString()}</td>
+                        <td className="px-4 py-3 text-[#EAECEF]">${mp.toLocaleString()}</td>
                         <td className="px-4 py-3 text-[#F0B90B]">${liq.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>
-                        <td className="px-4 py-3 text-[#9CA3AF]">{ratio.toFixed(2)}%</td>
-                        <td className={`px-4 py-3 font-semibold ${pnl >= 0 ? 'text-[#10B981]' : 'text-[#F43F5E]'}`}>
+                        <td className="px-4 py-3 text-[#848E9C]">{ratio.toFixed(2)}%</td>
+                        <td className={`px-4 py-3 font-semibold ${pnl >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>
                           {pnl >= 0 ? '+' : ''}
                           {pnl.toFixed(2)} ({roe >= 0 ? '+' : ''}
                           {roe.toFixed(1)}%)
@@ -784,7 +784,7 @@ export function MarginTerminalPage() {
                           <button
                             type="button"
                             onClick={() => handleClosePosition(pos)}
-                            className="rounded border border-[#6B7280]/50 bg-[#1F2937] px-2.5 py-1 text-[10px] font-semibold text-[#F9FAFB] hover:border-[#F9FAFB]"
+                            className="rounded border border-[#5E6673]/50 bg-[#2B3139] px-2.5 py-1 text-[10px] font-semibold text-[#EAECEF] hover:border-[#EAECEF]"
                           >
                             Close Market
                           </button>
@@ -799,10 +799,10 @@ export function MarginTerminalPage() {
 
           {activeTab === 'orders' && (
             state.pendingOrders.length === 0 ? (
-              <div className="py-10 text-center text-xs text-[#6B7280]">No open limit orders.</div>
+              <div className="py-10 text-center text-xs text-[#5E6673]">No open limit orders.</div>
             ) : (
               <table className="w-full text-left font-mono text-xs">
-                <thead className="border-b border-[#1F2937] bg-[#050814] text-[10px] uppercase text-[#6B7280]">
+                <thead className="border-b border-[#2B3139] bg-[#0B0E11] text-[10px] uppercase text-[#5E6673]">
                   <tr>
                     <th className="px-4 py-2.5">Contract</th>
                     <th className="px-4 py-2.5">Side</th>
@@ -812,21 +812,21 @@ export function MarginTerminalPage() {
                     <th className="px-4 py-2.5 text-right">Cancel</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1F2937]/70">
+                <tbody className="divide-y divide-[#2B3139]/70">
                   {state.pendingOrders.map((ord) => (
                     <tr key={ord.id}>
-                      <td className="px-4 py-3 font-bold text-[#F9FAFB]">{ord.symbol}</td>
-                      <td className={`px-4 py-3 ${ord.side === 'LONG' ? 'text-[#10B981]' : 'text-[#F43F5E]'}`}>
+                      <td className="px-4 py-3 font-bold text-[#EAECEF]">{ord.symbol}</td>
+                      <td className={`px-4 py-3 ${ord.side === 'LONG' ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>
                         {ord.side} {ord.leverage}x
                       </td>
-                      <td className="px-4 py-3 text-[#F9FAFB]">${ord.limitPrice.toLocaleString()}</td>
-                      <td className="px-4 py-3 text-[#9CA3AF]">{ord.quantity.toFixed(4)}</td>
-                      <td className="px-4 py-3 text-[#F9FAFB]">{ord.collateral.toFixed(2)} USDT</td>
+                      <td className="px-4 py-3 text-[#EAECEF]">${ord.limitPrice.toLocaleString()}</td>
+                      <td className="px-4 py-3 text-[#848E9C]">{ord.quantity.toFixed(4)}</td>
+                      <td className="px-4 py-3 text-[#EAECEF]">{ord.collateral.toFixed(2)} USDT</td>
                       <td className="px-4 py-3 text-right">
                         <button
                           type="button"
                           onClick={() => handleCancelOrder(ord)}
-                          className="inline-flex items-center gap-1 rounded border border-[#1F2937] px-2 py-1 text-[10px] text-[#9CA3AF] hover:border-[#F43F5E] hover:text-[#F43F5E]"
+                          className="inline-flex items-center gap-1 rounded border border-[#2B3139] px-2 py-1 text-[10px] text-[#848E9C] hover:border-[#F6465D] hover:text-[#F6465D]"
                         >
                           <X className="h-3 w-3" /> Cancel
                         </button>
@@ -840,10 +840,10 @@ export function MarginTerminalPage() {
 
           {activeTab === 'history' && (
             state.closedTrades.length === 0 ? (
-              <div className="py-10 text-center text-xs text-[#6B7280]">No closed margin trades yet.</div>
+              <div className="py-10 text-center text-xs text-[#5E6673]">No closed margin trades yet.</div>
             ) : (
               <table className="w-full text-left font-mono text-xs">
-                <thead className="border-b border-[#1F2937] bg-[#050814] text-[10px] uppercase text-[#6B7280]">
+                <thead className="border-b border-[#2B3139] bg-[#0B0E11] text-[10px] uppercase text-[#5E6673]">
                   <tr>
                     <th className="px-4 py-2.5">Contract</th>
                     <th className="px-4 py-2.5">Side</th>
@@ -853,22 +853,22 @@ export function MarginTerminalPage() {
                     <th className="px-4 py-2.5 text-right">Time</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1F2937]/70">
+                <tbody className="divide-y divide-[#2B3139]/70">
                   {state.closedTrades.map((tr) => (
                     <tr key={tr.id}>
-                      <td className="px-4 py-3 font-bold text-[#F9FAFB]">{tr.symbol}</td>
-                      <td className={`px-4 py-3 ${tr.side === 'LONG' ? 'text-[#10B981]' : 'text-[#F43F5E]'}`}>
+                      <td className="px-4 py-3 font-bold text-[#EAECEF]">{tr.symbol}</td>
+                      <td className={`px-4 py-3 ${tr.side === 'LONG' ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>
                         {tr.side} {tr.leverage}x
                       </td>
-                      <td className="px-4 py-3 text-[#9CA3AF]">
+                      <td className="px-4 py-3 text-[#848E9C]">
                         ${tr.entryPrice.toLocaleString()} → ${tr.exitPrice.toLocaleString()}
                       </td>
-                      <td className={`px-4 py-3 font-semibold ${tr.realizedPnl >= 0 ? 'text-[#10B981]' : 'text-[#F43F5E]'}`}>
+                      <td className={`px-4 py-3 font-semibold ${tr.realizedPnl >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>
                         {tr.realizedPnl >= 0 ? '+' : ''}
                         {tr.realizedPnl.toFixed(2)} USDT
                       </td>
-                      <td className="px-4 py-3 text-[#9CA3AF]">{tr.reason}</td>
-                      <td className="px-4 py-3 text-right text-[#6B7280]">
+                      <td className="px-4 py-3 text-[#848E9C]">{tr.reason}</td>
+                      <td className="px-4 py-3 text-right text-[#5E6673]">
                         {new Date(tr.closedAt).toLocaleTimeString()}
                       </td>
                     </tr>
