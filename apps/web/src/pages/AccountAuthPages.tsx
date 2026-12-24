@@ -7,6 +7,7 @@ import {
   Fingerprint,
   KeyRound,
   Mail,
+  Play,
   ShieldCheck,
   Smartphone,
 } from 'lucide-react';
@@ -498,6 +499,32 @@ export function LoginPage() {
     return () => window.clearTimeout(id);
   }, [resendCooldown]);
 
+  const demoLoginMutation = useMutation({
+    mutationFn: async () => {
+      if (!getApiBaseUrl()) return null;
+      return exchangeApi.demoLogin();
+    },
+    onSuccess: (session) => {
+      setErrorMsg(null);
+      if (session) {
+        applySession(session);
+      } else {
+        applyPreviewSession({ email: 'demo@exchanger.local', displayName: 'demo_trader' });
+      }
+      navigate('/exchange/BTC-USDT', { replace: true });
+    },
+    onError: (err) => {
+      const isStaticOrOffline =
+        !(err instanceof ApiError) || err.status === 0 || err.status === 404 || err.status === 405;
+      if (isStaticOrOffline) {
+        applyPreviewSession({ email: 'demo@exchanger.local', displayName: 'demo_trader' });
+        navigate('/exchange/BTC-USDT', { replace: true });
+        return;
+      }
+      setErrorMsg(err instanceof ApiError ? err.message : 'Unable to start demo session');
+    },
+  });
+
   const sendMailOtpMutation = useMutation({
     mutationFn: () => {
       if (!getApiBaseUrl()) {
@@ -887,6 +914,27 @@ export function LoginPage() {
                 </a>
               </div>
             )}
+
+            <button
+              type="button"
+              onClick={() => {
+                setErrorMsg(null);
+                demoLoginMutation.mutate();
+              }}
+              disabled={demoLoginMutation.isPending}
+              className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#F0B90B]/40 bg-[#F0B90B]/10 px-4 py-3 text-left transition-colors hover:border-[#F0B90B] hover:bg-[#F0B90B]/15 disabled:opacity-50"
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#F0B90B]">
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  <span>{demoLoginMutation.isPending ? 'Loading Demo Account...' : 'Try Demo Account'}</span>
+                </div>
+                <div className="mt-0.5 truncate font-mono text-[10px] text-[#9CA3AF]">
+                  $25,000 USDT · 0.25 BTC · 3 ETH · 25 SOL (paper funds)
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 shrink-0 text-[#F0B90B]" />
+            </button>
           </div>
         )}
       </div>

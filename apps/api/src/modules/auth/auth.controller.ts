@@ -57,6 +57,14 @@ export class AuthController {
     return this.authService.login(body, this.extractMeta(req));
   }
 
+  @Post('demo-login')
+  @Throttle({ default: { limit: 15, ttl: 60000 } })
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Sign into dedicated paper-trading demo account with pre-funded simulated balances' })
+  demoLogin(@Req() req: Request) {
+    return this.authService.demoLogin(this.extractMeta(req));
+  }
+
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Rotate refresh token and issue new access token' })

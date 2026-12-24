@@ -206,6 +206,10 @@ export const exchangeApi = {
       method: 'POST',
       body: payload,
     }),
+  demoLogin: () =>
+    apiRequest<AuthSessionResponse>('/auth/demo-login', {
+      method: 'POST',
+    }),
   logout: () => apiRequest<{ loggedOut: boolean }>('/auth/logout', { method: 'POST', auth: true }),
   verifyEmail: (token: string) =>
     apiRequest<{ verified: boolean }>('/auth/verify-email', { method: 'POST', body: { token } }),
@@ -482,8 +486,41 @@ export const exchangeApi = {
   },
 
   // Wallets, Ledger & Portfolio
-  getWallets: () =>
-    API_BASE_URL ? apiRequest<WalletBalanceDto[]>('/wallets', { auth: true }) : Promise.resolve([]),
+  getWallets: () => {
+    if (API_BASE_URL) return apiRequest<WalletBalanceDto[]>('/wallets', { auth: true });
+    // Static hosting (GitHub Pages): expose demo wallets ONLY for the explicit demo account preview.
+    try {
+      const raw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('exchanger_preview_user') : null;
+      if (raw && raw.includes('demo@exchanger.local')) {
+        const now = new Date().toISOString();
+        const items: Array<[string, string, number, string]> = [
+          ['USDT', 'Tether USD', 6, '25000'],
+          ['BTC', 'Bitcoin', 8, '0.25'],
+          ['ETH', 'Ethereum', 8, '3'],
+          ['SOL', 'Solana', 6, '25'],
+          ['BNB', 'BNB', 6, '5'],
+          ['XRP', 'XRP', 4, '2000'],
+        ];
+        return Promise.resolve(
+          items.map(([sym, name, dec, amt]) => ({
+            assetId: `demo-${sym.toLowerCase()}`,
+            assetSymbol: sym,
+            assetName: name,
+            decimals: dec,
+            availableBalance: amt,
+            lockedBalance: '0',
+            totalBalance: amt,
+            estimatedUsdtValue: sym === 'USDT' ? amt : '0',
+            isSimulated: true,
+            updatedAt: now,
+          })),
+        );
+      }
+    } catch {
+      // ignore storage failure
+    }
+    return Promise.resolve([]);
+  },
   getHotWalletOverview: () =>
     API_BASE_URL
       ? apiRequest<HotWalletOverviewDto>('/wallets/hot-wallet', { auth: true })

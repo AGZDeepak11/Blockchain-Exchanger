@@ -69,6 +69,7 @@ describe('AuthService Registration & Env Coercion', () => {
       configService,
       auditService,
       notifications,
+      {} as never,
     );
 
     const res = await auth.register(
@@ -139,6 +140,7 @@ describe('AuthService Registration & Env Coercion', () => {
       configService,
       { record: async () => undefined } as never,
       { create: async () => undefined } as never,
+      {} as never,
     );
 
     const otpRes = await auth.requestMailOtp('trader@visionx.local');
@@ -325,6 +327,7 @@ describe('AuthService Registration & Env Coercion', () => {
       configService,
       { record: async () => undefined } as never,
       { create: async () => undefined } as never,
+      {} as never,
     );
 
     const status = auth.getGoogleOAuthConfig();
@@ -393,6 +396,7 @@ describe('AuthService Registration & Env Coercion', () => {
       configService,
       { record: async () => undefined } as never,
       { create: async () => undefined } as never,
+      {} as never,
     );
 
     const status = auth.getGoogleOAuthConfig();

@@ -13,6 +13,8 @@ import { Algorithm, hash as argon2Hash, verify as argon2Verify } from '@node-rs/
 import {
   AuditSeverity,
   LedgerAccountType,
+  LedgerEntryDirection,
+  LedgerTransactionType,
   NotificationType,
   RoleType as PrismaRoleType,
   UserStatus,
@@ -32,6 +34,7 @@ authenticator.options = { window: 2 };
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { RedisService } from '../../common/redis/redis.service';
 import { AuditService } from '../audit/audit.module';
+import { LedgerService } from '../ledger/ledger.module';
 import { NotificationsService } from '../notifications/notifications.module';
 import {
   dispatchOtpMail,
@@ -60,6 +63,7 @@ export class AuthService {
     private readonly configService: ConfigService,
     private readonly auditService: AuditService,
     private readonly notifications: NotificationsService,
+    private readonly ledgerService: LedgerService,
   ) {}
 
   private hashToken(token: string): string {
@@ -1662,5 +1666,121 @@ export class AuthService {
 
     const user = await this.upsertGoogleUser({ sub: info.sub, email: info.email });
     return this.completeGoogleSessionForUser(user.id, input.totpCode, meta);
+  }
+
+  /**
+   * Dedicated paper-trading Demo Account login (simulation mode only).
+   * Regular /register, Google OAuth, and Mail OTP accounts always start at 0.00.
+   * Credits balanced double-entry demo funds only for zero-balance demo assets.
+   */
+  async demoLogin(meta: { ipAddress?: string; userAgent?: string }): Promise<AuthSessionResponse> {
+    const demoEmail = 'demo@exchanger.local';
+    const demoUsername = 'demo_trader';
+    const demoGrants: Array<{ symbol: string; amount: string }> = [
+      { symbol: 'USDT', amount: '25000' },
+      { symbol: 'BTC', amount: '0.25' },
+      { symbol: 'ETH', amount: '3' },
+      { symbol: 'SOL', amount: '25' },
+      { symbol: 'BNB', amount: '5' },
+      { symbol: 'XRP', amount: '2000' },
+    ];
+
+    let user = await this.prisma.user.findUnique({
+      where: { email: demoEmail },
+      include: { roles: true, kycRecords: { take: 1, orderBy: { createdAt: 'desc' } }, _count: { select: { passkeys: true } } },
+    });
+
+    if (!user) {
+      const randomPassword = randomBytes(32).toString('hex');
+      const passwordHash = await this.hashPassword(randomPassword);
+      user = await this.prisma.user.create({
+        data: {
+          email: demoEmail,
+          username: demoUsername,
+          passwordHash,
+          status: UserStatus.ACTIVE,
+          emailVerifiedAt: new Date(),
+          isSimulatedAccount: true,
+          roles: {
+            create: { role: PrismaRoleType.TRADER },
+          },
+        },
+        include: { roles: true, kycRecords: { take: 1, orderBy: { createdAt: 'desc' } }, _count: { select: { passkeys: true } } },
+      });
+    } else if (user.status !== UserStatus.ACTIVE) {
+      user = await this.prisma.user.update({
+        where: { id: user.id },
+        data: { status: UserStatus.ACTIVE, failedLoginAttempts: 0, lockedUntil: null },
+        include: { roles: true, kycRecords: { take: 1, orderBy: { createdAt: 'desc' } }, _count: { select: { passkeys: true } } },
+      });
+    }
+
+    const demoUserId = user.id;
+
+    // Fund zero-balance demo assets atomically via double-entry SIMULATED_DEPOSIT
+    await this.prisma.$transaction(async (tx) => {
+      const assets = await tx.asset.findMany({
+        where: { symbol: { in: demoGrants.map((g) => g.symbol) } },
+      });
+      const assetBySymbol = new Map(assets.map((a) => [a.symbol, a]));
+
+      for (const grant of demoGrants) {
+        const asset = assetBySymbol.get(grant.symbol);
+        if (!asset) continue;
+
+        const { available, locked } = await this.ledgerService.getOrCreateUserAccounts(
+          tx,
+          demoUserId,
+          asset.id,
+          asset.symbol,
+        );
+
+        const totalBal = Number(available.balance) + Number(locked.balance);
+        if (totalBal > 0) continue;
+
+        const sysPool = await this.ledgerService.getSystemAccount(
+          tx,
+          asset.id,
+          asset.symbol,
+          LedgerAccountType.SIMULATED_DEPOSIT_POOL,
+        );
+
+        await this.ledgerService.postBalancedTransaction(tx, {
+          idempotencyKey: `demo-seed:${demoUserId}:${asset.symbol}`,
+          txType: LedgerTransactionType.SIMULATED_DEPOSIT,
+          referenceType: 'DEMO_ACCOUNT_SEED',
+          referenceId: `${demoUserId}:${asset.symbol}`,
+          description: `Demo paper-trading starting grant (${grant.amount} ${asset.symbol})`,
+          metadata: { isDemoGrant: true, noRealValue: true },
+          postings: [
+            {
+              accountId: sysPool.id,
+              assetId: asset.id,
+              direction: LedgerEntryDirection.DEBIT,
+              amount: grant.amount,
+            },
+            {
+              accountId: available.id,
+              assetId: asset.id,
+              direction: LedgerEntryDirection.CREDIT,
+              amount: grant.amount,
+            },
+          ],
+        });
+      }
+    });
+
+    await this.auditService.record({
+      actorId: demoUserId,
+      action: 'AUTH_DEMO_LOGIN',
+      targetType: 'User',
+      targetId: demoUserId,
+      severity: AuditSeverity.INFO,
+      ipAddress: meta.ipAddress,
+      userAgent: meta.userAgent,
+      details: { email: demoEmail, isSimulatedAccount: true },
+    });
+
+    return this.issueSessionTokens(user, meta);
   }
 }
