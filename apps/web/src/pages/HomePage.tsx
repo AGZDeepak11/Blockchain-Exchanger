@@ -284,6 +284,45 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Binance & Bybit Full Module Launch Grid */}
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-base font-semibold text-[#F9FAFB]">Exchange Suite Modules</h2>
+          <p className="font-mono text-xs text-[#9CA3AF]">
+            Complete trading, derivatives, Web3 aggregation, earn pools, and API tooling
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { to: '/exchange/BTC-USDT', title: 'Dual Exchange', tag: 'SPOT', desc: 'Binance/Bybit dual buy-sell workspace with live charts and order book.' },
+            { to: '/margin', title: 'Perpetuals / Margin', tag: 'SIM 25x', desc: 'Isolated & Cross Long/Short simulator with funding rates and TP/SL.' },
+            { to: '/dex', title: 'DEX Aggregator', tag: 'MULTI-CHAIN', desc: 'ParaSwap v5 live quotes and net gas route comparison across 6 chains.' },
+            { to: '/liquidity', title: 'Earn & Pools', tag: 'VERIFIED', desc: 'Live DeFiLlama on-chain TVL, base vs. reward APY, and IL risk explorer.' },
+            { to: '/exchanger', title: 'Instant Convert', tag: 'SWAP', desc: 'Fast pair conversion with search and live spread preview.' },
+            { to: '/wallet', title: 'Unified Wallet', tag: 'WEB3 + SIM', desc: 'Simulated spot balances alongside MetaMask, Phantom & Bitcoin wallet hub.' },
+            { to: '/portfolio', title: 'Portfolio Analytics', tag: 'LEDGER', desc: 'Allocation breakdown, zero-balance honest state, and P&L tracking.' },
+            { to: '/api-management', title: 'API Portal', tag: 'DEV KEYS', desc: 'Scoped read/trade keys with IP allowlisting and one-time secret display.' },
+          ].map((mod) => (
+            <Link key={mod.to} to={mod.to}>
+              <GlassPanel hoverable className="flex h-full flex-col justify-between p-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-semibold text-[#F9FAFB]">{mod.title}</span>
+                    <span className="rounded border border-[#1F2937] bg-[#050814] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#10B981]">
+                      {mod.tag}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3AF]">{mod.desc}</p>
+                </div>
+                <div className="mt-3 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#F9FAFB]">
+                  Open module <ArrowRight className="h-3 w-3" />
+                </div>
+              </GlassPanel>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Architecture Pillars */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[

@@ -46,8 +46,17 @@ const NotificationsPage = lazy(() =>
 const SecurityKycPage = lazy(() =>
   import('./pages/SecurityKycPage').then((m) => ({ default: m.SecurityKycPage })),
 );
-const ModulePlaceholderPage = lazy(() =>
-  import('./pages/ModulePlaceholderPage').then((m) => ({ default: m.ModulePlaceholderPage })),
+const MarginTerminalPage = lazy(() =>
+  import('./pages/MarginTerminalPage').then((m) => ({ default: m.MarginTerminalPage })),
+);
+const DexAggregatorPage = lazy(() =>
+  import('./pages/DexAggregatorPage').then((m) => ({ default: m.DexAggregatorPage })),
+);
+const LiquidityPoolsPage = lazy(() =>
+  import('./pages/LiquidityPoolsPage').then((m) => ({ default: m.LiquidityPoolsPage })),
+);
+const ApiManagementPage = lazy(() =>
+  import('./pages/ApiManagementPage').then((m) => ({ default: m.ApiManagementPage })),
 );
 
 function RouteLoadingFallback() {
@@ -109,80 +118,10 @@ export function App() {
                     <Route path="/notifications" element={<NotificationsPage />} />
                     <Route path="/settings" element={<SecurityKycPage />} />
                     <Route path="/security" element={<Navigate to="/settings" replace />} />
-                    <Route
-                      path="/margin"
-                      element={
-                        <ModulePlaceholderPage
-                          title="Simulated Margin Trading"
-                          phase="Phase 9"
-                          description="Independent simulated cross/isolated margin subsystem with collateral validation, mark price monitoring, liquidation estimation, and risk alerts."
-                          capabilities={[
-                            'Cross and isolated margin accounts with configurable leverage limits',
-                            'Long/short simulated positions with entry price, mark price, and margin ratio',
-                            'Unrealized/realized P&L and estimated liquidation price calculation services',
-                            'Maintenance margin and risk-event alert pipeline',
-                          ]}
-                          safetyNote="Real borrowing, lending, and leveraged execution are strictly disabled. Phase 9 implements isolated paper-trading margin simulation only."
-                        />
-                      }
-                    />
-                    <Route
-                      path="/dex"
-                      element={
-                        <ModulePlaceholderPage
-                          title="DEX Aggregator"
-                          phase="Phase 7"
-                          description="Provider-independent swap aggregation comparing normalized quotes across officially supported decentralized exchange APIs."
-                          capabilities={[
-                            'Adapter architecture for 0x, 1inch, Uniswap, and PancakeSwap quotes',
-                            'Net expected output comparison after gas estimates and slippage checks',
-                            'Price impact warnings, quote expiration, and chain/token validation',
-                            'Pre-sign transaction simulation and confirmation hash tracking',
-                          ]}
-                          safetyNote="Quotes are never presented as executable before passing chain, token address, slippage, and simulation validation."
-                          primaryCtaTo="/exchanger"
-                          primaryCtaLabel="Open Internal Swap"
-                        />
-                      }
-                    />
-                    <Route
-                      path="/liquidity"
-                      element={
-                        <ModulePlaceholderPage
-                          title="Liquidity Pools Analytics"
-                          phase="Phase 8"
-                          description="Multi-chain pool discovery displaying verified liquidity reserves, trading volume, fee tiers, and clearly labeled APR estimates."
-                          capabilities={[
-                            'Pool discovery by token pair, network, TVL, volume, and fee tier',
-                            'Clear separation between verified on-chain metrics and estimated APR',
-                            'Read-only LP token balances and position tracking interfaces',
-                            'Future add/remove liquidity flows gated behind wallet simulation',
-                          ]}
-                          safetyNote="EXCHANGER never fabricates TVL, pool volume, or yield APR figures."
-                          primaryCtaTo="/markets"
-                          primaryCtaLabel="Explore Markets"
-                        />
-                      }
-                    />
-                    <Route
-                      path="/api-management"
-                      element={
-                        <ModulePlaceholderPage
-                          title="API Key Management"
-                          phase="Phase 2"
-                          description="Create, scope, rotate, and revoke encrypted exchange API credentials with strict permission boundaries and audit logs."
-                          capabilities={[
-                            'Read-only vs trade-scoped API credential generation with IP allowlists',
-                            'Encryption at rest using KMS-compatible secrets management',
-                            'Immediate key revocation and request-level audit logging',
-                            'Per-key rate limits and signature replay protection',
-                          ]}
-                          safetyNote="API credentials are never logged or returned in plaintext after initial creation."
-                          primaryCtaTo="/settings"
-                          primaryCtaLabel="Open Security Settings"
-                        />
-                      }
-                    />
+                    <Route path="/margin" element={<MarginTerminalPage />} />
+                    <Route path="/dex" element={<DexAggregatorPage />} />
+                    <Route path="/liquidity" element={<LiquidityPoolsPage />} />
+                    <Route path="/api-management" element={<ApiManagementPage />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Route>
               </Routes>

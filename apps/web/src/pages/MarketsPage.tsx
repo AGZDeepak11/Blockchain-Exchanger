@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeftRight, Radio, Search, Star } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowLeftRight, Flame, Radio, Search, Star, TrendingDown, TrendingUp } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GlassPanel } from '../components/GlassPrimitives';
 import {
@@ -12,11 +12,16 @@ import {
 import { useAuth } from '../lib/auth-context';
 import { useLiveExternalMarket } from '../lib/live-market-feed';
 
+type MarketTab = 'all' | 'watchlist' | 'gainers' | 'losers';
+type SortKey = 'symbol' | 'price' | 'change' | 'volume';
+
 export function MarketsPage() {
   const { isAuthenticated } = useAuth();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState('');
-  const [watchlistOnly, setWatchlistOnly] = useState(false);
+  const [tab, setTab] = useState<MarketTab>('all');
+  const [sortBy, setSortBy] = useState<SortKey>('volume');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
 
   const { data: pairs = [] } = useQuery({
     queryKey: ['trading-pairs'],
@@ -48,14 +53,91 @@ export function MarketsPage() {
     },
   });
 
-  const filtered = tickers.filter((t) => {
-    const matchesSearch = t.symbol.toLowerCase().includes(search.trim().toLowerCase());
-    const matchesWatchlist = !watchlistOnly || watchlist.includes(t.symbol);
-    return matchesSearch && matchesWatchlist;
-  });
+  const highlights = useMemo(() => {
+    const valid = tickers.filter((t) => Number(t.lastPrice) > 0);
+    const byGain = [...valid].sort(
+      (a, b) => Number(b.priceChangePercent24h) - Number(a.priceChangePercent24h),
+    );
+    const byVol = [...valid].sort(
+      (a, b) => (Number(b.quoteVolume24h) || 0) - (Number(a.quoteVolume24h) || 0),
+    );
+    return {
+      topGainer: byGain[0],
+      topLoser: byGain[byGain.length - 1],
+      topVolume: byVol[0],
+    };
+  }, [tickers]);
+
+  const handleSort = (key: SortKey) => {
+    if (sortBy === key) {
+      setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
+    } else {
+      setSortBy(key);
+      setSortDir('desc');
+    }
+  };
+
+  const filtered = useMemo(() => {
+    return tickers
+      .filter((t) => {
+        const matchesSearch = t.symbol.toLowerCase().includes(search.trim().toLowerCase());
+        if (!matchesSearch) return false;
+        if (tab === 'watchlist') return watchlist.includes(t.symbol);
+        if (tab === 'gainers') return Number(t.priceChangePercent24h) > 0;
+        if (tab === 'losers') return Number(t.priceChangePercent24h) < 0;
+        return true;
+      })
+      .sort((a, b) => {
+        const mult = sortDir === 'desc' ? -1 : 1;
+        if (sortBy === 'symbol') return a.symbol.localeCompare(b.symbol) * mult;
+        if (sortBy === 'price') return (Number(a.lastPrice) - Number(b.lastPrice)) * mult;
+        if (sortBy === 'change') {
+          return (Number(a.priceChangePercent24h) - Number(b.priceChangePercent24h)) * mult;
+        }
+        return ((Number(a.quoteVolume24h) || 0) - (Number(b.quoteVolume24h) || 0)) * mult;
+      });
+  }, [tickers, search, tab, watchlist, sortBy, sortDir]);
 
   return (
     <div className="mx-auto max-w-[1560px] space-y-5 px-4 py-6 sm:px-6">
+      {/* Binance / Bybit Top Movers Strip */}
+      {tickers.length > 0 && (
+        <div className="grid gap-3 md:grid-cols-3">
+          {[
+            { label: 'Top Gainer', icon: TrendingUp, item: highlights.topGainer, accent: 'text-[#10B981]' },
+            { label: 'Top Loser', icon: TrendingDown, item: highlights.topLoser, accent: 'text-[#F43F5E]' },
+            { label: 'Highest 24h Volume', icon: Flame, item: highlights.topVolume, accent: 'text-[#F0B90B]' },
+          ].map(({ label, icon: Icon, item, accent }) => {
+            if (!item) return null;
+            const pair = pairs.find((p) => p.symbol === item.symbol);
+            const precision = resolveQuotePrecision(pair);
+            const pct = Number(item.priceChangePercent24h);
+            return (
+              <Link key={label} to={`/exchange/${item.symbol.replace('/', '-')}`}>
+                <GlassPanel hoverable className="flex items-center justify-between p-4">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#6B7280]">
+                      <Icon className={`h-3.5 w-3.5 ${accent}`} />
+                      {label}
+                    </div>
+                    <div className="font-mono text-sm font-bold text-[#F9FAFB]">{item.symbol}</div>
+                  </div>
+                  <div className="text-right font-mono tabular-nums">
+                    <div className="text-sm font-bold text-[#F9FAFB]">
+                      ${formatPriceWithPrecision(item.lastPrice, precision)}
+                    </div>
+                    <div className={`text-[11px] font-semibold ${pct >= 0 ? 'text-[#10B981]' : 'text-[#F43F5E]'}`}>
+                      {pct >= 0 ? '+' : ''}
+                      {pct.toFixed(2)}%
+                    </div>
+                  </div>
+                </GlassPanel>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+
       <GlassPanel className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -77,7 +159,7 @@ export function MarketsPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="hidden rounded-xl border border-[#1F2937] bg-[#050814] px-3 py-1.5 font-mono text-[11px] xl:block">
             <span className="text-[#9CA3AF]">24H Feed Vol: </span>
             <span className="font-semibold text-[#F9FAFB]">
@@ -94,34 +176,59 @@ export function MarketsPage() {
               className="glass-input h-9 rounded-xl pl-8 pr-3.5 text-xs text-[#F9FAFB] placeholder:text-[#6B7280]"
             />
           </div>
-
-          {isAuthenticated && (
-            <button
-              type="button"
-              onClick={() => setWatchlistOnly((v) => !v)}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition ${
-                watchlistOnly
-                  ? 'border-[#6B7280]/60 bg-[#1F2937] text-[#F9FAFB]'
-                  : 'border-[#1F2937] bg-[#101522] text-[#D1D5DB] hover:text-[#F9FAFB]'
-              }`}
-            >
-              <Star className={`h-3.5 w-3.5 ${watchlistOnly ? 'fill-current' : ''}`} />
-              Watchlist ({watchlist.length})
-            </button>
-          )}
         </div>
       </GlassPanel>
+
+      {/* Category Tabs */}
+      <div className="flex flex-wrap items-center gap-2">
+        {[
+          { id: 'all', label: `All Spot (${tickers.length})` },
+          ...(isAuthenticated ? [{ id: 'watchlist', label: `Watchlist (${watchlist.length})` }] : []),
+          { id: 'gainers', label: 'Top Gainers' },
+          { id: 'losers', label: 'Top Losers' },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setTab(item.id as MarketTab)}
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 font-mono text-[11px] font-semibold transition ${
+              tab === item.id
+                ? 'border-[#F9FAFB] bg-[#1F2937] text-[#F9FAFB]'
+                : 'border-[#1F2937] bg-[#101522] text-[#9CA3AF] hover:text-[#F9FAFB]'
+            }`}
+          >
+            {item.id === 'watchlist' && <Star className="h-3 w-3 fill-current" />}
+            {item.label}
+          </button>
+        ))}
+      </div>
 
       <GlassPanel className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-[#1F2937] bg-[#050814] font-mono text-[10px] uppercase tracking-wider text-[#6B7280]">
               <tr>
-                <th className="whitespace-nowrap px-4 py-3">Pair</th>
-                <th className="whitespace-nowrap px-3 py-3 text-right">Price</th>
-                <th className="whitespace-nowrap px-3 py-3 text-right">24h</th>
+                <th className="whitespace-nowrap px-4 py-3">
+                  <button type="button" onClick={() => handleSort('symbol')} className="hover:text-[#F9FAFB]">
+                    Pair {sortBy === 'symbol' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
+                  </button>
+                </th>
+                <th className="whitespace-nowrap px-3 py-3 text-right">
+                  <button type="button" onClick={() => handleSort('price')} className="hover:text-[#F9FAFB]">
+                    Price {sortBy === 'price' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
+                  </button>
+                </th>
+                <th className="whitespace-nowrap px-3 py-3 text-right">
+                  <button type="button" onClick={() => handleSort('change')} className="hover:text-[#F9FAFB]">
+                    24h {sortBy === 'change' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
+                  </button>
+                </th>
                 <th className="hidden whitespace-nowrap px-3 py-3 text-right xl:table-cell">24h High / Low</th>
-                <th className="whitespace-nowrap px-3 py-3 text-right">24h Vol</th>
+                <th className="whitespace-nowrap px-3 py-3 text-right">
+                  <button type="button" onClick={() => handleSort('volume')} className="hover:text-[#F9FAFB]">
+                    24h Vol {sortBy === 'volume' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
+                  </button>
+                </th>
                 <th className="hidden whitespace-nowrap px-3 py-3 text-right lg:table-cell">Bid / Ask</th>
                 <th className="whitespace-nowrap px-4 py-3 text-right">Action</th>
               </tr>

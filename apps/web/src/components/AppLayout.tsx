@@ -70,8 +70,8 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: '/wallet', label: 'Wallet', icon: Wallet, match: (p, s) => p === '/wallet' && !s.includes('tab=') },
       { to: '/exchanger', label: 'Swap', icon: ArrowLeftRight, match: (p) => p === '/exchanger' || p === '/convert' },
-      { to: '/dex', label: 'DEX Aggregator', icon: Network, badge: 'P7', match: (p) => p === '/dex' },
-      { to: '/liquidity', label: 'Liquidity', icon: Droplets, badge: 'P8', match: (p) => p === '/liquidity' },
+      { to: '/dex', label: 'DEX Aggregator', icon: Network, match: (p) => p === '/dex' },
+      { to: '/liquidity', label: 'Earn & Pools', icon: Droplets, match: (p) => p === '/liquidity' },
     ],
   },
   {
@@ -188,7 +188,7 @@ export function AppLayout() {
     user?.roles?.some((r) => r === RoleType.ADMIN || r === RoleType.SUPER_ADMIN),
   );
   const tradeMatch = location.pathname.match(/^\/(?:trade|exchange)\/([^/]+)/i);
-  const isWideWorkspace = Boolean(tradeMatch);
+  const isWideWorkspace = Boolean(tradeMatch) || location.pathname === '/margin';
   const activeTradeSymbol = tradeMatch ? tradeMatch[1].replace('-', '/').toUpperCase() : null;
   const { connected: wsConnected } = useExchangeSocket(activeTradeSymbol, isAuthenticated);
 
