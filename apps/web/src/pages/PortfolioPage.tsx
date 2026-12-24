@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { BlurSection, GlassPanel } from '../components/GlassPrimitives';
 import { exchangeApi, formatPriceWithPrecision } from '../lib/exchange-api';
+import { formatAssetAmount, formatUsd } from '../lib/format';
 import { useAuth } from '../lib/auth-context';
 import {
   buildPortfolioEquitySeries,
@@ -499,21 +500,21 @@ export function PortfolioPage() {
                           prev === slice.assetSymbol ? null : slice.assetSymbol,
                         )
                       }
-                      className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left font-mono text-xs transition ${
+                      className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left font-mono text-xs transition ${
                         isSelected
                           ? 'border-[#F0B90B] bg-[#2B3139]'
                           : 'border-[#2B3139] bg-[#161A1E]/75 hover:border-[#5E6673]'
                       }`}
                     >
-                      <span className="flex items-center gap-2">
+                      <span className="flex shrink-0 items-center gap-2">
                         <span
                           className="h-2.5 w-2.5 rounded-full"
                           style={{ backgroundColor: slice.color }}
                         />
                         <span className="font-semibold text-[#EAECEF]">{slice.assetSymbol}</span>
                       </span>
-                      <span className="tabular-nums text-[#D1D5DB]">
-                        ${slice.liveUsdtValueNum.toLocaleString(undefined, { maximumFractionDigits: 2 })}{' '}
+                      <span className="shrink-0 tabular-nums text-[#EAECEF]">
+                        {formatUsd(slice.liveUsdtValueNum)}{' '}
                         <span className="text-[#848E9C]">({slice.allocationPercent}%)</span>
                       </span>
                     </button>
@@ -662,9 +663,11 @@ export function PortfolioPage() {
                       </div>
                     )}
                   </td>
-                  <td className="px-4 py-3.5 text-right text-[#EAECEF]">{a.totalBalance}</td>
+                  <td className="px-4 py-3.5 text-right text-[#EAECEF]">
+                    {formatAssetAmount(a.totalBalance, a.assetSymbol)}
+                  </td>
                   <td className="px-4 py-3.5 text-right font-semibold text-[#EAECEF]">
-                    ${a.usdtValue}
+                    {formatUsd(a.usdtValue)}
                   </td>
                   <td className="px-4 py-3.5 text-right">
                     <div className="flex items-center justify-end gap-2">
@@ -679,10 +682,14 @@ export function PortfolioPage() {
                   </td>
                   <td
                     className={`px-4 py-3.5 text-right font-semibold ${
-                      a.liveUnrealizedPnlNum >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'
+                      a.liveUnrealizedPnlNum > 0
+                        ? 'text-[#0ECB81]'
+                        : a.liveUnrealizedPnlNum < 0
+                          ? 'text-[#F6465D]'
+                          : 'text-[#848E9C]'
                     }`}
                   >
-                    ${a.unrealizedPnlUsdt}
+                    {formatUsd(a.liveUnrealizedPnlNum)}
                   </td>
                   <td className="px-5 py-3.5 text-right">
                     <div className="inline-flex items-center gap-1.5">

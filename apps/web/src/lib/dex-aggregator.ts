@@ -169,7 +169,9 @@ export async function fetchDexQuotes(params: {
     try {
       const amountWei = toBaseUnits(amount, fromToken.decimals);
       const url = `https://apiv5.paraswap.io/prices/?srcToken=${srcAddr}&destToken=${destAddr}&amount=${amountWei}&srcDecimals=${fromToken.decimals}&destDecimals=${toToken.decimals}&side=SELL&network=${chain.id}`;
-      const res = await fetch(url);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const res = await fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
       if (res.ok) {
         const payload = (await res.json()) as {
           priceRoute?: {

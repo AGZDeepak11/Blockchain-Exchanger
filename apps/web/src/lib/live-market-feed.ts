@@ -536,8 +536,8 @@ export function useLiveExternalMarket(opts: {
           (t) =>
             !t.isSynthetic &&
             t.provider !== 'SYNTHETIC' &&
-            !t.sourceLabel.includes('LIVE BROWSER') &&
-            !t.sourceLabel.includes('· LIVE'),
+            !t.isStale &&
+            !t.sourceLabel.includes('LIVE BROWSER'),
         );
 
       if (backendAlreadyLive) {

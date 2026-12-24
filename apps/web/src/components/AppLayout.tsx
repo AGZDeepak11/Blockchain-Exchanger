@@ -16,6 +16,7 @@ import {
   LogOut,
   Menu,
   Network,
+  Search,
   Shield,
   ShieldAlert,
   User,
@@ -25,6 +26,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ExchangerLogo } from './ExchangerLogo';
+import { CommandPalette } from './CommandPalette';
 import {
   exchangeApi,
   formatPriceWithPrecision,
@@ -132,6 +134,7 @@ export function AppLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const navRef = useRef<HTMLDivElement | null>(null);
 
   const isAdmin = Boolean(
@@ -156,10 +159,16 @@ export function AppLayout() {
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((v) => !v);
+        return;
+      }
       if (e.key === 'Escape') {
         setOpenDropdown(null);
         setUserMenuOpen(false);
         setMobileMenuOpen(false);
+        setCommandOpen(false);
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -305,8 +314,21 @@ export function AppLayout() {
             </nav>
           </div>
 
-          {/* Right: Deposit CTA, Wallet, Notifications, Profile */}
+          {/* Right: Quick Search, Deposit CTA, Wallet, Notifications, Profile */}
           <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              className="hidden h-8 items-center gap-2 rounded-md border border-[#2B3139] bg-[#0B0E11] px-2.5 font-mono text-[11px] text-[#848E9C] transition-colors hover:border-[#F0B90B] hover:text-[#EAECEF] md:inline-flex"
+              aria-label="Open quick search"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <span className="hidden xl:inline">Search</span>
+              <kbd className="rounded border border-[#2B3139] bg-[#161A1E] px-1 py-0.5 text-[9px] text-[#5E6673]">
+                Ctrl K
+              </kbd>
+            </button>
+
             <Link
               to="/wallet?tab=deposit"
               className="hidden h-8 items-center gap-1.5 rounded-md bg-[#F0B90B] px-3.5 text-xs font-bold text-[#0B0E11] transition-colors hover:bg-[#FCD535] sm:inline-flex"
@@ -480,6 +502,7 @@ export function AppLayout() {
       </main>
 
       {/* Binance-Style Sticky Bottom Live Ticker Status Bar */}
+      <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
       <footer className="fixed bottom-0 left-0 right-0 z-30 flex h-8 items-center justify-between gap-4 border-t border-[#2B3139] bg-[#161A1E] px-3 font-mono text-[10px]">
         <div className="flex shrink-0 items-center gap-2">
           <span

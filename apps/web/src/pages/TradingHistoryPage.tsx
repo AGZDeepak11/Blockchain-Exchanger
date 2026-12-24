@@ -4,6 +4,7 @@ import { Filter, History } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/GlassPrimitives';
+import { downloadCsv, formatAssetAmount, formatEnumLabel, formatUsd } from '../lib/format';
 import { useAuth } from '../lib/auth-context';
 import { exchangeApi } from '../lib/exchange-api';
 
@@ -71,12 +72,69 @@ export function TradingHistoryPage() {
         title="Trading History"
         subtitle="Orders, executed fills, and audited double-entry wallet ledger movements."
         actions={
-          <Link
-            to="/exchange/BTC-USDT"
-            className="rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3.5 py-2 font-mono text-xs font-semibold text-[#EAECEF] transition-colors hover:border-[#F0B90B] hover:text-[#F0B90B]"
-          >
-            Open Exchange
-          </Link>
+          <div className="flex items-center gap-2">
+            {isAuthenticated && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (tab === 'orders') {
+                    downloadCsv(
+                      'exchanger-orders.csv',
+                      ['Placed', 'Pair', 'Type', 'Side', 'Stop', 'Price', 'Filled', 'Qty', 'Status'],
+                      filteredOrders.map((o) => [
+                        new Date(o.placedAt).toISOString(),
+                        o.symbol,
+                        o.type,
+                        o.side,
+                        o.stopPrice ?? '',
+                        o.price ?? 'Market',
+                        o.filledQuantity,
+                        o.quantity,
+                        o.status,
+                      ]),
+                    );
+                  } else if (tab === 'trades') {
+                    downloadCsv(
+                      'exchanger-trades.csv',
+                      ['Time', 'Pair', 'Side', 'Role', 'Price', 'Qty', 'Total', 'Fee'],
+                      filteredTrades.map((t) => [
+                        new Date(t.executedAt).toISOString(),
+                        t.symbol,
+                        t.side,
+                        t.role,
+                        t.price,
+                        t.quantity,
+                        t.quoteAmount,
+                        t.feeAmount,
+                      ]),
+                    );
+                  } else {
+                    downloadCsv(
+                      'exchanger-ledger.csv',
+                      ['Time', 'Asset', 'Type', 'Direction', 'Amount', 'Description'],
+                      filteredLedger.map((l) => [
+                        new Date(l.createdAt).toISOString(),
+                        l.assetSymbol,
+                        l.txType,
+                        l.direction,
+                        l.amount,
+                        l.description ?? '',
+                      ]),
+                    );
+                  }
+                }}
+                className="rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3 py-2 font-mono text-xs font-semibold text-[#F0B90B] transition-colors hover:border-[#F0B90B]"
+              >
+                Export CSV
+              </button>
+            )}
+            <Link
+              to="/exchange/BTC-USDT"
+              className="rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3.5 py-2 font-mono text-xs font-semibold text-[#EAECEF] transition-colors hover:border-[#F0B90B] hover:text-[#F0B90B]"
+            >
+              Open Exchange
+            </Link>
+          </div>
         }
       />
 
@@ -187,7 +245,7 @@ export function TradingHistoryPage() {
                     <td className="px-4 py-2.5 text-[#E5E7EB]">
                       {o.filledQuantity} / {o.quantity}
                     </td>
-                    <td className="px-4 py-2.5 text-[#EAECEF]">{o.status}</td>
+                    <td className="px-4 py-2.5 text-[#EAECEF]">{formatEnumLabel(o.status)}</td>
                   </tr>
                 ))}
               {!ordersLoading && filteredOrders.length === 0 && (
@@ -235,10 +293,10 @@ export function TradingHistoryPage() {
                     >
                       {t.side}
                     </td>
-                    <td className="px-4 py-2.5 text-[#848E9C]">{t.role}</td>
-                    <td className="px-4 py-2.5 text-[#E5E7EB]">{t.price}</td>
-                    <td className="px-4 py-2.5 text-[#E5E7EB]">{t.quantity}</td>
-                    <td className="px-4 py-2.5 text-[#E5E7EB]">{t.quoteAmount}</td>
+                    <td className="px-4 py-2.5 text-[#848E9C]">{formatEnumLabel(t.role)}</td>
+                    <td className="px-4 py-2.5 text-[#E5E7EB]">{formatUsd(t.price)}</td>
+                    <td className="px-4 py-2.5 text-[#E5E7EB]">{formatAssetAmount(t.quantity, t.symbol.split('/')[0])}</td>
+                    <td className="px-4 py-2.5 text-[#E5E7EB]">{formatUsd(t.quoteAmount)}</td>
                     <td className="px-4 py-2.5 text-[#848E9C]">{t.feeAmount}</td>
                   </tr>
                 ))}
@@ -278,15 +336,15 @@ export function TradingHistoryPage() {
                       {new Date(l.createdAt).toLocaleString()}
                     </td>
                     <td className="px-4 py-2.5 text-[#EAECEF]">{l.assetSymbol}</td>
-                    <td className="px-4 py-2.5 text-[#848E9C]">{l.txType}</td>
+                    <td className="px-4 py-2.5 text-[#848E9C]">{formatEnumLabel(l.txType)}</td>
                     <td
                       className={`px-4 py-2.5 font-semibold ${
                         l.direction === 'CREDIT' ? 'text-[#0ECB81]' : 'text-[#F6465D]'
                       }`}
                     >
-                      {l.direction}
+                      {formatEnumLabel(l.direction)}
                     </td>
-                    <td className="px-4 py-2.5 text-[#E5E7EB]">{l.amount}</td>
+                    <td className="px-4 py-2.5 text-[#E5E7EB]">{formatAssetAmount(l.amount, l.assetSymbol)}</td>
                     <td className="px-4 py-2.5 text-[#5E6673]">{l.description ?? '—'}</td>
                   </tr>
                 ))}

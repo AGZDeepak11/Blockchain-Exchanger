@@ -15,6 +15,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { GlassPanel } from '../components/GlassPrimitives';
 import { useToast } from '../components/ToastProvider';
 import { ApiError, exchangeApi } from '../lib/exchange-api';
+import { formatAssetAmount, formatUsd } from '../lib/format';
 import { useAuth } from '../lib/auth-context';
 import { useLiveExternalMarket } from '../lib/live-market-feed';
 import { shortenWalletAddress, useWeb3Wallet } from '../lib/web3-wallet-context';
@@ -283,10 +284,10 @@ export function WalletPage() {
               <thead className="border-b border-[#2B3139] bg-[#0B0E11] text-[10px] uppercase tracking-wider text-[#848E9C]">
                 <tr>
                   <th className="px-5 py-3">Asset / Custody Pool</th>
-                  <th className="px-4 py-3 text-right">Available</th>
-                  <th className="px-4 py-3 text-right">In Escrow</th>
-                  <th className="px-4 py-3 text-right">Est. USD Value</th>
-                  <th className="px-4 py-3 text-right">Platform Hot Pool</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-right">Available</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-right">In Escrow</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-right">Est. USD Value</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-right">Platform Hot Pool</th>
                   <th className="px-5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
@@ -319,11 +320,13 @@ export function WalletPage() {
                         </div>
                       </td>
                       <td className="px-4 py-3.5 text-right font-semibold text-[#0ECB81]">
-                        {w.availableBalance}
+                        {formatAssetAmount(w.availableBalance, w.assetSymbol)}
                       </td>
-                      <td className="px-4 py-3.5 text-right text-[#F59E0B]">{w.lockedBalance}</td>
+                      <td className="px-4 py-3.5 text-right text-[#F59E0B]">
+                        {formatAssetAmount(w.lockedBalance, w.assetSymbol)}
+                      </td>
                       <td className="px-4 py-3.5 text-right font-semibold text-[#EAECEF]">
-                        ${w.estimatedUsdtValue}
+                        {formatUsd(w.estimatedUsdtValue)}
                       </td>
                       <td className="px-4 py-3.5 text-right text-[#848E9C]">
                         {vault

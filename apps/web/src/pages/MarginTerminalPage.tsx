@@ -680,7 +680,7 @@ export function MarginTerminalPage() {
             type="button"
             onClick={handlePlaceOrder}
             disabled={state.walletBalance <= 0}
-            className={`h-10 w-full rounded-lg font-mono text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-45 ${
+            className={`h-10 w-full rounded-lg font-mono text-xs font-bold transition disabled:cursor-not-allowed disabled:bg-[#2B3139] disabled:text-[#848E9C] ${
               side === 'LONG'
                 ? 'bg-[#0ECB81] text-[#0B0E11] hover:bg-[#0ECB81]/90'
                 : 'bg-[#F6465D] text-[#EAECEF] hover:bg-[#F6465D]/90'

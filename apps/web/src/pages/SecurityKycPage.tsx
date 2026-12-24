@@ -572,8 +572,10 @@ export function SecurityKycPage() {
                   )}
                 </div>
                 <div className="mt-0.5 truncate font-mono text-[11px] text-[#848E9C]">
-                  {s.userAgent ?? 'Browser session'} · Expires{' '}
-                  {new Date(s.expiresAt).toLocaleDateString()}
+                  {s.userAgent ?? 'Browser session'}
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] text-[#5E6673]">
+                  Expires {new Date(s.expiresAt).toLocaleDateString()}
                 </div>
               </div>
               {!s.isCurrent && (

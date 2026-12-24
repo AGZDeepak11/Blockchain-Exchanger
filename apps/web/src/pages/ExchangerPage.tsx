@@ -25,6 +25,7 @@ import { Link } from 'react-router-dom';
 import { BlurSection, GlassPanel } from '../components/GlassPrimitives';
 import { useToast } from '../components/ToastProvider';
 import { ApiError, exchangeApi } from '../lib/exchange-api';
+import { formatAssetAmount } from '../lib/format';
 import { useAuth } from '../lib/auth-context';
 import { shortenWalletAddress, useWeb3Wallet } from '../lib/web3-wallet-context';
 import {
@@ -463,7 +464,7 @@ export function ExchangerPage() {
             className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3.5 font-mono text-xs font-semibold transition ${
               web3Wallet
                 ? 'border-[#0ECB81]/45 bg-[#0ECB81]/10 text-[#0ECB81] hover:border-[#0ECB81]'
-                : 'border-[#5E6673]/40 bg-[#EAECEF] text-[#0B0E11] hover:bg-[#E5E7EB]'
+                : 'border-[#F0B90B]/45 bg-[#F0B90B]/10 text-[#F0B90B] hover:border-[#F0B90B] hover:bg-[#F0B90B]/15'
             }`}
           >
             {web3Wallet
@@ -504,7 +505,7 @@ export function ExchangerPage() {
                 <span className="text-[#848E9C]">
                   Avbl:{' '}
                   <span className="font-semibold text-[#EAECEF]">
-                    {isAuthenticated ? `${fromAvailable} ${fromAsset}` : 'Sign in'}
+                    {isAuthenticated ? `${formatAssetAmount(fromAvailable, fromAsset)} ${fromAsset}` : 'Sign in'}
                   </span>
                 </span>
               </div>
@@ -572,7 +573,7 @@ export function ExchangerPage() {
                 <span className="text-[#848E9C]">
                   Balance:{' '}
                   <span className="font-semibold text-[#EAECEF]">
-                    {isAuthenticated ? `${toAvailable} ${toAsset}` : '—'}
+                    {isAuthenticated ? `${formatAssetAmount(toAvailable, toAsset)} ${toAsset}` : '—'}
                   </span>
                 </span>
               </div>

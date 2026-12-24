@@ -246,7 +246,7 @@ export function SpotTerminalPage() {
       </div>
 
       {/* Compact Bottom Authenticated User Orders & Trade History Blotter */}
-      <GlassPanel className="flex flex-col overflow-hidden lg:h-[168px]">
+      <GlassPanel className="mt-2 flex flex-col overflow-hidden lg:h-[180px]">
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#2B3139] px-3.5 py-2">
           <div className="flex flex-wrap items-center gap-2">
             {[
