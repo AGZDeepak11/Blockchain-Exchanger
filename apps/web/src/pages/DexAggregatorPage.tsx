@@ -281,7 +281,11 @@ export function DexAggregatorPage() {
           {routes.length === 0 ? (
             <div className="flex h-60 flex-col items-center justify-center gap-2 rounded-xl border border-[#2B3139] bg-[#0B0E11] text-xs text-[#5E6673]">
               <Network className="h-6 w-6" />
-              <span>Enter an amount above to compare live DEX routes.</span>
+              <span>
+                {isFetching
+                  ? 'Fetching live DEX & spot reference routes...'
+                  : 'Enter an amount above to compare live DEX routes.'}
+              </span>
             </div>
           ) : (
             <div className="space-y-2.5">

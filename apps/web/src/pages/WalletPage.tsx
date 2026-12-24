@@ -342,20 +342,20 @@ export function WalletPage() {
                               setAssetSymbol(w.assetSymbol);
                               setAmount('');
                             }}
-                            className="rounded-lg border border-[#5E6673]/40 bg-[#2B3139] px-2 py-1 text-[11px] font-semibold text-[#EAECEF] transition hover:border-[#F0B90B] hover:text-[#F0B90B]"
+                            className="whitespace-nowrap rounded-lg border border-[#5E6673]/40 bg-[#2B3139] px-2 py-1 text-[11px] font-semibold text-[#EAECEF] transition hover:border-[#F0B90B] hover:text-[#F0B90B]"
                           >
                             + Fund
                           </button>
                           <Link
-                            to="/convert"
-                            className="rounded-lg border border-[#2B3139] bg-[#161A1E] px-2 py-1 text-[11px] font-semibold text-[#EAECEF] transition hover:border-[#F0B90B] hover:text-[#F0B90B]"
+                            to="/exchanger"
+                            className="whitespace-nowrap rounded-lg border border-[#2B3139] bg-[#161A1E] px-2 py-1 text-[11px] font-semibold text-[#EAECEF] transition hover:border-[#F0B90B] hover:text-[#F0B90B]"
                           >
                             Swap
                           </Link>
                           {w.assetSymbol !== 'USDT' && (
                             <Link
                               to={`/trade/${w.assetSymbol}-USDT`}
-                              className="vx-btn-gold rounded-lg px-2 py-1 text-[11px]"
+                              className="vx-btn-gold whitespace-nowrap rounded-lg px-2 py-1 text-[11px]"
                             >
                               Trade
                             </Link>
@@ -562,6 +562,14 @@ export function WalletPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#2B3139]">
+                {(transfers?.deposits?.length ?? 0) === 0 &&
+                  (transfers?.withdrawals?.length ?? 0) === 0 && (
+                    <tr>
+                      <td colSpan={6} className="px-5 py-8 text-center font-mono text-xs text-[#5E6673]">
+                        No simulated deposits or withdrawals yet.
+                      </td>
+                    </tr>
+                  )}
                 {[
                   ...(transfers?.deposits ?? []).map((d) => ({
                     id: d.id,

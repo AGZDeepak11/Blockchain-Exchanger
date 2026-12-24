@@ -473,7 +473,7 @@ export function AppLayout() {
       )}
 
       {/* Edge-to-Edge Main Workspace (Zero wasted left sidebar!) */}
-      <main className="min-w-0 flex-1 bg-[#0B0E11] pb-9">
+      <main className="min-w-0 flex-1 bg-[#0B0E11] pb-14">
         <div className={`ex-container ${isWideWorkspace ? 'ex-container-wide' : ''}`}>
           <Outlet context={{ wsConnected } satisfies ExchangeOutletContext} />
         </div>
@@ -498,8 +498,8 @@ export function AppLayout() {
           <span className="hidden text-[#848E9C] sm:inline">Paper Trading Simulation</span>
         </div>
 
-        <div className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap">
-          {tickers.slice(0, 5).map((t) => {
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-4 overflow-hidden whitespace-nowrap sm:justify-start sm:gap-5">
+          {tickers.slice(0, 5).map((t, idx) => {
             const pair = pairs.find((p) => p.symbol === t.symbol);
             const precision = resolveQuotePrecision(pair);
             const pct = Number(t.priceChangePercent24h);
@@ -508,14 +508,20 @@ export function AppLayout() {
               <Link
                 key={t.symbol}
                 to={`/exchange/${t.symbol.replace('/', '-')}`}
-                className="inline-flex shrink-0 items-center gap-1.5 hover:opacity-80"
+                className={`shrink-0 items-center gap-1.5 hover:opacity-80 ${
+                  idx === 0
+                    ? 'inline-flex'
+                    : idx === 1
+                      ? 'hidden sm:inline-flex'
+                      : 'hidden md:inline-flex'
+                }`}
               >
                 <span className="font-semibold text-[#EAECEF]">{t.symbol}</span>
                 <span className={up ? 'text-[#0ECB81]' : 'text-[#F6465D]'}>
                   {up ? '+' : ''}
                   {pct.toFixed(2)}%
                 </span>
-                <span className="tabular-nums text-[#848E9C]">
+                <span className="hidden tabular-nums text-[#848E9C] sm:inline">
                   {Number(t.lastPrice) > 0 ? `$${formatPriceWithPrecision(t.lastPrice, precision)}` : '—'}
                 </span>
               </Link>

@@ -268,7 +268,8 @@ export function PortfolioPage() {
                 unrealPos ? 'text-[#0ECB81]' : 'text-[#F6465D]'
               }`}
             >
-              {unrealPos ? '+' : ''}${live.unrealizedPnlUsdt.toFixed(2)}
+              {live.unrealizedPnlUsdt > 0 ? '+$' : live.unrealizedPnlUsdt < 0 ? '-$' : '$'}
+              {Math.abs(live.unrealizedPnlUsdt).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
             <div className="font-mono text-[11px] text-[#848E9C]">
               Realized P&amp;L: ${live.realizedPnlUsdt.toFixed(2)} ({live.tradeCount} fills)
@@ -585,7 +586,8 @@ export function PortfolioPage() {
                       pnlPos ? 'text-[#0ECB81]' : 'text-[#F6465D]'
                     }`}
                   >
-                    Unrealized: {pnlPos ? '+' : ''}${pnl.toFixed(2)}
+                    Unrealized: {pnl > 0 ? '+$' : pnl < 0 ? '-$' : '$'}
+                    {Math.abs(pnl).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     {a.assetSymbol !== 'USDT' && Number(a.costBasisUsdt) > 0
                       ? ` (${pnlPos ? '+' : ''}${a.liveUnrealizedPnlPct.toFixed(2)}%)`
                       : ''}
@@ -685,7 +687,7 @@ export function PortfolioPage() {
                   <td className="px-5 py-3.5 text-right">
                     <div className="inline-flex items-center gap-1.5">
                       <Link
-                        to="/convert"
+                        to="/exchanger"
                         className="rounded-lg border border-[#2B3139] bg-[#161A1E] px-2.5 py-1 text-[11px] font-semibold text-[#D1D5DB] transition hover:border-blue-400 hover:text-[#EAECEF]"
                       >
                         Swap

@@ -296,7 +296,7 @@ export function SpotTerminalPage() {
           <div key={bottomTab} className="vx-blur-in min-h-0 flex-1 overflow-auto">
             {bottomTab === 'open' && (
               <table className="w-full text-left font-mono text-xs tabular-nums">
-                <thead className="sticky top-0 border-b border-[#2B3139] bg-[#F1F3F6]/95 text-[10px] uppercase text-[#848E9C] backdrop-blur-md/95">
+                <thead className="sticky top-0 border-b border-[#2B3139] bg-[#0B0E11] text-[10px] uppercase text-[#848E9C]">
                   <tr>
                     <th className="px-4 py-2">Time</th>
                     <th className="px-4 py-2">Pair</th>
@@ -308,7 +308,7 @@ export function SpotTerminalPage() {
                     <th className="px-4 py-2 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+                <tbody className="divide-y divide-[#2B3139]">
                   {openOrders.length === 0 ? (
                     <tr>
                       <td colSpan={8} className="px-4 py-6 text-center text-[#848E9C]">
@@ -358,7 +358,7 @@ export function SpotTerminalPage() {
 
             {bottomTab === 'history' && (
               <table className="w-full text-left font-mono text-xs tabular-nums">
-                <thead className="sticky top-0 border-b border-[#2B3139] bg-[#F1F3F6]/95 text-[10px] uppercase text-[#848E9C] backdrop-blur-md/95">
+                <thead className="sticky top-0 border-b border-[#2B3139] bg-[#0B0E11] text-[10px] uppercase text-[#848E9C]">
                   <tr>
                     <th className="px-4 py-2">Placed</th>
                     <th className="px-4 py-2">Pair</th>
@@ -369,7 +369,7 @@ export function SpotTerminalPage() {
                     <th className="px-4 py-2 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+                <tbody className="divide-y divide-[#2B3139]">
                   {historyOrders.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="px-4 py-6 text-center text-[#848E9C]">

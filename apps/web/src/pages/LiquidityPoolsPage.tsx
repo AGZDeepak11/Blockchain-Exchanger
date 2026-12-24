@@ -20,6 +20,7 @@ export function LiquidityPoolsPage() {
   const [chainFilter, setChainFilter] = useState('ALL');
   const [category, setCategory] = useState<PoolCategory>('all');
   const [sortBy, setSortBy] = useState<'tvl' | 'apy' | 'base'>('tvl');
+  const [visibleCount, setVisibleCount] = useState(60);
 
   const { data: pools = [], isLoading, isError, refetch, isFetching } = useQuery({
     queryKey: ['defillama-pools'],
@@ -222,7 +223,7 @@ export function LiquidityPoolsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#2B3139]/70">
-                {filtered.slice(0, 60).map((pool) => (
+                {filtered.slice(0, visibleCount).map((pool) => (
                   <tr key={pool.pool} className="hover:bg-[#2B3139]/30">
                     <td className="whitespace-nowrap px-4 py-3 font-bold text-[#EAECEF]">
                       {pool.symbol}
@@ -267,6 +268,27 @@ export function LiquidityPoolsPage() {
             </table>
           )}
         </div>
+        {!isLoading && !isError && filtered.length > visibleCount && (
+          <div className="flex items-center justify-center gap-3 border-t border-[#2B3139] bg-[#0B0E11] px-4 py-3 font-mono text-xs">
+            <span className="text-[#848E9C]">
+              Showing {visibleCount} of {filtered.length} pools
+            </span>
+            <button
+              type="button"
+              onClick={() => setVisibleCount((c) => Math.min(filtered.length, c + 60))}
+              className="rounded-lg border border-[#2B3139] bg-[#161A1E] px-3 py-1 font-semibold text-[#EAECEF] hover:border-[#F0B90B] hover:text-[#F0B90B]"
+            >
+              Show More
+            </button>
+            <button
+              type="button"
+              onClick={() => setVisibleCount(filtered.length)}
+              className="rounded-lg border border-[#2B3139] bg-[#161A1E] px-3 py-1 text-[#848E9C] hover:border-[#F0B90B] hover:text-[#EAECEF]"
+            >
+              Show All
+            </button>
+          </div>
+        )}
       </GlassPanel>
     </div>
   );

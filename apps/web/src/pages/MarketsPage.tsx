@@ -61,9 +61,11 @@ export function MarketsPage() {
     const byVol = [...valid].sort(
       (a, b) => (Number(b.quoteVolume24h) || 0) - (Number(a.quoteVolume24h) || 0),
     );
+    const losers = valid.filter((t) => Number(t.priceChangePercent24h) < 0);
     return {
       topGainer: byGain[0],
-      topLoser: byGain[byGain.length - 1],
+      topLoser: losers.length > 0 ? losers[losers.length - 1] : byGain[byGain.length - 1],
+      hasNegativeLoser: losers.length > 0,
       topVolume: byVol[0],
     };
   }, [tickers]);
@@ -105,7 +107,12 @@ export function MarketsPage() {
         <div className="grid gap-3 md:grid-cols-3">
           {[
             { label: 'Top Gainer', icon: TrendingUp, item: highlights.topGainer, accent: 'text-[#0ECB81]' },
-            { label: 'Top Loser', icon: TrendingDown, item: highlights.topLoser, accent: 'text-[#F6465D]' },
+            {
+              label: highlights.hasNegativeLoser ? 'Top Loser' : 'Smallest 24h Move',
+              icon: TrendingDown,
+              item: highlights.topLoser,
+              accent: highlights.hasNegativeLoser ? 'text-[#F6465D]' : 'text-[#848E9C]',
+            },
             { label: 'Highest 24h Volume', icon: Flame, item: highlights.topVolume, accent: 'text-[#F0B90B]' },
           ].map(({ label, icon: Icon, item, accent }) => {
             if (!item) return null;

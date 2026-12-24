@@ -194,28 +194,6 @@ export function ExchangePage() {
     );
   }, [pairSearch, pairs]);
 
-  const walletSummary = useMemo(() => {
-    if (!isAuthenticated || wallets.length === 0) {
-      return { total: 0, available: 0, locked: 0 };
-    }
-    const priceMap = new Map<string, number>();
-    priceMap.set('USDT', 1);
-    for (const t of tickers) {
-      const [b, q] = t.symbol.split('/');
-      if (q === 'USDT' && Number(t.lastPrice) > 0) {
-        priceMap.set(b, Number(t.lastPrice));
-      }
-    }
-    let available = 0;
-    let locked = 0;
-    for (const w of wallets) {
-      const px = priceMap.get(w.assetSymbol) ?? 0;
-      available += Number(w.availableBalance) * px;
-      locked += Number(w.lockedBalance) * px;
-    }
-    return { total: available + locked, available, locked };
-  }, [isAuthenticated, tickers, wallets]);
-
   const handleSelectPair = (symbol: string) => {
     setPairMenuOpen(false);
     setPairSearch('');
@@ -381,7 +359,12 @@ export function ExchangePage() {
           <div className="hidden items-center gap-2 rounded-lg border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1 font-mono text-[10px] lg:flex">
             <Wallet className="h-3 w-3 text-[#F0B90B]" />
             <span className="text-[#848E9C]">Avail</span>
-            <strong className="text-[#EAECEF]">{walletSummary.available.toFixed(2)} USDT</strong>
+            <strong className="text-[#EAECEF]">
+              {Number(
+                wallets.find((w) => w.assetSymbol === quoteSymbol)?.availableBalance ?? 0,
+              ).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}{' '}
+              {quoteSymbol}
+            </strong>
             <Link
               to="/wallet?tab=deposit"
               className="rounded bg-[#F0B90B] px-1.5 py-0.5 font-bold text-[#0B0E11] hover:bg-[#FCD535]"

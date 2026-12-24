@@ -415,7 +415,7 @@ export function SecurityKycPage() {
             </div>
 
             {passkeys.length > 0 && (
-              <div className="mt-4 divide-y divide-black/[0.06] rounded-xl border border-[#2B3139] dark:divide-white/[0.06]">
+              <div className="mt-4 divide-y divide-[#2B3139] rounded-xl border border-[#2B3139]">
                 {passkeys.map((pk) => (
                   <div key={pk.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
                     <div>
@@ -562,8 +562,8 @@ export function SecurityKycPage() {
         <div className="divide-y divide-[#2B3139]">
           {sessions.map((s) => (
             <div key={s.id} className="flex items-center justify-between gap-4 px-5 py-3.5 text-xs">
-              <div>
-                <div className="font-mono font-medium text-[#EAECEF]">
+              <div className="min-w-0 flex-1">
+                <div className="truncate font-mono font-medium text-[#EAECEF]">
                   {s.ipAddress ?? '127.0.0.1'}{' '}
                   {s.isCurrent && (
                     <span className="ml-2 rounded-md border border-[#0ECB81]/35 bg-[#0ECB81]/12 px-1.5 py-0.5 text-[10px] font-semibold text-[#0ECB81]">
@@ -580,7 +580,7 @@ export function SecurityKycPage() {
                 <button
                   type="button"
                   onClick={() => revokeSessionMutation.mutate(s.id)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#F6465D]/35 bg-[#F6465D]/12 px-2.5 py-1 text-[11px] font-medium text-[#F6465D] transition hover:bg-rose-100"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#F6465D]/35 bg-[#F6465D]/12 px-2.5 py-1 text-[11px] font-medium text-[#F6465D] transition hover:bg-[#F6465D]/20"
                 >
                   <Trash2 className="h-3 w-3" />
                   Revoke

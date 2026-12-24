@@ -679,13 +679,16 @@ export function MarginTerminalPage() {
           <button
             type="button"
             onClick={handlePlaceOrder}
-            className={`h-10 w-full rounded-lg font-mono text-xs font-bold transition ${
+            disabled={state.walletBalance <= 0}
+            className={`h-10 w-full rounded-lg font-mono text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-45 ${
               side === 'LONG'
                 ? 'bg-[#0ECB81] text-[#0B0E11] hover:bg-[#0ECB81]/90'
                 : 'bg-[#F6465D] text-[#EAECEF] hover:bg-[#F6465D]/90'
             }`}
           >
-            Open {side === 'LONG' ? 'Long' : 'Short'} {symbol.split('/')[0]} ({leverage}x)
+            {state.walletBalance <= 0
+              ? 'Load Paper Margin Above to Trade'
+              : `Open ${side === 'LONG' ? 'Long' : 'Short'} ${symbol.split('/')[0]} (${leverage}x)`}
           </button>
 
           {!preview.valid && collateralInput && (
